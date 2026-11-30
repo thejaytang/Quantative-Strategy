@@ -1,0 +1,157 @@
+strategy: "550_ the_decision_geometry_of_covariance_esti"
+
+dates:
+  data_start: 2008-01-01
+  backtest_start: 2010-01-04
+  is_end: 2017-12-31
+  backtest_end: 2025-12-31
+
+universe:
+  selection_size: 100
+  liquidity_window_sessions: 63
+  candidates:
+    - AAPL
+    - ABBV
+    - ABT
+    - ACN
+    - ADBE
+    - ADI
+    - ADP
+    - AMAT
+    - AMD
+    - AMGN
+    - AMT
+    - AMZN
+    - AVGO
+    - AXP
+    - BA
+    - BAC
+    - BKNG
+    - BLK
+    - BMY
+    - BRK-B
+    - BSX
+    - C
+    - CAT
+    - CB
+    - CCI
+    - CDNS
+    - CL
+    - CMCSA
+    - CMI
+    - COF
+    - COP
+    - COST
+    - CRM
+    - CSCO
+    - CSX
+    - CVS
+    - CVX
+    - DE
+    - DHR
+    - DIS
+    - DUK
+    - ECL
+    - ELV
+    - EMR
+    - EOG
+    - EQIX
+    - ETN
+    - F
+    - FCX
+    - FDX
+    - GD
+    - GE
+    - GILD
+    - GM
+    - GOOGL
+    - GS
+    - HD
+    - HON
+    - IBM
+    - INTC
+    - INTU
+    - ISRG
+    - JNJ
+    - JPM
+    - KO
+    - LIN
+    - LLY
+    - LMT
+    - LOW
+    - MA
+    - MCD
+    - MCK
+    - MDT
+    - MET
+    - META
+    - MMM
+    - MO
+    - MRK
+    - MS
+    - MSFT
+    - MU
+    - NEE
+    - NFLX
+    - NKE
+    - NOC
+    - NOW
+    - NSC
+    - NVDA
+    - ORCL
+    - PANW
+    - PEP
+    - PFE
+    - PG
+    - PGR
+    - PLD
+    - PM
+    - PNC
+    - PYPL
+    - QCOM
+    - REGN
+    - ROP
+    - RTX
+    - SBUX
+    - SCHW
+    - SLB
+    - SNPS
+    - SO
+    - SPGI
+    - SYK
+    - T
+    - TGT
+    - TJX
+    - TMO
+    - TMUS
+    - UNH
+    - UNP
+    - UPS
+    - USB
+    - V
+    - VRTX
+    - VZ
+    - WFC
+    - WM
+    - WMT
+    - XOM
+
+model:
+  lookback_sessions: 252
+  clip_mad: 5.0
+  diagonal_shrinkage: 0.10
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+  max_stale_sessions: 5
+
+benchmark: SPY
+cash_proxy: BIL
+
+robustness:
+  lookback_sessions: [210, 294]
+  clip_mad: [4.0, 6.0]
+  diagonal_shrinkage: [0.05, 0.15]
+  centered_unclipped: true

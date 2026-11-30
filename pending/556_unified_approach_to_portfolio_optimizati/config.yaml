@@ -1,0 +1,31 @@
+strategy: "556_ unified_approach_to_portfolio_optimizati"
+universe: [XLE, XOM, CVX, COP]
+benchmark: XLE
+risk_free_proxy: BIL
+
+dates:
+  data_start: 2007-06-01
+  backtest_start: 2010-01-01
+  is_end: 2017-12-31
+  backtest_end: 2025-12-31
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+model:
+  lookback_sessions: 504
+  risk_aversion: 0.5
+  max_weight: 0.50
+  upper_tail_quantile: 0.90
+  tail_width_std: 0.25
+  tail_tilt: 0.50
+  tail_loss_weight: 1.0
+  moment_scales: [1.0, 1.0, 1.0, 3.0]
+
+robustness:
+  lookback_sessions: [420, 588]
+  tail_tilt: [0.25, 0.75]
+  cost_multiplier: 2.0
+  include_mean_variance_only: true

@@ -1,0 +1,26 @@
+strategy: 530_entropy_regularization_under_no_shorting
+universe: [SPY, TLT, GLD, VNQ, IEF]
+excess_reference: BIL
+
+dates:
+  price_start: 2007-07-02
+  start: 2009-01-01
+  is_end: 2017-12-31
+  end: 2025-12-31
+
+model:
+  lookback_days: 252
+  risk_aversion: 5.0
+  entropy_strength: 0.05
+
+execution:
+  lag_sessions: 1  # Month-end close signal, next-session close fill.
+  cost_bps: 5.0
+  slippage_bps: 3.0
+
+robustness:
+  - {label: lower_entropy, model: {entropy_strength: 0.04}}
+  - {label: higher_entropy, model: {entropy_strength: 0.06}}
+  - {label: lower_risk_aversion, model: {risk_aversion: 4.0}}
+  - {label: higher_risk_aversion, model: {risk_aversion: 6.0}}
+  - {label: higher_cost, execution: {cost_bps: 10.0}}

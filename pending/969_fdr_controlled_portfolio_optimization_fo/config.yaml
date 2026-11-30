@@ -1,0 +1,45 @@
+strategy: 969_fdr_controlled_portfolio_optimization_fo
+universe:
+  # The original nine Select Sector SPDR funds and comparable legacy iShares funds.
+  - XLB
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLU
+  - XLV
+  - XLY
+  - IYM
+  - IYE
+  - IYF
+  - IYJ
+  - IYW
+  - IYK
+  - IDU
+  - IYH
+  - IYC
+benchmark: SPY
+risk_free_proxy: BIL
+dates:
+  price_start: '2008-06-01'
+  start: '2009-01-02'
+  is_end: '2016-12-30'
+  end: '2025-12-31'
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+model:
+  lookback_sessions: 60
+  rebalance_sessions: 60
+  target_fdr: 0.30
+  experiments: 64
+  dummies_per_asset: 4
+  max_dummy_hits: 5
+  correlation_grid_intervals: 100
+  ridge: 0.00001
+  seed: 969
+robustness:
+  target_fdr: [0.25, 0.35]
+  friction_multiplier: 2.0

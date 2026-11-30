@@ -1,0 +1,25 @@
+strategy: 1077_research_on_financial_multi_asset_portfo
+
+data:
+  universe: [SPY, TLT, GLD, UUP]
+  risk_free: BIL
+  history_start: 2008-01-01
+  sample_start: 2010-01-01
+  is_end: 2018-12-31
+  sample_end_exclusive: 2026-01-01
+
+model:
+  volatility_lookback: 60
+  ar_fit_window: 252
+  forecast_horizon: 21
+  ar_persistence_cap: 0.99
+  correlation_shrinkage: 0.10
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+robustness:
+  volatility_lookbacks: [45, 75]
+  stress_cost_multiplier: 2.0

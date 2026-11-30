@@ -1,0 +1,30 @@
+strategy: "976_ risk_aware_trading_portfolio_optimizatio"
+universe:
+  core: SPY
+  overlay: [EFA, IEF, TLT, GLD, DBC, VNQ]
+  risk_free: BIL
+  factor_beta_limits:
+    SPY: 0.50
+    IEF: 0.65
+dates:
+  history_start: 2008-01-01
+  start: 2010-01-01
+  is_end: 2019-12-31
+  end: 2025-12-31
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+  distribution_cash_delay_days: 30
+model:
+  lookback_sessions: 250
+  var_tail_probability: 0.01
+  weight_step_pct: 5
+  max_overlay_pct: 40
+  max_single_overlay_pct: 20
+  cost_amortization_sessions: 21
+robustness:
+  lookback_sessions: [210, 290]
+  var_tail_probability: 0.02
+  stressed_cost_bps: 10.0
+  stressed_slippage_bps: 15.0

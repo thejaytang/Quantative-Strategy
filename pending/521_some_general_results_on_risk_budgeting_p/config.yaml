@@ -1,0 +1,22 @@
+strategy: "521_ some_general_results_on_risk_budgeting_p"
+universe: [SPY, IEF, TLT, GLD, DBC]
+risk_free_ticker: BIL
+download_start: "2006-10-01"
+start: "2008-01-02"
+is_end: "2018-12-31"
+end: "2025-12-31"
+
+lookback_sessions: 252
+rebalance: month_end
+signal_lag_sessions: 1
+fees_bps: 5
+slippage_bps: 5
+
+solver:
+  contraction: 0.95
+  relative_tolerance: 1.0e-6
+  max_iterations: 1000
+
+robustness:
+  lookback_sessions: [210, 294]
+  higher_fees_bps: 15

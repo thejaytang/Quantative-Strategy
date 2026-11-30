@@ -1,0 +1,35 @@
+strategy: 1076_alphaforge_a_framework_to_mine_and_dynam
+
+# Complete Select Sector SPDR family as of the 2018 launch of XLC.
+universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+benchmark: SPY
+cash_proxy: BIL
+dates:
+  data_start: '2018-07-01'
+  backtest_start: '2020-01-01'
+  is_end: '2022-12-31'
+  end: '2025-12-31'
+
+signal:
+  volume_sessions: 20
+  trend_sessions: 60
+  momentum_sessions: 126
+  label_horizon_sessions: 20
+  ic_window_sessions: 63
+  min_ic_coverage: 0.75
+  min_assets: 8
+  min_abs_rank_ic: 0.02
+  min_abs_rank_icir: 0.20
+  max_factors: 3
+  ridge_penalty: 0.025
+  top_fraction: 0.10
+
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+  distribution_delay_sessions: 20
+
+robustness_is:
+  ic_window_sessions: [42, 84]
+  friction_multiplier: 2

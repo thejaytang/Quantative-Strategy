@@ -1,0 +1,28 @@
+strategy: 689_dynamic_cvar_portfolio_construction_with
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+cash_reference: BIL
+dates:
+  data_start: '2007-06-01'
+  start: '2009-01-02'
+  is_end: '2016-12-30'
+  end: '2025-12-31'
+model:
+  lookback_sessions: 252
+  volatility_seed_sessions: 21
+  volatility_half_life: 20
+  factors: 3
+  horizon_sessions: 21
+  block_sessions: 7
+  scenarios: 2048
+  cvar_confidence: 0.95
+  max_weight: 0.30
+  seed: 689
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+  distribution_delay_days: 45
+robustness:
+  factors: [2, 4]
+  cvar_confidence: [0.94, 0.96]
+  paired_blocks: true

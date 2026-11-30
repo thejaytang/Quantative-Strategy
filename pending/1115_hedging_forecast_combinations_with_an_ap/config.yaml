@@ -1,0 +1,41 @@
+strategy: 1115_hedging_forecast_combinations_with_an_ap
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+treasury_feature: IEF
+risk_free_proxy: BIL
+
+data_start: '2007-06-01'
+data_end_exclusive: '2026-01-01'
+backtest_start: '2014-01-02'
+backtest_end: '2025-12-31'
+is_end: '2019-12-31'
+execution_lag_sessions: 1
+
+fee_bps: 3
+slippage_bps: 4
+top_k: 3
+gross_exposure_limit: 2.0
+training_months: 60
+min_training_months: 24
+calibration_months: 36
+min_calibration_months: 18
+random_seed: 575
+trees_per_forest: 48
+forest_max_features: 0.75
+forests:
+  - features: [momentum_63, momentum_126, momentum_252, relative_63, relative_126]
+    max_depth: 4
+    min_samples_leaf: 12
+  - features: [relative_63, relative_126, volatility_63, beta_63, drawdown_126]
+    max_depth: 4
+    min_samples_leaf: 12
+  - features: [relative_63, momentum_252, volatility_63, beta_63, market_126, treasury_126]
+    max_depth: 4
+    min_samples_leaf: 12
+  - features: [momentum_63, momentum_126, momentum_252, relative_63, relative_126, volatility_63, beta_63, drawdown_126, market_126, treasury_126]
+    max_depth: 6
+    min_samples_leaf: 18
+
+robustness:
+  gross_exposure_limits: [1.5, 2.5]
+  cost_multiplier: 2

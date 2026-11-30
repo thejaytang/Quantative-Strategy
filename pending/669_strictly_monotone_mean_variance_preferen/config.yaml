@@ -1,0 +1,24 @@
+strategy: 669_strictly_monotone_mean_variance_preferen
+universe: [SPY, EFA, IEF, TLT, GLD, DBC, BIL]
+benchmark: SPY
+risk_free: BIL
+
+data_start: '2007-06-01'
+start: '2009-01-02'
+is_end: '2018-12-31'
+end: '2025-12-31'
+
+lookback_sessions: 252
+horizon_sessions: 21
+lag_sessions: 1
+theta: 10.0
+zeta: 0.20
+risky_asset_cap: 0.50
+
+cost_bps: 2.0
+slippage_bps: 5.0
+
+robustness:
+  theta: [8.0, 12.0]
+  zeta: [0.10, 0.30]
+  friction_multiplier: 2.0

@@ -1,0 +1,15 @@
+strategy: 750_single_period_portfolio_selection_via_in
+universe: [SPY, EFA, IEF, GLD]
+risk_free: BIL
+data_start: 2007-07-02
+backtest_start: 2010-01-04
+is_end: 2018-12-31
+backtest_end: 2025-12-31
+lookback_sessions: 252
+risk_aversion: 0.50
+lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+robustness:
+  is_risk_aversion: [0.25, 0.75]
+  is_cost_multiplier: 2.0

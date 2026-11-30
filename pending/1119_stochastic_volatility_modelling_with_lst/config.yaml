@@ -1,0 +1,30 @@
+strategy: "1119_ stochastic_volatility_modelling_with_lst"
+universe:
+  equity: SPY
+  risk_free: "^IRX"
+dates:
+  download_start: "1998-01-01"
+  start: "2014-01-01"
+  oos_start: "2019-01-01"
+  end_exclusive: "2025-01-01"
+execution:
+  lag_sessions: 1
+  target_annual_vol: 0.12
+  commission_bps: 2.0
+  slippage_bps: 3.0
+model:
+  vol_window: 21
+  sv_window: 504
+  sv_persistence: 0.98
+  sv_innovation_sd: 0.15
+  sv_grid_points: 51
+  sequence_length: 21
+  training_sessions: 2772
+  hidden_units: 12
+  epochs: 12
+  batch_size: 128
+  learning_rate: 0.003
+  seed: 1119
+robustness:
+  sequence_lengths: [17, 25]
+  cost_multiplier: 2

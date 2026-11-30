@@ -1,0 +1,38 @@
+strategy: "1120_ the_hybrid_forecast_of_s_p_500_volatilit"
+universe:
+  equity: SPY
+  price_index: ^GSPC
+  implied_volatility: ^VIX
+  risk_free: ^IRX
+
+dates:
+  index_history_start: 1985-01-01
+  feature_history_start: 2004-01-01
+  backtest_start: 2008-01-02
+  oos_start: 2015-02-13
+  end_inclusive: 2023-12-21
+
+model:
+  sessions_per_year: 252
+  refit_sessions: 252
+  min_training_rows: 756
+  forecast_sessions: 22
+  realized_vol_windows: [5, 22, 66]
+  forest_trees: 128
+  forest_depth: 5
+  forest_min_leaf: 24
+  seed: 1120
+
+execution:
+  target_volatility: 0.10
+  max_weight: 1.0
+  signal_lag_sessions: 1
+  risk_free_lag_sessions: 1
+  distribution_cash_lag_days: 60
+  cost_bps: 2.0
+  slippage_bps: 3.0
+
+robustness:
+  forecast_sessions: [17, 27]
+  target_volatilities: [0.09, 0.11]
+  friction_multiplier: 2.0

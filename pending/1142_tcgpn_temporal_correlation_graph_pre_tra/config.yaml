@@ -1,0 +1,76 @@
+strategy: 1142_tcgpn_temporal_correlation_graph_pre_tra
+universe:
+  - AAPL
+  - MSFT
+  - IBM
+  - ORCL
+  - CSCO
+  - INTC
+  - TXN
+  - ADI
+  - QCOM
+  - AMAT
+  - JPM
+  - BAC
+  - WFC
+  - USB
+  - PNC
+  - GS
+  - AXP
+  - JNJ
+  - PFE
+  - MRK
+  - ABT
+  - BMY
+  - MDT
+  - XOM
+  - CVX
+  - COP
+  - SLB
+  - CAT
+  - DE
+  - HON
+  - UNP
+  - UPS
+  - WMT
+  - COST
+  - HD
+  - LOW
+  - PG
+  - KO
+  - PEP
+  - MCD
+benchmark: VTI
+risk_free: BIL
+dates:
+  data_start: '2006-01-01'
+  pretrain_end: '2010-12-31'
+  fit_end: '2015-12-31'
+  is_start: '2016-01-01'
+  oos_start: '2021-01-01'
+  data_end_exclusive: '2026-01-01'
+execution:
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+  distribution_delay_sessions: 21
+  top_fraction: 0.10
+model:
+  lookback_sessions: 30
+  buckets: 10
+  temporal_mask_fraction: 0.30
+  edge_mask_fraction: 0.30
+  graph_neighbors: 6
+  momentum_sessions: [63, 126]
+  sample_stride_sessions: 5
+  horizon_sessions: 21
+  pretrain_widths: [48, 12]
+  head_widths: [24]
+  pretrain_epochs: 30
+  head_epochs: 35
+  pretrain_alpha: 0.01
+  head_alpha: 0.05
+  seed: 1142
+robustness:
+  lookback_sessions: [24, 36]
+  high_cost_multiplier: 2

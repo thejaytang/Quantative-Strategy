@@ -1,0 +1,26 @@
+strategy: 783_the_mean_variance_portfolio_selection_ba
+universe:
+  risky: SPY
+  defensive: SHY
+  risk_free_reference: BIL
+dates:
+  data_start: 2011-01-01
+  start: 2014-01-02
+  is_end: 2024-08-30
+  end: 2026-10-30
+execution:
+  signal_lag_sessions: 1
+  dividend_cash_lag_days: 60
+model:
+  mle_window: 252
+  horizon_sessions: 252
+  risk_aversion: 1.4
+  volatility_floor: 0.05
+  buy_and_hold_above_volatility: null
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  mle_windows: [210, 294]
+  risk_aversions: [1.2, 1.6]
+  friction_multiplier: 2.0
+  hybrid_volatility_threshold: 0.10

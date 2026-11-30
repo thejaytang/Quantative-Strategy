@@ -1,0 +1,38 @@
+strategy: 627_convergence_rates_of_turnpike_theorems_f
+
+universe: [SPY, SHY, IEF, TLT]
+reserve_etf: BIL
+yield_quotes:
+  short: ^IRX
+  intermediate: ^FVX
+  long: ^TNX
+benchmark:
+  name: 60% SPY / 40% IEF
+  weights: {SPY: 0.60, IEF: 0.40}
+
+dates:
+  history_start: '2008-01-01'
+  start: '2010-01-01'
+  is_end: '2017-12-31'
+  end: '2025-12-31'
+
+execution:
+  signal_to_fill_sessions: 1
+  yield_availability_lag_sessions: 1
+  max_yield_staleness_sessions: 3
+  cost_bps: 3
+  slippage_bps: 5
+
+model:
+  lookback_sessions: 252
+  hedge_horizon_sessions: 252
+  risk_aversion: 5.0
+  return_ridge: 0.50
+  covariance_shrinkage: 0.15
+  max_var_radius: 0.995
+  max_risky_weight: 0.60
+
+robustness:
+  lookback_sessions: [210, 294]
+  hedge_horizon_sessions: [189, 315]
+  cost_multiplier: 2.0

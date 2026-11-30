@@ -1,0 +1,37 @@
+strategy: 665_dynamic_mean_variance_asset_allocation_i
+risky_symbols: [SPY, EFA, IEF, TLT, LQD, GLD]
+reserve_symbol: BIL
+rate_symbol: "^IRX"
+benchmark_weights:
+  SPY: 0.60
+  IEF: 0.40
+
+history_start: "2007-07-01"
+backtest_start: "2010-01-04"
+is_end: "2017-12-31"
+oos_start: "2018-01-01"
+backtest_end: "2025-12-31"
+
+signal_lag_sessions: 1
+rate_lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 3.0
+sessions_per_year: 252
+
+lookback_sessions: 504
+hedge_horizon_sessions: 63
+ckls_power: 0.50
+rate_offset_bps: 25.0
+max_annual_mean_reversion: 10.0
+risk_aversion: 4.0
+mean_shrinkage: 0.50
+slope_penalty: 1.0
+covariance_shrinkage: 0.25
+max_risky_weight: 0.65
+rate_grid_points: 201
+
+robustness:
+  ckls_powers: [0.35, 0.65]
+  hedge_horizons: [42, 84]
+  include_myopic_only: true
+  higher_cost_multiplier: 2.0

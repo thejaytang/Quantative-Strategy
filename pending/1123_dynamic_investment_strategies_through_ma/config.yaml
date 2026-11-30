@@ -1,0 +1,23 @@
+strategy: 1123_dynamic_investment_strategies_through_ma
+universe: [SPY, QQQ, EFA, IEF, TLT, GLD]
+risk_free: BIL
+data_start: '2008-01-02'
+evaluation_start: '2013-06-03'
+oos_start: '2019-01-02'
+end: '2025-12-31'
+lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 5.0
+model:
+  volatility_sessions: 22
+  states: 10
+  training_sessions: 1260
+  prior_per_transition: 1.0
+  min_state_scores: 15
+  diagonal_shrinkage: 0.05
+  seed: 1123
+  kmeans_initializations: 10
+robustness:
+  volatility_sessions: [16, 28]
+  states: [8, 12]
+  friction_multiplier: 2.0

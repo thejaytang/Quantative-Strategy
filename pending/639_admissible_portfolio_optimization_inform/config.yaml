@@ -1,0 +1,38 @@
+strategy: 639_admissible_portfolio_optimization_inform
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: equal_weight_sectors
+risk_free: BIL
+dates:
+  history_start: '2015-01-01'
+  start: '2017-01-01'
+  is_end: '2020-12-31'
+  end: '2025-12-31'
+drivers:
+  market: [SPY, HYG, TLT, GLD, UUP, '^VIX']
+  market_volatility: SPY
+  fred_series: T10Y2Y
+  fred_embargo_calendar_days: 14
+  fred_max_age_calendar_days: 35
+  fred_audit:
+    first_month: '2015-01-01'
+    last_month: '2025-12-01'
+    anchors_sha256: 786a60d332a2cd70f3f20e0aac96c25570fe32cb21e99042bd0abd95679b85b3
+model:
+  screening_sessions: 240
+  estimation_sessions: 120
+  block_gap_sessions: 5
+  max_drivers: 3
+  residual_correlation_tolerance: 0.30
+  volatility_sessions: 20
+  factor_half_life_sessions: 30
+  forecast_ridge: 0.25
+  mean_forecast_weight: 0.25
+  risk_aversion: 5.0
+  max_weight: 0.35
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+robustness:
+  estimation_sessions: [100, 140]
+  cost_multiplier: 2.0

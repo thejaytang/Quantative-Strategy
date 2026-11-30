@@ -1,0 +1,22 @@
+strategy: '558_ portfolio_optimization_of_indonesian_ban'
+universe: [JPM, BAC, WFC, C]
+risk_free_ticker: BIL
+
+data_start: '2012-01-03'
+backtest_start: '2014-01-02'
+is_end: '2022-12-30'
+backtest_end: '2026-10-30'
+
+lookback_sessions: 252
+window_sessions: 90
+risk_aversion: 5
+execution_lag_sessions: 1
+cost_bps: 10
+slippage_bps: 5
+
+robustness:
+  window_sessions: [75, 105]
+  risk_aversion: [4, 6]
+  higher_friction:
+    cost_bps: 20
+    slippage_bps: 10

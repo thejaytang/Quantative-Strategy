@@ -1,0 +1,31 @@
+strategy: 607_error_propagation_in_spectral_functional
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+treasury_etf: BIL
+data_start: '2007-06-01'
+backtest_start: '2009-01-05'
+is_end: '2019-12-31'
+end_inclusive: '2026-11-25'
+rebalance_weekday: 4
+signal_lag_sessions: 1
+
+parameters:
+  covariance_sessions: 90
+  components: 2
+  rotation_stride_sessions: 5
+  absorption_baseline_weeks: 52
+  absorption_z_threshold: 2.0
+  rotation_quantile: 0.95
+  bootstrap_draws: 199
+  bootstrap_seed: 607
+  use_rotation: true
+  equity_exposure: [1.0, 0.65, 0.35]
+  cost_bps: 3.0
+  slippage_bps: 2.0
+
+robustness:
+  covariance_75: {covariance_sessions: 75}
+  covariance_105: {covariance_sessions: 105}
+  absorption_z_1_75: {absorption_z_threshold: 1.75}
+  absorption_z_2_25: {absorption_z_threshold: 2.25}
+  absorption_only: {use_rotation: false}
+  double_friction: {cost_bps: 6.0, slippage_bps: 4.0}

@@ -1,0 +1,25 @@
+universe: [SPY, IEF, TLT, GLD, BIL]
+bill_etf: BIL
+data_start: '2007-07-01'
+start: '2009-01-01'
+is_end: '2018-12-31'
+end: '2025-12-31'
+signal_lag_sessions: 1
+cost_bps: 5.0
+slippage_bps: 5.0
+
+lookback_sessions: 252
+horizon_sessions: 63
+drift_shrinkage: 0.50
+covariance_shrinkage: 0.20
+risk_aversion_low: 3.0
+risk_aversion_high: 15.0
+drawdown_tail_fraction: 0.20
+drawdown_scale: 0.08
+high_weight_floor: 0.10
+risky_weight_cap: 0.50
+
+robust_lookbacks: [210, 294]
+robust_horizons: [42, 84]
+robust_fixed_high_weight: 0.50
+robust_cost_multiplier: 2.0

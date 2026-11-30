@@ -1,0 +1,29 @@
+strategy: 749_signature_trading_a_path_dependent_exten
+universe: [SPY, TLT, GLD]
+volatility_signal: "^VIX"
+excess_return_reference: BIL
+dates:
+  download_start: "2007-06-01"
+  evaluation_start: "2013-01-01"
+  is_end: "2018-12-31"
+  end: "2025-12-31"
+signal_lag_sessions: 1
+volatility_lag_sessions: 1
+model:
+  lookback_sessions: 60
+  signature_order: 2
+  horizon_sessions: 20
+  min_training_blocks: 50
+  risk_aversion: 6.0
+  interim_risk_weight: 0.5
+  covariance_ridge: 1.0
+  max_asset_weight: 0.65
+execution:
+  cost_bps: 2.0
+  slippage_bps: 3.0
+  turnover_band: 0.05
+robustness:
+  lookback_sessions: [45, 75]
+  risk_aversion: [4.0, 8.0]
+  first_order_only: true
+  cost_multiplier: 2.0

@@ -1,0 +1,24 @@
+strategy: "1006_ portfolio_optimisation_bridging_the_gap"
+universe: [SPY, EFA, EEM, VNQ, IEF, TLT, GLD, DBC]
+benchmark: SPY
+risk_free: BIL
+data_start: 2011-09-01
+start: 2013-01-02
+is_end: 2018-12-31
+end: 2023-12-29
+initial_capital: 500000
+signal_lag_sessions: 1
+distribution_delay_sessions: 21
+cost_bps: 5
+slippage_bps: 2
+lookback_sessions: 252
+mean_shrinkage: 0.50
+covariance_shrinkage: 0.20
+risk_aversion: 5.0
+max_weight: 0.40
+turnover_penalty: 0.05
+no_trade_band_bps: 25
+robustness:
+  - {lookback_sessions: 224}
+  - {lookback_sessions: 280}
+  - {cost_bps: 15, slippage_bps: 6}

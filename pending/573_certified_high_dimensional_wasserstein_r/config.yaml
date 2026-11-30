@@ -1,0 +1,25 @@
+strategy: 573_certified_high_dimensional_wasserstein_r
+universe: [AAPL, MSFT, AMZN, GOOG, GOOGL, UNH, JNJ, XOM, BRK-B, JPM, BIL]
+benchmark: SPY
+risk_free_proxy: BIL
+
+dates:
+  price_start: '2021-09-01'
+  start: '2023-01-01'
+  is_end: '2025-12-31'
+  end: '2026-10-31'
+
+model:
+  lookback_sessions: 252
+  wasserstein_radius: 0.01
+  utility_tolerance: 0.001
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+robustness:
+  wasserstein_radii: [0.005, 0.02]
+  lookback_sessions: [189, 315]
+  high_cost_bps: 15.0

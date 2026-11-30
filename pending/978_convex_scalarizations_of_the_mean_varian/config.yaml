@@ -1,0 +1,18 @@
+strategy: '978_ convex_scalarizations_of_the_mean_varian'
+universe: [SPY, QQQ, EFA, IEF, TLT, GLD, DBC]
+risk_free: BIL
+data_start: 2007-06-01
+start: 2010-01-01
+is_end: 2017-12-31
+end: 2025-12-31
+rebalance: monthly
+lag_sessions: 1
+lookback_sessions: 500
+return_scale: 100.0
+moment_weights: [0.75, 0.125, 0.05, 0.075]
+dividend_cash_lag_sessions: 21
+cost_bps: 2.0
+slippage_bps: 3.0
+robustness:
+  skew_weights: [0.025, 0.075]
+  friction_multiplier: 2.0

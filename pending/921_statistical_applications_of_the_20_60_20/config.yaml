@@ -1,0 +1,28 @@
+strategy: "921_ statistical_applications_of_the_20_60_20"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+cash_reference: BIL
+
+dates:
+  fetch_start: 2013-01-01
+  start: 2014-01-02
+  oos_start: 2025-04-01
+  end: 2026-11-24
+
+model:
+  lookback_sessions: 120
+  rebalance_sessions: 60
+  tail_fraction: 0.20
+  market_return_multiplier: 3.0
+  daily_return_floor: 0.0005
+  max_weight: 0.30
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+robustness:
+  lookback_sessions: [90, 150]
+  tail_fractions: [0.15, 0.25]
+  cost_multiplier: 2.0

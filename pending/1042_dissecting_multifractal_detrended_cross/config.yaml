@@ -1,0 +1,29 @@
+strategy: 1042_dissecting_multifractal_detrended_cross
+universe:
+  - [CANE, CORN]
+  - [USO, DBO]
+  - [XLE, VDE]
+risk_free: BIL
+dates:
+  download_start: '2013-01-01'
+  start: '2015-01-01'
+  is_end: '2020-12-31'
+  end: '2025-12-31'
+execution:
+  signal_lag_sessions: 1
+  commission_bps: 5
+  slippage_bps: 5
+model:
+  lookback: 126
+  box_sizes: [8, 12, 16, 24, 32]
+  moment_orders: [1, 2, 4]
+  min_sign_balance: 0.20
+  min_scaling_r2: 0.80
+  entry_z: 2.0
+  exit_z: 0.5
+  max_weeks: 8
+robustness:
+  lookbacks: [105, 147]
+  high_cost:
+    commission_bps: 20
+    slippage_bps: 20

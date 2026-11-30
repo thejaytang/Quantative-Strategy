@@ -1,0 +1,23 @@
+strategy: 527_mirror_descent_algorithms_for_risk_budge
+universe: [SPY, QQQ, TLT, GLD]
+risk_free: BIL
+
+prices_start: "2008-07-01"
+start: "2010-01-01"
+is_end: "2019-12-31"
+end: "2025-12-31"
+
+lookback_sessions: 252
+execution_lag_sessions: 1
+trading_cost_bps: 2.0
+slippage_bps: 3.0
+
+mirror_descent:
+  step_size: 1.0
+  radius: 100.0
+  tolerance: 1.0e-8
+  max_iterations: 4000
+
+robustness:
+  lookback_sessions: [231, 273]
+  friction_multiplier: 2.0

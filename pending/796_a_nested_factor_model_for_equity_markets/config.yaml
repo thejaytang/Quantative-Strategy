@@ -1,0 +1,27 @@
+strategy: "796_ a_nested_factor_model_for_equity_markets"
+market: SPY
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+risk_free_proxy: BIL
+warmup_start: "2007-06-01"
+start: "2010-01-04"
+is_end: "2019-12-31"
+end: "2025-12-31"
+cost_bps: 5.0
+slippage_bps: 5.0
+signal_lag_sessions: 1
+
+model:
+  lookback_sessions: 504
+  structure_lags: [1, 2, 4, 8, 16, 32]
+  forecast_sessions: 5
+  sector_weight: 0.50
+  hurst_prior: 0.11
+  hurst_prior_weight: 0.50
+  hurst_bounds: [0.01, 0.35]
+  target_annual_vol: 0.15
+
+robustness_is:
+  lookback_441: {model: {lookback_sessions: 441}}
+  lookback_567: {model: {lookback_sessions: 567}}
+  market_only: {model: {sector_weight: 0.0}}
+  double_friction: {cost_bps: 10.0, slippage_bps: 10.0}

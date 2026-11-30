@@ -1,0 +1,55 @@
+strategy: 493_dynamic_inclusion_and_bounded_multi_fact
+
+universe:
+  - SPY
+  - RSP
+  - QQQ
+  - VTV
+  - VUG
+  - IJJ
+  - IJK
+  - VBR
+  - VBK
+  - XLB
+  - XLC
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLRE
+  - XLU
+  - XLV
+  - XLY
+calendar_ticker: SPY
+risk_free_ticker: BIL
+
+data_start: '2008-01-01'
+start: '2010-01-01'
+is_end: '2018-12-31'
+end: '2025-12-31'
+
+parameters:
+  rebalance_months: [1, 7]
+  signal_lag_days: 1
+  min_history_days: 253
+  dollar_volume_days: 60
+  min_dollar_volume: 10000000
+  volatility_days: 60
+  max_annual_vol: 0.60
+  min_eligible: 4
+  momentum_lookback_days: 252
+  momentum_skip_days: 21
+  momentum_weight: 0.50
+  tilt_strength: 0.40
+  min_weight_multiple: 0.75
+  max_weight_multiple: 1.25
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+robustness:
+  lower_tilt: {tilt_strength: 0.30}
+  higher_tilt: {tilt_strength: 0.50}
+  lower_liquidity_floor: {min_dollar_volume: 7500000}
+  higher_liquidity_floor: {min_dollar_volume: 12500000}
+  higher_slippage: {slippage_bps: 20.0}

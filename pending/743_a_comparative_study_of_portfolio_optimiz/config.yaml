@@ -1,0 +1,18 @@
+strategy: "743_ a_comparative_study_of_portfolio_optimiz"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free: BIL
+data_start: '2007-06-01'
+evaluation_start: '2011-01-01'
+oos_start: '2018-01-01'
+end: '2024-12-31'
+lookback_sessions: 756
+signal_lag_sessions: 1
+gap_max_clusters: 4
+gap_reference_samples: 64
+gap_seed: 743
+commission_bps: 5
+slippage_bps: 5
+robustness:
+  lookback_sessions: [630, 882]
+  higher_cost_multiplier: 2

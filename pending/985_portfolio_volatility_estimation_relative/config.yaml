@@ -1,0 +1,73 @@
+strategy: 985_portfolio_volatility_estimation_relative
+data_start: "2009-01-01"
+start: "2010-01-04"
+is_end: "2023-03-16"
+end: "2025-12-31"
+benchmark: SPY
+risk_free: BIL
+universe:
+  - AAPL
+  - MSFT
+  - NVDA
+  - IBM
+  - ORCL
+  - CSCO
+  - GOOGL
+  - DIS
+  - CMCSA
+  - VZ
+  - T
+  - AMZN
+  - HD
+  - MCD
+  - NKE
+  - LOW
+  - PG
+  - KO
+  - PEP
+  - WMT
+  - COST
+  - JNJ
+  - UNH
+  - MRK
+  - PFE
+  - ABT
+  - JPM
+  - BAC
+  - WFC
+  - GS
+  - V
+  - XOM
+  - CVX
+  - COP
+  - EOG
+  - SLB
+  - CAT
+  - HON
+  - UNP
+  - UPS
+  - GE
+  - APD
+  - SHW
+  - NUE
+  - FCX
+  - NEE
+  - SO
+  - DUK
+  - AMT
+  - SPG
+model:
+  beta_window: 125
+  entropy_window: 10
+  alpha: 1.34
+  max_stocks: 15
+  min_cross_section: 20
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+robustness:
+  - {beta_window: 100}
+  - {beta_window: 150}
+  - {entropy_window: 8}
+  - {entropy_window: 12}
+  - {cost_bps: 10, slippage_bps: 10}

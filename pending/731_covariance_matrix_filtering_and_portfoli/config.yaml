@@ -1,0 +1,21 @@
+strategy: 731_covariance_matrix_filtering_and_portfoli
+universe: [SPY, IWM, EFA, EEM, VNQ, IEF, TLT, LQD, TIP, GLD, DBC]
+cash_proxy: BIL
+download_start: 2008-01-01
+backtest_start: 2016-01-04
+is_end: 2023-12-31
+backtest_end: 2025-12-31
+lag_sessions: 1
+cost_bps: 5
+slippage_bps: 2
+max_weight: 0.25
+weight_change_penalty: 0.02
+average_oracle:
+  lookback_sessions: 240
+  calibration_sessions: 1512
+  response_sessions: 20
+  calibration_stride: 20
+robustness:
+  lookback_sessions: [200, 280]
+  ledoit_wolf_windows: 3
+  cost_multiplier: 2

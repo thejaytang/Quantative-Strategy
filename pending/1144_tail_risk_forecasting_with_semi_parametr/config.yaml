@@ -1,0 +1,26 @@
+strategy: '1144_ tail_risk_forecasting_with_semi_parametr'
+universe: [SPY]
+risk_free_ticker: BIL
+dates:
+  download_start: 2007-06-01
+  first_session: 2011-01-03
+  oos_start: 2018-01-02
+  last_session: 2022-06-28
+model:
+  tail_probability: 0.05
+  training_sessions: 504
+  refit_every_sessions: 21
+  range_sessions: 20
+  tail_state_sessions: 63
+  threshold_sessions: 252
+  threshold_quantile: 0.80
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 5.0
+robustness:
+  tail_04: {model: {tail_probability: 0.04}}
+  tail_06: {model: {tail_probability: 0.06}}
+  threshold_75: {model: {threshold_quantile: 0.75}}
+  threshold_85: {model: {threshold_quantile: 0.85}}
+  double_execution_costs: {execution: {cost_bps: 4.0, slippage_bps: 10.0}}

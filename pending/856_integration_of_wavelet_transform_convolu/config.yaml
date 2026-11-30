@@ -1,0 +1,25 @@
+strategy: 856_ integration_of_wavelet_transform_convolu
+universe: [AAPL, AMZN, GE, MSFT]
+cash_proxy: BIL
+dates:
+  fetch_start: '2010-04-01'
+  backtest_start: '2013-10-01'
+  oos_start: '2021-10-01'
+  end: '2023-09-29'
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+model:
+  feature_sessions: 60
+  smoothing_sessions: 15
+  polynomial_order: 2
+  trend_sessions: [5, 21, 40]
+  wavelet_scales: [4, 8, 16, 32]
+  training_sessions: 756
+  forecast_sessions: 21
+  ridge_alpha: 25.0
+robustness:
+  smoothing_sessions: [11, 19]
+  ridge_alpha: [12.5, 50.0]
+  cost_multiplier: 2.0

@@ -1,0 +1,32 @@
+strategy: 1128_bayesian_forecasting_of_stock_returns_on
+# SPY is the first node in the graph and is excluded from the sector ranks.
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+excess_reference: BIL
+dates:
+  warmup_start: 2008-01-01
+  evaluation_start: 2011-01-03
+  is_end: 2018-12-31
+  end: 2025-12-31
+model:
+  parent_count: 1
+  level_discount: 0.993
+  parent_discount: 0.953
+  variance_discount: 0.922
+  prior_level_variance: 0.0001
+  prior_parent_variance: 0.01
+  prior_degrees_of_freedom: 5.0
+  prior_noise_scale: 0.001
+execution:
+  initial_cash: 100000.0
+  signal_lag_sessions: 1
+  top_n: 3
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  - {name: parent_discount_0.940, model: {parent_discount: 0.940}}
+  - {name: parent_discount_0.970, model: {parent_discount: 0.970}}
+  - {name: variance_discount_0.900, model: {variance_discount: 0.900}}
+  - {name: variance_discount_0.950, model: {variance_discount: 0.950}}
+  - {name: independent_dlms, model: {parent_count: 0}}
+  - {name: double_friction, execution: {cost_bps: 4.0, slippage_bps: 6.0}}

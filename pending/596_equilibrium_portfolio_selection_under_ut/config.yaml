@@ -1,0 +1,28 @@
+strategy: 596_equilibrium_portfolio_selection_under_ut
+universe: [SPY, VEA, IEF, GLD, VNQ, BIL]
+benchmark: SPY
+cash_proxy: BIL
+regime_assets: [SPY, IEF]
+dates:
+  history_start: "2007-08-01"
+  start: "2014-01-01"
+  is_end: "2019-12-31"
+  end: "2026-10-30"
+parameters:
+  zeta: 1.0
+  gamma: 0.1
+  decision_periods: 2
+  lookback_months: 72
+  regime_lookback_sessions: 63
+  pooled_observations: 24.0
+  risky_weight_cap: 0.45
+  signal_lag_sessions: 1
+  fee_bps: 3.0
+  slippage_bps: 2.0
+robustness:
+  lower_zeta: {zeta: 0.75}
+  higher_zeta: {zeta: 1.25}
+  lower_gamma: {gamma: 0.05}
+  higher_gamma: {gamma: 0.15}
+  single_period: {decision_periods: 1}
+  higher_cost: {fee_bps: 10.0, slippage_bps: 10.0}

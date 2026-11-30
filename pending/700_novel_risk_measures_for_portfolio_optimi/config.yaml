@@ -1,0 +1,23 @@
+strategy: '700_novel_risk_measures_for_portfolio_optimi'
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, EFA, EEM, VNQ, IEF, TLT, GLD]
+cash_reference: BIL
+dates:
+  data_start: '2007-06-01'
+  start: '2009-01-02'
+  is_end: '2016-12-30'
+  end: '2025-12-31'
+model:
+  lookback_sessions: 252
+  clusters: 8
+  covariance_shrinkage: 0.20
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+  distribution_delay_days: 60
+robustness:
+  lookback_sessions: [210, 294]
+  covariance_shrinkage: [0.10, 0.30]
+  stressed_execution:
+    cost_bps: 10.0
+    slippage_bps: 15.0

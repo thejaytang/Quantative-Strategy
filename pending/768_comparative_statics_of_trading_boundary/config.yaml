@@ -1,0 +1,35 @@
+strategy: 768_comparative_statics_of_trading_boundary
+universe:
+  risky: SPY
+  cash_rate: "^IRX"
+dates:
+  warmup_start: "2003-01-01"
+  start: "2005-01-03"
+  is_end: "2015-12-31"
+  end: "2025-12-31"
+execution:
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 3
+cash_rate:
+  min_lag_calendar_days: 1
+  max_age_calendar_days: 10
+model:
+  lookback_sessions: 252
+  horizon_sessions: 504
+  risk_aversion: 3.0
+  weight_grid_points: 401
+  quadrature_nodes: 7
+robustness:
+  - label: lookback_210
+    model: {lookback_sessions: 210}
+  - label: lookback_294
+    model: {lookback_sessions: 294}
+  - label: horizon_378
+    model: {horizon_sessions: 378}
+  - label: horizon_630
+    model: {horizon_sessions: 630}
+  - label: double_friction
+    execution: {cost_bps: 10, slippage_bps: 6}
+  - label: finer_weight_grid
+    model: {weight_grid_points: 801}

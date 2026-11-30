@@ -1,0 +1,38 @@
+strategy: 633_self_consistent_adjoint_policy_iteration
+universe: [SPY, XLF, XLK, XLE, XLV, IEF, GLD, HYG]
+cash_proxy: BIL
+benchmark: SPY
+factors:
+  equity: [SPY]
+  treasury_duration: [IEF, SHY]
+  credit: [HYG, IEI]
+dates:
+  warmup_start: 2008-01-02
+  start: 2009-01-01
+  is_end: 2017-12-31
+  end: 2025-12-31
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+model:
+  lookback_sessions: 120
+  factor_return_sessions: 21
+  ridge: 0.05
+  covariance_shrinkage: 0.20
+  transition_max_radius: 0.995
+  risk_aversion: 3.0
+  max_risky_weight: 0.35
+  policy_updates: 2
+  damping: 0.5
+  simulation_months: 3
+  simulation_step_sessions: 21
+  paths: 64
+  anchors_per_group: 12
+  broad_anchor_scale: 1.8
+  interpolation_bandwidth: 0.55
+  seed: 260802
+robustness:
+  is_lookback_sessions: [100, 140]
+  is_risk_aversion: [2.5, 3.5]
+  is_cost_multiplier: 2.0

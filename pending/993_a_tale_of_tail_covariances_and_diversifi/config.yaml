@@ -1,0 +1,28 @@
+strategy: 993_a_tale_of_tail_covariances_and_diversifi
+universe:
+  assets: [SPY, IWM, EFA, EEM, VNQ, IEF, TLT, GLD, DBC]
+  risk_free: BIL
+dates:
+  data_start: 2013-05-01
+  evaluation_start: 2014-10-01
+  oos_start: 2018-10-01
+  end: 2025-12-31
+model:
+  tail_order: 2
+  lookback_sessions: 252
+  max_weight: 0.30
+  ridge: 0.05
+  risk_measure: tail_covariance
+execution:
+  lag_sessions: 1
+  commission_bps: 5
+  slippage_bps: 5
+robustness:
+  - label: lookback_189
+    model: {lookback_sessions: 189}
+  - label: lookback_315
+    model: {lookback_sessions: 315}
+  - label: minimum_variance
+    model: {risk_measure: variance}
+  - label: double_friction
+    execution: {commission_bps: 10, slippage_bps: 10}

@@ -1,0 +1,27 @@
+strategy: 925_a_geometric_approach_to_asset_allocation
+universe: [SPY, QQQ, EFA, IEF, TLT, GLD]
+cash_proxy: BIL
+data_start: "2008-01-01"
+backtest_start: "2010-01-01"
+is_end: "2019-12-31"
+backtest_end: "2025-12-31"
+
+lag_sessions: 1
+cost_bps: 2
+slippage_bps: 3
+model:
+  prior_cov_sessions: 252
+  momentum_sessions: 252
+  view_cov_sessions: 63
+  diagonal_shrinkage: 0.10
+  risk_aversion: 2.5
+  confidence: 0.05
+relative_views:
+  - {QQQ: 1, SPY: -1}
+  - {SPY: 1, EFA: -1}
+  - {SPY: 2, QQQ: 2, EFA: 2, IEF: -3, TLT: -3}
+  - {GLD: 2, IEF: -1, TLT: -1}
+robustness:
+  confidence: [0.025, 0.075]
+  view_cov_sessions: [42, 84]
+  friction_multiplier: 2

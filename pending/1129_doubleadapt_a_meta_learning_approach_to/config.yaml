@@ -1,0 +1,57 @@
+strategy: "1129_ doubleadapt_a_meta_learning_approach_to"
+universe:
+  - AAPL
+  - AMZN
+  - MSFT
+  - ORCL
+  - CSCO
+  - QCOM
+  - JPM
+  - BAC
+  - WFC
+  - GS
+  - XOM
+  - CVX
+  - COP
+  - SLB
+  - UNH
+  - JNJ
+  - PFE
+  - MRK
+  - PG
+  - KO
+  - PEP
+  - WMT
+  - HD
+  - MCD
+  - CAT
+  - HON
+  - UPS
+  - UNP
+  - NEE
+  - DUK
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: 2013-01-01
+evaluation_start: 2016-01-01
+oos_start: 2020-01-01
+end_exclusive: 2026-01-01
+commission_bps: 5
+slippage_bps: 5
+signal_lag_sessions: 1
+rebalance_sessions: 5
+top_fraction: 0.20
+model:
+  horizon_sessions: 5
+  support_sessions: 20
+  query_sessions: 20
+  heads: 8
+  temperature: 10.0
+  inner_rate: 0.05
+  model_rate: 0.001
+  data_rate: 0.01
+  label_penalty: 0.5
+  seed: 589
+robustness:
+  support_sessions: [15, 25]
+  cost_multiplier: 2

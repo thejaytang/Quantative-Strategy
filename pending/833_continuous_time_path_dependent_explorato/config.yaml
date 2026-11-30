@@ -1,0 +1,37 @@
+strategy: "833_ continuous_time_path_dependent_explorato"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+cash_reference: BIL
+
+dates:
+  data_start: "2008-01-01"
+  backtest_start: "2009-01-01"
+  is_end: "2023-03-31"
+  backtest_end: "2025-12-31"
+
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+
+model:
+  cluster_lookback: 120
+  moment_lookback: 75
+  clusters: 4
+  cumulative_similarity_weight: 0.50
+  anneal_start_temperature: 0.20
+  anneal_end_temperature: 0.002
+  anneal_steps: 240
+  anneal_restarts: 2
+  seed: 833
+  mean_shrinkage: 0.65
+  diagonal_shrinkage: 0.15
+  max_weight: 0.45
+  base_risk_aversion: 4.0
+  drawdown_halflife: 21
+  drawdown_sensitivity: 10.0
+
+robustness:
+  moment_lookbacks: [60, 90]
+  drawdown_sensitivities: [7.0, 13.0]
+  higher_friction_multiplier: 2.0

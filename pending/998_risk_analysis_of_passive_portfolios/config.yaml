@@ -1,0 +1,31 @@
+strategy: '998_ risk_analysis_of_passive_portfolios'
+universe:
+  - AXISBANK.NS
+  - DRREDDY.NS
+  - HDFCBANK.NS
+  - ICICIBANK.NS
+  - INFY.NS
+  - RELIANCE.NS
+  - TCS.NS
+  - WIPRO.NS
+benchmark: NIFTYBEES.NS
+session_index: '^NSEI'
+fx: 'INR=X'
+risk_free: BIL
+data_start: '2019-10-01'
+start: '2020-07-01'
+is_end: '2022-02-23'
+end: '2025-12-31'
+rebalance_months: 1
+lag_sessions: 1
+cost_bps: 12.0
+slippage_bps: 5.0
+sessions_per_year: 252
+risk_window_sessions: 63
+shrinkage_prior_c: 0.01
+tail_probability: 0.05
+stress_start: '2021-08-24'
+stress_end: '2022-08-23'
+robustness:
+  rebalance_months: [2, 3]
+  cost_multiplier: 2.0

@@ -1,0 +1,32 @@
+strategy: 1100_decision_induced_ranking_explains_predic
+universe: [EEM, EFA, JPXN, SPY, XLK, VTI, AGG, DBC]
+risk_free: BIL
+dates:
+  warmup_start: '2017-01-01'
+  start: '2020-01-01'
+  oos_start: '2023-01-01'
+  end: '2025-12-31'
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 50
+  slippage_bps: 5
+  distribution_cash_delay_days: 60
+model:
+  momentum_sessions: [21, 63, 126, 252]
+  volatility_sessions: 63
+  training_months: 12
+  ridge_alpha: 10.0
+  covariance_sessions: 220
+  covariance_ridge: 0.000001
+  monthly_sessions: 21
+portfolio:
+  risk_aversion: 20.0
+  turnover_penalty_bps: 50
+  score_transform: clip
+  score_limit: 0.10
+  adjustment: 0.10
+robustness:
+  adjustments: [0.05, 0.20]
+  risk_aversions: [10.0, 50.0]
+  score_transform: rescale
+  friction_multiplier: 2.0

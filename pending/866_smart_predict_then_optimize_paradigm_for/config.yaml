@@ -1,0 +1,22 @@
+strategy: 866_smart_predict_then_optimize_paradigm_for
+universe: [SPY, EFA, IEF, TLT, GLD, DBC, VNQ]
+benchmark: SPY
+risk_free: BIL
+data_start: '2014-06-02'
+backtest_start: '2016-01-01'
+oos_start: '2021-01-01'
+data_end_exclusive: '2025-01-01'
+lag_sessions: 1
+cost_bps: 50
+slippage_bps: 2
+model:
+  training_sessions: 252
+  label_sessions: 21
+  max_weight: 0.30
+  epochs: 20
+  batch_size: 63
+  learning_rate: 0.001
+  seed: 866
+robustness:
+  training_sessions: [231, 273]
+  higher_cost_bps: 100

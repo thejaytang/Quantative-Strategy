@@ -1,0 +1,30 @@
+strategy: "934_ markowitz_portfolio_construction_at_seve"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+risk_free: BIL
+dates:
+  data_start: "2007-06-01"
+  start: "2009-01-02"
+  is_end: "2016-12-30"
+  end: "2025-12-31"
+execution:
+  lag_sessions: 1
+  distribution_delay_sessions: 30
+  cost_bps: 5.0
+  slippage_bps: 5.0
+model:
+  lookback_sessions: 252
+  covariance_halflife_sessions: 125
+  horizon_sessions: 21
+  mean_shrinkage: 0.50
+  mean_uncertainty: 0.50
+  covariance_uncertainty: 0.020
+  risk_aversion: 6.0
+  max_weight: 0.30
+robustness:
+  mean_uncertainty_low: {model: {mean_uncertainty: 0.40}}
+  mean_uncertainty_high: {model: {mean_uncertainty: 0.60}}
+  covariance_uncertainty_low: {model: {covariance_uncertainty: 0.016}}
+  covariance_uncertainty_high: {model: {covariance_uncertainty: 0.024}}
+  risk_aversion_low: {model: {risk_aversion: 4.8}}
+  risk_aversion_high: {model: {risk_aversion: 7.2}}
+  double_cost_and_slippage: {execution: {cost_bps: 10.0, slippage_bps: 10.0}}

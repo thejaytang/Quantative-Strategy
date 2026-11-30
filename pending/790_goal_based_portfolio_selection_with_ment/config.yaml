@@ -1,0 +1,45 @@
+strategy: 790_goal_based_portfolio_selection_with_ment
+
+universe:
+  safety: AGG
+  growth: SPY
+  reserve: BIL
+
+dates:
+  data_start: 2007-06-01
+  backtest_start: 2009-01-01
+  oos_start: 2019-01-01
+  end: 2024-12-31
+
+goals:
+  initial_budget: 8500.0
+  safety_target: 5000.0
+  growth_target: 4000.0
+  safety_initial_weight: 0.5555555555555556
+  safety_months: 12
+  growth_months: 24
+  safety_priority: 1.0
+  growth_to_safety_penalty: 0.30
+  safety_to_growth_penalty: 0.10
+
+model:
+  lookback_sessions: 252
+  annual_log_drift_prior:
+    safety: 0.02
+    growth: 0.05
+  drift_prior_weight: 0.75
+  grid_points: 61
+  grid_max_budget_multiple: 2.0
+  transfer_fractions: [0.10, 0.25, 0.50, 0.75, 1.00]
+
+execution:
+  lag_sessions: 1
+  commission_bps: 1.0
+  slippage_bps: 2.0
+
+benchmark:
+  growth_weight: 0.60
+
+robustness:
+  growth_to_safety_penalties: [0.20, 0.40]
+  higher_cost_multiplier: 2.0

@@ -1,0 +1,21 @@
+strategy: '666_ strictly_monotone_mean_variance_preferen'
+universe: [SPY, EFA, EEM, IEF, TLT, GLD, DBC, VNQ]
+risk_free_ticker: BIL
+
+data_start: '2007-07-01'
+start_date: '2009-01-01'
+is_end: '2017-12-31'
+end_date: '2025-12-31'
+
+lookback_sessions: 252
+scenario_horizon_sessions: 21
+risk_aversion: 10.0
+density_floor: 0.50
+signal_lag_sessions: 1
+costs_bps: 5.0
+slippage_bps: 3.0
+
+robustness:
+  risk_aversion: [8.0, 12.0]
+  density_floor: [0.40, 0.60]
+  friction_multiplier: 2.0

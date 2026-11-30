@@ -1,0 +1,34 @@
+strategy: 844_optimal_portfolio_execution_in_a_regime
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+regime_ticker: SPY
+cash_reference: BIL
+data_start: '2015-11-02'
+backtest_start: '2018-01-02'
+is_end: '2023-06-30'
+backtest_end: '2025-12-31'
+initial_capital: 5000000
+signal_lag_sessions: 1
+commission_bps: 1
+slippage_bps: 2
+
+regime_vol_days: 21
+regime_threshold_days: 252
+regime_quantile: 0.70
+estimation_days: 252
+regime_prior_days: 35
+transition_pseudocount: 1
+covariance_shrinkage: 0.25
+momentum_days: 126
+momentum_scale: 0.35
+target_risk_aversion: 4.0
+target_invested: 0.98
+max_weight: 0.25
+
+execution_slices: 10
+execution_risk_aversion: 12.0
+impact_scale: 0.20
+
+robustness:
+  lower_execution_risk: {execution_risk_aversion: 9.0}
+  higher_execution_risk: {execution_risk_aversion: 15.0}
+  doubled_linear_cost: {commission_bps: 2, slippage_bps: 4}

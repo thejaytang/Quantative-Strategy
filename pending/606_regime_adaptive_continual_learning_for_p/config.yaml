@@ -1,0 +1,43 @@
+strategy: 606_regime_adaptive_continual_learning_for_p
+universe: [SPY, EFA, TLT, IEF, TIP, GLD]
+risk_free_ticker: BIL
+
+dates:
+  history_start: 2004-11-18
+  first_session: 2008-05-01
+  is_end: 2020-04-30
+  last_session: 2025-04-29
+
+features:
+  equity: SPY
+  long_treasury: TLT
+  nominal_treasury: IEF
+  inflation_linked_treasury: TIP
+  long_yield: ^TNX
+  short_yield: ^IRX
+  yield_lag_sessions: 1
+  yield_max_age_days: 10
+  volatility_sessions: 21
+  trend_sessions: 63
+
+model:
+  regimes: 3
+  training_sessions: 756
+  prior_sessions: 126
+  covariance_diagonal_share: 0.20
+  gmm_regularization: 0.0001
+  gmm_restarts: 3
+  risk_aversion: 6.0
+  max_asset_weight: 0.55
+  annual_volatility_target: 0.10
+  seed: 606
+
+execution:
+  lag_sessions: 1
+  cost_bps: 10
+  slippage_bps: 5
+  distribution_delay_days: 60
+
+robustness:
+  regimes: [2, 4, 1]
+  higher_cost_bps: 20

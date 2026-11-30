@@ -1,0 +1,39 @@
+strategy: "830_ random_matrix_theory_and_nested_clustere"
+universe:
+  - SPY
+  - QQQ
+  - MDY
+  - IWM
+  - EFA
+  - EEM
+  - VNQ
+  - XLE
+  - XLF
+  - XLI
+  - XLV
+  - XLP
+  - XLU
+  - IEF
+  - TLT
+  - TIP
+  - LQD
+  - HYG
+  - GLD
+  - DBC
+risk_free: BIL
+dates:
+  fetch_start: 2008-01-01
+  backtest_start: 2010-01-04
+  oos_start: 2018-01-01
+  backtest_end: 2025-12-31
+model:
+  lookback_sessions: 252
+  max_clusters: 6
+  random_seed: 830
+execution:
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+robustness:
+  lookback_sessions: [210, 294]
+  friction_multiplier: 2

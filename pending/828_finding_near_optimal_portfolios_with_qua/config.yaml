@@ -1,0 +1,33 @@
+strategy: "828_ finding_near_optimal_portfolios_with_qua"
+universe: [SPY, QQQ, IWM, EFA, TLT, IEF, GLD, VNQ, DBC, BIL]
+risk_free_proxy: BIL
+dates:
+  warmup_start: 2007-06-01
+  start: 2009-01-02
+  is_end: 2018-12-31
+  end: 2025-12-31
+execution:
+  lag_sessions: 1
+  distribution_cash_delay_days: 30
+annualization_sessions: 252
+model:
+  lookback_sessions: 252
+  risk_aversion: 4.0
+  tolerance: 0.10
+  commission_bps: 2.0
+  slippage_bps: 3.0
+  use_archive: true
+archive:
+  seed: 828
+  niches: 64
+  centroid_samples: 6000
+  initial_samples: 256
+  generations: 24
+  batch_size: 128
+  mutation: 0.04
+robustness:
+  - {name: tighter_region, tolerance: 0.075}
+  - {name: wider_region, tolerance: 0.125}
+  - {name: shorter_window, lookback_sessions: 210}
+  - {name: double_friction, commission_bps: 4.0, slippage_bps: 6.0}
+  - {name: mean_variance_reference, use_archive: false}

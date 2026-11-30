@@ -1,0 +1,34 @@
+strategy: 1131_lsr_igru_stock_trend_prediction_based_on
+data:
+  start: '2016-08-01'
+  end: '2025-12-31'
+  benchmark: SPY
+  risk_free: BIL
+  industries:
+    technology: [AAPL, MSFT, INTC, CSCO, ORCL, IBM]
+    financials: [JPM, BAC, WFC, C, GS, USB]
+    health_care: [JNJ, MRK, PFE, ABBV, UNH, MDT]
+    industrials: [CAT, DE, UNP, UPS, HON, GD]
+    staples: [PG, KO, PEP, WMT, COST, CL]
+    discretionary: [AMZN, HD, MCD, NKE, SBUX, LOW]
+    energy: [XOM, CVX, COP, EOG, SLB, OXY]
+    utilities: [NEE, DUK, SO, AEP, WEC, XEL]
+backtest:
+  start: '2018-01-02'
+  is_end: '2022-12-30'
+  lag_sessions: 1
+  initial_capital: 1000000.0
+  costs_bps: 5.0
+  slippage_bps: 5.0
+  dividend_cash_delay_days: 45
+model:
+  graph_window: 60
+  feature_window: 20
+  short_window: 5
+  train_window_sessions: 252
+  min_training_weeks: 30
+  top_k: 20
+  logistic_c: 1.0
+robustness:
+  logistic_c: [0.5, 2.0]
+  costs_multiplier: 2.0

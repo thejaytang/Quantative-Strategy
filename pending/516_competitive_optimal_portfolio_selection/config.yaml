@@ -1,0 +1,27 @@
+strategy: "516_ competitive_optimal_portfolio_selection"
+
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free_proxy: BIL
+
+dates:
+  download_start: "2007-06-01"
+  sample_start: "2009-01-02"
+  oos_start: "2018-01-01"
+  sample_end: "2025-12-31"  # Inclusive
+
+execution_lag_sessions: 1
+parameters:
+  lookback_sessions: 252
+  risk_aversion: 10.0
+  peer_weight: 1.0
+  cost_bps: 3.0
+  slippage_bps: 2.0
+
+robustness:
+  lookback_sessions: [189, 315]
+  risk_aversion: [7.5, 12.5]
+  peer_weight: [0.8, 0.9]
+  higher_friction:
+    cost_bps: 10.0
+    slippage_bps: 10.0

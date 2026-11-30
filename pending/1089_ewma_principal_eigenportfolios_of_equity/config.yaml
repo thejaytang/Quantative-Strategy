@@ -1,0 +1,46 @@
+strategy: 1089_ewma_principal_eigenportfolios_of_equity
+
+# Four established U.S. stocks per sector, in sector order.
+universe:
+  [AAPL, MSFT, IBM, TXN,
+   DIS, CMCSA, VZ, T,
+   HD, MCD, NKE, LOW,
+   PG, KO, PEP, WMT,
+   XOM, CVX, COP, SLB,
+   JPM, BAC, WFC, GS,
+   JNJ, MRK, UNH, ABT,
+   CAT, HON, UNP, DE,
+   NEM, SHW, APD, ECL,
+   AMT, PLD, SPG, O,
+   NEE, DUK, SO, AEP]
+benchmark: SPY
+equal_weight_benchmark: RSP
+risk_free_proxy: BIL
+
+data_start: 2015-01-02
+start: 2018-01-03
+is_end: 2021-12-31
+end: 2026-08-21
+warmup_sessions: 756
+execution_lag_sessions: 1
+rebalance_interval: 21
+
+parameters:
+  volatility_half_life: 60
+  matrix_half_life: 252
+  min_volatility_observations: 20
+  min_names: 30
+  max_return_gap_days: 4
+  volatility_floor: 0.0001
+  standardized_return_clip: 10
+  min_signed_loading_fraction: 0.001
+  cost_bps: 5
+  slippage_bps: 5
+
+# Each case overrides only the listed defaults and runs on IS dates.
+robustness:
+  - {volatility_half_life: 45}
+  - {volatility_half_life: 75}
+  - {matrix_half_life: 189}
+  - {matrix_half_life: 315}
+  - {cost_bps: 10, slippage_bps: 10}

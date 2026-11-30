@@ -1,0 +1,31 @@
+strategy: '1011_ optimizing_sparse_mean_reverting_portfol'
+universe: [KO, PEP, PG, CL, WMT, COST, JPM, BAC, WFC, XOM, CVX, COP]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: '2010-01-01'
+is_start: '2012-01-01'
+oos_start: '2019-01-01'
+end: '2025-12-31'  # Inclusive.
+execution_lag_sessions: 1
+trading_days_per_year: 252
+
+model:
+  lookback: 252
+  basket_size: 5
+  min_spread_std: 0.01
+  min_half_life_sessions: 2
+  max_half_life_sessions: 63
+  covariance_ridge_fraction: 0.000001
+  entry_z: 2.0
+  max_position_sessions: 63
+  gross_weight: 0.75
+
+costs:
+  transaction_bps: 5.0
+  slippage_bps: 5.0
+  annual_short_borrow_bps: 50.0
+
+robustness:
+  basket_sizes: [4, 6]
+  entry_z_values: [1.75, 2.25]
+  friction_multiplier: 2.0

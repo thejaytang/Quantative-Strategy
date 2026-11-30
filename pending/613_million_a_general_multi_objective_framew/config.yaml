@@ -1,0 +1,26 @@
+strategy: 613_million_a_general_multi_objective_framew
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free_proxy: BIL
+dates:
+  data_start: 2007-06-01
+  evaluation_start: 2010-01-01
+  is_end: 2018-12-31
+  evaluation_end: 2025-12-31
+specification:
+  feature_days: 60
+  training_sessions: 504
+  forecast_sessions: 21
+  covariance_sessions: 126
+  ridge_alpha: 10.0
+  max_weight: 0.35
+  target_volatility: 0.14
+  lag_sessions: 1
+  cost_bps: 3.0
+  slippage_bps: 5.0
+robustness:
+  feature_50_sessions: {feature_days: 50}
+  feature_70_sessions: {feature_days: 70}
+  target_12_percent: {target_volatility: 0.12}
+  target_16_percent: {target_volatility: 0.16}
+  higher_execution_cost: {cost_bps: 10.0, slippage_bps: 10.0}

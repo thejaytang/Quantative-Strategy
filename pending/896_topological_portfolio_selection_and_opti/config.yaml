@@ -1,0 +1,26 @@
+strategy: 896_topological_portfolio_selection_and_opti
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: '2008-01-02'
+backtest_start: '2010-01-01'
+oos_start: '2017-01-01'
+end_exclusive: '2026-01-01'
+
+parameters:
+  lookback_sessions: 126
+  rebalance_sessions: 84
+  signal_lag_sessions: 1
+  bootstrap_repetitions: 128
+  edge_frequency: 0.6666666666666666
+  minimum_assets: 3
+  random_seed: 896
+  commission_bps: 10
+  slippage_bps: 10
+
+robustness:
+  lookback_105: {lookback_sessions: 105}
+  lookback_147: {lookback_sessions: 147}
+  edge_frequency_60: {edge_frequency: 0.60}
+  edge_frequency_75: {edge_frequency: 0.75}
+  doubled_cost: {commission_bps: 20, slippage_bps: 20}

@@ -1,0 +1,33 @@
+strategy: 744_beyond_var_and_cvar_topological_risk_mea
+universe: [AAPL, MSFT, GOOGL]
+risk_free_ticker: BIL
+data_start: 2007-07-01
+start: 2010-01-04
+oos_start: 2023-10-30
+end: 2026-11-25
+execution_lag_sessions: 1
+initial_capital: 100000
+commission_bps: 2
+slippage_bps: 3
+
+# Consecutive, equally sized reference and recent halves.
+point_cloud_sessions: 252
+threshold_history_sessions: 252
+trigger_quantile: 0.90
+expected_shortfall_tail: 0.05
+stress_equity_weight: 0.50
+
+robustness:
+  - name: cloud_210
+    point_cloud_sessions: 210
+  - name: cloud_294
+    point_cloud_sessions: 294
+  - name: threshold_85
+    trigger_quantile: 0.85
+  - name: threshold_95
+    trigger_quantile: 0.95
+  - name: double_friction
+    commission_bps: 4
+    slippage_bps: 6
+  - name: expected_shortfall_only
+    score: expected_shortfall

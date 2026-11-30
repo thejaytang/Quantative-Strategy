@@ -1,0 +1,23 @@
+strategy: 600_ market_based_variance_of_market_portfoli
+universe:
+  equity: SPY
+  defensive: BIL
+  sectors: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+data_start: '2007-06-01'
+backtest_start: '2008-01-02'
+is_end: '2016-12-30'
+backtest_end: '2026-10-30'
+execution_lag_sessions: 1
+model:
+  lookback_sessions: 45
+  target_vol: 0.12
+  fees_bps: 2
+  slippage_bps: 3
+  use_volume: true
+robustness:
+  lookback_30: {lookback_sessions: 30}
+  lookback_60: {lookback_sessions: 60}
+  target_10pct: {target_vol: 0.10}
+  target_14pct: {target_vol: 0.14}
+  constant_volume: {use_volume: false}
+  triple_friction: {fees_bps: 6, slippage_bps: 9}

@@ -1,0 +1,31 @@
+strategy: 918_autonomous_sparse_mean_cvar_portfolio_op
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, EFA, IEF, GLD]
+benchmark: SPY
+risk_free_proxy: BIL
+dates:
+  fetch_start: 2008-11-01
+  evaluation_start: 2010-01-01
+  oos_start: 2020-01-01
+  end_exclusive: 2026-01-01
+execution:
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+  distribution_cash_delay_days: 90
+model:
+  lookback_sessions: 252
+  confidence: 0.99
+  cardinality: 4
+  max_weight: 0.40
+  monthly_return_target: 0.02
+  sessions_per_month: 21
+  return_gap_floor_bps: 2.5
+  penalty_segments: 16
+  solver_relative_gap: 0.0001
+  solver_time_limit_seconds: 2.0
+robustness:
+  cardinalities: [3, 5]
+  confidences: [0.975]
+  high_friction:
+    cost_bps: 15
+    slippage_bps: 15

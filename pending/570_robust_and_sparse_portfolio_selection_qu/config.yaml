@@ -1,0 +1,94 @@
+strategy: '570_ robust_and_sparse_portfolio_selection_qu'
+history_start: '2012-01-01'
+start: '2014-01-01'
+is_end: '2020-12-31'
+end: '2025-12-31'
+benchmark: SPY
+risk_free: BIL
+
+universe:
+  - AAPL
+  - ABBV
+  - ABT
+  - ADBE
+  - AMAT
+  - AMD
+  - AMGN
+  - AMZN
+  - AXP
+  - BA
+  - BAC
+  - BRK-B
+  - C
+  - CAT
+  - CMCSA
+  - COST
+  - CRM
+  - CSCO
+  - CVX
+  - DE
+  - DIS
+  - GE
+  - GILD
+  - GOOGL
+  - GS
+  - HD
+  - HON
+  - IBM
+  - INTC
+  - JNJ
+  - JPM
+  - KO
+  - LLY
+  - LMT
+  - LOW
+  - MA
+  - MCD
+  - MDLZ
+  - META
+  - MRK
+  - MS
+  - MSFT
+  - NFLX
+  - NKE
+  - NVDA
+  - ORCL
+  - PEP
+  - PFE
+  - PG
+  - QCOM
+  - RTX
+  - SBUX
+  - SLB
+  - T
+  - TMO
+  - TXN
+  - UNH
+  - UNP
+  - UPS
+  - USB
+  - V
+  - VZ
+  - WFC
+  - WMT
+  - XOM
+
+model:
+  lookback: 252
+  liquidity_lookback: 63
+  eligible_count: 50
+  risk_aversion: 3.0
+  uncertainty_multiplier: 1.0
+  fixed_penalty: 0.005
+  penalty_cap_weight: 0.05
+  max_weight: 0.20
+
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 5.0
+
+robustness:
+  uncertainty_multipliers: [0.75, 1.25]
+  fixed_penalties: [0.00375, 0.00625]
+  cost_and_slippage_multiplier: 2.0

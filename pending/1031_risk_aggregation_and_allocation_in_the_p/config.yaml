@@ -1,0 +1,26 @@
+strategy: "1031_ risk_aggregation_and_allocation_in_the_p"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+market_factor: SPY
+risk_free: BIL
+
+dates:
+  data_start: 2007-06-01
+  start: 2010-01-04
+  is_end: 2018-12-31
+  end: 2025-12-31
+
+model:
+  lookback_sessions: 500
+  tail_fraction: 0.05
+  tail_risk_floor_fraction: 0.25
+  scenario_pairing: recombined
+
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+robustness:
+  lookback_sessions: [400, 600]
+  tail_fractions: [0.04, 0.06]
+  alternative_scenario_pairing: matched

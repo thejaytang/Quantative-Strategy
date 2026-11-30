@@ -1,0 +1,32 @@
+strategy: 635_ex_ante_and_scenario_conditional_value_o
+universe: [SPY, EFA, IEF, GLD, VNQ, DBC]
+cash_proxy: BIL
+benchmark: SPY
+dates:
+  history_start: '2009-01-01'
+  start: '2014-01-01'
+  is_end: '2019-12-31'
+  end: '2025-12-31'
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+model:
+  price_window_sessions: 60
+  prior_annual_excess: 0.04
+  prior_annual_drift_variance: 0.09
+  covariance_diagonal_weight: 0.20
+  decision_horizon_years: 0.08333333333333333
+  risk_aversion: 4.0
+  max_risky_weight: 0.40
+  macro_series: DFEDTARU
+  macro_publication_lag_days: 2
+  macro_change_sessions: 63
+  macro_change_threshold_pp: 0.25
+  macro_history_months: 120
+  macro_min_matching_months: 6
+  macro_precision_fraction: 0.50
+robustness:
+  price_window_sessions: [45, 75]
+  macro_precision_fraction: [0.25, 0.75]
+  execution_cost_multiplier: 2.0

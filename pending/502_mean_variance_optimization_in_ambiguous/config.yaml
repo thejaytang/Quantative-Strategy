@@ -1,0 +1,32 @@
+strategy: 502_ mean_variance_optimization_in_ambiguous
+universe: [SPY, EFA, IEF, TLT, GLD]
+benchmark: SPY
+excess_reference: BIL
+
+dates:
+  warmup_start: 2008-01-01
+  start: 2010-01-04
+  is_end: 2018-12-31
+  end: 2025-12-31
+
+execution:
+  signal_lag_sessions: 1
+  fred_lag_sessions: 2
+  cost_bps: 2.0
+  slippage_bps: 3.0
+
+model:
+  prior_days: 252
+  learning_days: 60
+  prior_strength_days: 60
+  horizon_days: 21
+  covariance_shrinkage: 0.10
+  risk_aversion: 2.0
+  ambiguity_aversion: 6.0
+
+robustness:
+  learning_days: [45, 75]
+  risk_aversion: [1.5, 2.5]
+  ambiguity_aversion: [4.0, 8.0]
+  higher_cost_bps: 4.0
+  higher_slippage_bps: 6.0

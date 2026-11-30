@@ -1,0 +1,33 @@
+strategy: "984_ optimizing_portfolios_with_pakistan_expo"
+universe: [VWO, IEMG, EEM, EEMV, EEMS, EWX, VXUS, VT]
+risk_free_proxy: BIL
+dates:
+  price_start: 2016-01-01
+  start: 2019-11-13
+  is_end: 2021-11-30
+  end: 2024-01-19
+execution:
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+  distribution_settlement_sessions: 30
+model:
+  lookback_sessions: 252
+  confidence: 0.95
+  ewma_decay: 0.94
+  mean_shrink: 0.75
+  max_weight: 0.35
+  filtered_scenarios: true
+robustness:
+  - name: lookback_189
+    model: {lookback_sessions: 189}
+  - name: lookback_315
+    model: {lookback_sessions: 315}
+  - name: confidence_925
+    model: {confidence: 0.925}
+  - name: confidence_975
+    model: {confidence: 0.975}
+  - name: double_cost_and_slippage
+    friction_multiplier: 2
+  - name: unfiltered_historical_scenarios
+    model: {filtered_scenarios: false}

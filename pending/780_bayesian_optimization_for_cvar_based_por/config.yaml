@@ -1,0 +1,28 @@
+strategy: 780_bayesian_optimization_for_cvar_based_por
+universe: [SPY, EFA, EEM, IEF, TLT, GLD, DBC, BIL]
+benchmark: SPY
+risk_free_proxy: BIL
+dates:
+  warmup_start: 2008-09-01
+  start: 2010-01-04
+  is_end: 2017-12-29
+  end: 2025-12-31
+execution:
+  lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+model:
+  lookback_sessions: 252
+  confidence: 0.95
+  minimum_annual_return: 0.04
+  gp_length_scale: 1.0
+  gp_noise_variance: 0.0000001
+  candidate_draws: 256
+  initial_draws: 8
+  ei_steps: 12
+  seed: 780
+robustness:
+  confidence: [0.925, 0.975]
+  minimum_annual_return: [0.03, 0.05]
+  execution_cost_multiplier: 3.0
+  exact_linear_program: true

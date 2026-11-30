@@ -1,0 +1,25 @@
+strategy: "567_ unified_approach_to_portfolio_optimizati"
+universe: [XLE, XOM, CVX, COP]
+benchmark: XLE
+risk_free: BIL
+
+data_start: 2007-07-01
+backtest_start: 2010-01-04
+oos_start: 2018-01-02
+backtest_end: 2025-12-31
+execution_lag_sessions: 1
+cost_bps: 5.0
+slippage_bps: 5.0
+
+model:
+  lookback_sessions: 504
+  risk_aversion: 1.0
+  tail_quantile: 0.90
+  tail_uplift: 0.25
+  tail_width_in_std: 0.25
+
+robustness:
+  lookback_sessions: [441, 567]
+  tail_uplift: [0.15, 0.35]
+  higher_cost_bps: 20.0
+  higher_slippage_bps: 10.0

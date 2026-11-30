@@ -1,0 +1,80 @@
+strategy: '1093_ iterative_detection_of_global_factors_ne'
+
+universe:
+  assets:
+    # US sectors and industries
+    - XLB
+    - XLE
+    - XLF
+    - XLI
+    - XLK
+    - XLP
+    - XLU
+    - XLV
+    - XLY
+    - IBB
+    - IYR
+    - ITB
+    - IYT
+    - KRE
+    - SMH
+    - XOP
+    - XRT
+    # US size and style
+    - IWM
+    - IWD
+    - IWF
+    - MDY
+    # International equities
+    - EWA
+    - EWC
+    - EWG
+    - EWH
+    - EWJ
+    - EWU
+    - EWY
+    - EWZ
+    - EWT
+    - EWW
+    - EZA
+    - INDA
+    # Bonds, commodities and US dollar
+    - SHY
+    - IEI
+    - IEF
+    - TLT
+    - TIP
+    - LQD
+    - HYG
+    - EMB
+    - GLD
+    - SLV
+    - DBC
+    - USO
+    - UNG
+    - UUP
+  benchmark: SPY
+  risk_free_proxy: BIL
+
+dates:
+  download_start: '2013-01-02'
+  backtest_start: '2014-01-02'
+  is_end: '2020-12-31'
+  backtest_end: '2025-12-31'
+
+model:
+  lookback_sessions: 126
+  momentum_sessions: 63
+  participation_threshold: 0.30
+  max_components: 15
+  selection_fraction: 0.3333333333333333
+
+execution:
+  signal_lag_sessions: 1
+  commission_bps: 2
+  slippage_bps: 5
+
+robustness:
+  participation_thresholds: [0.25, 0.35]
+  cost_multiple: 2
+  single_component_comparison: true

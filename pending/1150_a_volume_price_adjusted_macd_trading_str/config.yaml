@@ -1,0 +1,27 @@
+strategy: '1150_ a_volume_price_adjusted_macd_trading_str'
+universe: [SPY, QQQ, DIA]
+risk_free: BIL
+
+warmup_start: '2017-01-01'
+start: '2018-01-01'
+oos_start: '2023-01-01'
+end: '2026-02-28'  # Inclusive
+
+initial_capital: 100000.0
+signal_lag_sessions: 1
+cost_bps: 3.0
+slippage_bps: 1.0
+annualization_sessions: 252
+
+signal:
+  fast_span: 12
+  slow_span: 26
+  signal_span: 9
+  volume_window: 20
+  range_std_window: 20
+  sensitivity: {SPY: 0.88, QQQ: 0.98, DIA: 0.86}
+
+robustness:
+  sensitivity_steps: [-0.02, 0.02]
+  joint_windows: [15, 25]
+  friction_multiplier: 3.0

@@ -1,0 +1,24 @@
+strategy: "999_ portfolio_optimisation_via_the_heston_mo"
+universe:
+  equity: SPY
+  defensive: BIL
+dates:
+  data_start: 2007-07-01
+  backtest_start: 2009-01-02
+  oos_start: 2023-03-01
+  end_exclusive: 2026-01-01
+execution:
+  lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+heston:
+  lookback_sessions: 252
+  proxy_smoothing_sessions: 10
+  forecast_sessions: 21
+  volatility_limit: 0.20
+  particles: 512
+  random_seed: 415
+robustness:
+  lookback_sessions: [210, 294]
+  volatility_limits: [0.18, 0.22]
+  cost_multiplier: 3.0

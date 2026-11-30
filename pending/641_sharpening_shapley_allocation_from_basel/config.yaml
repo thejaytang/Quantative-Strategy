@@ -1,0 +1,20 @@
+strategy: '641_sharpening_shapley_allocation_from_basel'
+universe: [SPY, EFA, EEM, IEF, LQD, GLD, DBC, VNQ]
+risk_free: BIL
+data_start: '2008-01-01'
+start: '2010-01-04'
+is_end: '2017-12-31'
+end: '2026-10-30'
+rebalance: monthly
+lag_sessions: 1
+distribution_cash_lag_sessions: 20
+lookback_sessions: 252
+es_confidence: 0.975
+risk_floor_fraction: 0.25
+max_weight: 0.30
+cost_bps: 3.0
+slippage_bps: 5.0
+robustness:
+  lookback_sessions: [210, 294]
+  es_confidence: [0.97, 0.98]
+  higher_slippage_bps: 15.0

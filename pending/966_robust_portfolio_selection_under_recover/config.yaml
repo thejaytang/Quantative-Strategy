@@ -1,0 +1,42 @@
+strategy: 966_robust_portfolio_selection_under_recover
+universe: [SPY, IWM, EFA, EEM, BND, TLT, LQD]
+cash_proxy: BIL
+benchmark_weights:
+  SPY: 0.60
+  BND: 0.40
+financing_series: DTB3
+data_start: '2010-01-01'
+start: '2012-01-03'
+oos_start: '2020-01-01'
+end: '2025-12-31'
+rate_lag_calendar_days: 7
+
+model:
+  lookback_sessions: 252
+  box_width: 0.30
+  liability_share: 0.02
+  max_weight: 0.50
+  recovery:
+    - {fraction: 0.90, tail_mass: 0.025}
+    - {fraction: 1.00, tail_mass: 0.050}
+
+execution:
+  lag_sessions: 1
+  cost_bps: 2
+  slippage_bps: 3
+
+robustness:
+  - name: lookback_210
+    model: {lookback_sessions: 210}
+  - name: lookback_294
+    model: {lookback_sessions: 294}
+  - name: box_020
+    model: {box_width: 0.20}
+  - name: box_040
+    model: {box_width: 0.40}
+  - name: higher_friction
+    execution: {cost_bps: 10, slippage_bps: 10}
+  - name: full_recovery_only
+    model:
+      recovery:
+        - {fraction: 1.00, tail_mass: 0.050}

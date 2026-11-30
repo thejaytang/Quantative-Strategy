@@ -1,0 +1,37 @@
+strategy: 620_dynamic_causal_portfolio_choice_hedging
+universe: [SPY, EFA, EEM, VNQ, TLT, GLD, DBC]
+factors:
+  yield_curve: ["^TNX", "^FVX"]
+  inflation_proxy: [TIP, IEF]
+  credit_proxy: [HYG, IEI]
+risk_free: BIL
+
+data_start: '2008-01-01'
+backtest_start: '2010-01-01'
+is_end: '2017-12-31'
+backtest_end: '2025-12-31'
+factor_lag_sessions: 1
+execution_lag_sessions: 1
+
+cost_bps: 3.0
+slippage_bps: 5.0
+model:
+  beta_window: 252
+  rotation_lag_sessions: 21
+  hedge_strength: 1.0
+  diversification_penalty: 0.25
+  max_weight: 0.40
+
+robustness:
+  - name: beta_window_210
+    model: {beta_window: 210}
+  - name: beta_window_294
+    model: {beta_window: 294}
+  - name: hedge_strength_0.5
+    model: {hedge_strength: 0.5}
+  - name: hedge_strength_1.5
+    model: {hedge_strength: 1.5}
+  - name: static_only
+    model: {hedge_strength: 0.0}
+  - name: double_cost_and_slippage
+    cost_multiplier: 2.0

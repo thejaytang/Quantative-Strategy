@@ -1,0 +1,30 @@
+strategy: 1138_copula_analysis_of_risk_a_multivariate_r
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+market: SPY
+risk_free_proxy: BIL
+
+dates:
+  data_start: 2008-01-01
+  evaluation_start: 2012-01-01
+  oos_start: 2020-01-01
+  end_exclusive: 2026-01-01
+
+execution:
+  lag_sessions: 1
+  cost_bps: 3
+  slippage_bps: 4
+
+model:
+  ewma_decay: 0.94
+  ewma_min_observations: 60
+  copula_lookback_sessions: 252
+  copula_degrees_of_freedom: 4
+  tail_probability: 0.05
+  loss_floor: 0.0025
+  stress_history_weeks: 104
+  stress_percentile: 0.80
+  stressed_equity_weight: 0.35
+
+robustness:
+  copula_lookbacks: [189, 315]
+  friction_multiplier: 2

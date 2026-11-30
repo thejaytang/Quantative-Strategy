@@ -1,0 +1,15 @@
+strategy: "1130_ comparing_deep_learning_models_for_the_t"
+universe: [SPY, QQQ, GLD, SLV, USO]
+risk_free: BIL
+data_start: "2008-01-01"
+start: "2012-01-03"
+is_end: "2018-12-31"
+end: "2025-12-31"
+signal_lag_sessions: 1
+transaction_cost_bps: 2.0
+slippage_bps: 3.0
+feature_windows: [1, 5, 22]
+forecast_horizon: 22
+train_sessions: 756
+ridge_alpha: 10.0
+robustness_alphas: [3.0, 30.0]

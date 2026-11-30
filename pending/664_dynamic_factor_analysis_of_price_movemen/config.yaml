@@ -1,0 +1,24 @@
+strategy: 664_dynamic_factor_analysis_of_price_movemen
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: '2008-01-01'
+is_start: '2010-01-01'
+is_end: '2020-12-31'
+oos_end: '2025-12-31'
+signal_lag_sessions: 1
+transaction_cost_bps: 5.0
+slippage_bps: 5.0
+model:
+  fit_sessions: 252
+  filter_sessions: 84
+  trend_sessions: 63
+  factors: 2
+  factor_order: 2
+  sectors_selected: 4
+  em_max_iterations: 250
+  em_tolerance: 0.00001
+robustness:
+  trend_sessions: [42, 84]
+  fit_sessions: 315
+  higher_cost_multiplier: 3.0

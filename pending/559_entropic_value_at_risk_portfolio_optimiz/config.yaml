@@ -1,0 +1,21 @@
+strategy: 559_entropic_value_at_risk_portfolio_optimiz
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, XLRE, XLC]
+risk_free: "^IRX"
+price_start: 1998-12-22
+start: 2001-03-01
+is_end: 2014-12-31
+end: 2026-03-31
+execution_lag_sessions: 1
+
+default:
+  lookback_sessions: 504
+  confidence: 0.95
+  cost_bps: 5
+  slippage_bps: 5
+
+robustness_is:
+  shorter_window: {lookback_sessions: 462}
+  longer_window: {lookback_sessions: 546}
+  lower_confidence: {confidence: 0.925}
+  higher_confidence: {confidence: 0.975}
+  higher_cost: {cost_bps: 20}

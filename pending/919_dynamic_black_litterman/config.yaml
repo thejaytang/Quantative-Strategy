@@ -1,0 +1,47 @@
+strategy: 919_dynamic_black_litterman
+universe: [SPY, EFA, EEM, IEF, TLT, LQD, GLD, VNQ]
+risk_free_proxy: BIL
+policy_weights:
+  SPY: 0.30
+  EFA: 0.15
+  EEM: 0.05
+  IEF: 0.15
+  TLT: 0.10
+  LQD: 0.10
+  GLD: 0.10
+  VNQ: 0.05
+dates:
+  warmup_start: '2008-01-02'
+  start: '2010-01-04'
+  is_end: '2017-12-31'
+  end: '2025-12-31'
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+model:
+  covariance_lookback_sessions: 252
+  covariance_shrinkage: 0.20
+  allocation_horizon_sessions: 21
+  momentum_gap_sessions: 5
+  momentum_scale: 0.30
+  view_noise: 0.60
+  risk_aversion: 5.0
+  max_risky_weight: 0.40
+  views:
+    - horizon_sessions: 63
+      lookback_sessions: 126
+      exposures:
+        - {SPY: 1.0, VNQ: -1.0}
+        - {TLT: 1.0, IEF: -1.0}
+        - {GLD: 1.0}
+    - horizon_sessions: 126
+      lookback_sessions: 252
+      exposures:
+        - {SPY: 0.5, EFA: 0.3, EEM: 0.2, IEF: -0.5, TLT: -0.25, LQD: -0.25}
+        - {EFA: 0.5, EEM: 0.5, SPY: -1.0}
+        - {VNQ: 1.0, LQD: -1.0}
+robustness:
+  view_noise: [0.40, 0.80]
+  momentum_scale: [0.20, 0.40]
+  cost_multiplier: 2.0

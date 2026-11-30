@@ -1,0 +1,30 @@
+strategy: 865_joint_return_and_risk_modeling_with_deep
+universe: [AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA, META, JPM, V, UNH]
+risk_free: BIL
+data_start: "2010-01-01"
+evaluation_start: "2016-01-01"
+oos_start: "2020-01-01"
+end_exclusive: "2024-02-01"
+rebalance: monthly
+lag_sessions: 1
+commission_bps: 5
+slippage_bps: 5
+dividend_cash_delay_days: 90
+model:
+  lookback_sessions: 20
+  forecast_sessions: 20
+  training_examples: 756
+  lstm_units: 16
+  dense_units: 12
+  covariance_rank: 2
+  covariance_init_fraction: 0.65
+  variance_floor: 0.10
+  epochs: 6
+  batch_size: 64
+  learning_rate: 0.003
+  l2: 0.001
+  gradient_clip: 5.0
+  seed: 865
+robustness:
+  lookback_sessions: [15, 25]
+  friction_multiplier: 2

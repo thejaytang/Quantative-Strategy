@@ -1,0 +1,35 @@
+strategy: 890_portfolio_construction_using_black_litte
+universe: [VUG, VTV, SPHQ, SPHD, IYW, VB, MTUM, MCHI, ECNS, FXI, CQQQ, PGJ, SCHO, TLT, CBON, IEO, IAU, DBA, VNQ, VIXY]
+benchmark: SPY
+risk_free_proxy: BIL
+
+dates:
+  warmup_start: '2017-08-01'
+  start: '2020-04-01'
+  oos_start: '2024-01-02'
+  end: '2025-12-31'
+
+execution:
+  rebalance_sessions: 10
+  signal_lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+
+model:
+  covariance_sessions: 252
+  covariance_shrinkage: 0.15
+  risk_aversion: 4.0  # The paper uses lambda=2 without a 1/2 in the objective.
+  max_weight: 0.30
+  tau: 0.003968253968253968  # 1/252
+  train_sessions: 504
+  return_feature_sessions: [21, 63, 126]
+  volatility_feature_sessions: 21
+  ridge_penalty: 0.50  # Penalty under mean squared loss and local standardization.
+  calibration_folds: 3
+  calibration_views_per_fold: 6
+  view_error_shrinkage: 0.50
+  view_variance_floor_fraction: 0.10
+
+robustness:
+  ridge_penalties: [0.25, 1.00]
+  cost_multiplier: 2.0

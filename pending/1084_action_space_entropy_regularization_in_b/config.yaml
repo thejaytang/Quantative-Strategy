@@ -1,0 +1,22 @@
+strategy: "1084_ action_space_entropy_regularization_in_b"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+risk_free: BIL
+dates:
+  data_start: 2008-01-02
+  start: 2010-01-01
+  is_end: 2017-12-31
+  end: 2025-12-31
+model:
+  lookback_sessions: 189
+  risk_aversion: 4.0
+  covariance_diagonal_weight: 0.15
+  max_weight: 0.30
+  cost_horizon_sessions: 21
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+robustness:
+  lookback_sessions: [168, 210]
+  risk_aversion: [3.0, 5.0]
+  cost_multiplier: 2.0

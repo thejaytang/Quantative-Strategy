@@ -1,0 +1,28 @@
+strategy: 872_simple_portfolios_that_deliver_consisten
+universe: [SPY, AGG, GLD]
+calendar_ticker: SPY
+benchmark_weights:
+  SPY: 0.60
+  AGG: 0.40
+risk_free_ticker: "^IRX"
+data_start: "2003-12-01"
+start: "2005-01-01"
+oos_start: "2015-01-01"
+end_exclusive: "2025-01-01"
+signal_lag_sessions: 1
+distribution_lag_sessions: 15
+cost_bps: 1.0
+slippage_bps: 1.5
+model:
+  min_history_sessions: 126
+  min_vol_samples: 42
+  vol_halflife: 42
+  corr_halflife: 126
+  factors: 1
+  winsor_limit: 3.0
+  em_iterations: 10
+  target_ann_vol: 0.08
+robustness:
+  vol_halflife: [32, 52]
+  corr_halflife: [105, 147]
+  cost_multiplier: 2.0

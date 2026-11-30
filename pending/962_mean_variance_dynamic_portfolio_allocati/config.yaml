@@ -1,0 +1,29 @@
+strategy: 962_mean_variance_dynamic_portfolio_allocati
+universe: [SPY, IWM, TLT, GLD, BIL]
+risk_free_ticker: BIL
+
+dates:
+  download_start: '2007-06-01'
+  start: '2009-01-01'
+  is_end: '2017-12-31'
+  end: '2025-12-31'
+
+execution:
+  lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+
+model:
+  lookback_sessions: 252
+  fast_lookback_sessions: 63
+  horizon_months: 4
+  risk_aversion: 5.0
+  slow_mean_weight: 0.33
+  fast_mean_weight: 0.25
+  fast_mean_decay: 0.50
+  covariance_shrinkage: 0.20
+
+robustness:
+  horizon_months: [3, 5]
+  risk_aversion: [4.0, 6.0]
+  execution_cost_multiplier: 2.0

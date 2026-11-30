@@ -1,0 +1,22 @@
+strategy: 781_a_krasnoselskii_mann_proximity_algorithm
+universe: [SPY, EFA, EEM, VNQ, IEF, TLT, LQD, GLD, DBC, BIL]
+risk_free: BIL
+data_start: 2007-07-01
+start: 2010-01-04
+is_end: 2017-12-31
+end: 2025-12-31
+signal_lag_sessions: 1
+commission_bps: 2
+slippage_bps: 3
+
+model:
+  lookback_months: 18
+  annual_return_floor: 0.03
+  annual_return_ceiling: 0.10
+  max_weight: 0.35
+  covariance_shrinkage: 0.10
+
+robustness:
+  lookback_months: [16, 20]
+  annual_return_floor: [0.02, 0.04]
+  cost_multiplier: 2

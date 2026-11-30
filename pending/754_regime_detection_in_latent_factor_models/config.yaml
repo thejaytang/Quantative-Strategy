@@ -1,0 +1,39 @@
+strategy: 754_regime_detection_in_latent_factor_models
+
+universe:
+  equity: SPY
+  bills: BIL
+  long_yield: ^TNX
+  short_yield: ^IRX
+
+dates:
+  download_start: '2007-06-01'
+  backtest_start: '2009-01-02'
+  in_sample_end: '2017-12-31'
+  backtest_end: '2025-12-31'
+
+execution:
+  signal_weekday: 4  # Friday, with Monday indexed as 0
+  signal_lag_sessions: 1
+  yield_lag_sessions: 1
+  commission_bps: 5
+  slippage_bps: 5
+
+model:
+  lookback_sessions: 252
+  max_fit_iterations: 120
+  min_expected_state_sessions: 10
+
+decision:
+  horizon_weeks: 4
+  sessions_per_week: 5
+  false_alarm_loss: 1.0
+  delay_loss: 1.0
+  switch_loss: 0.12
+  belief_grid_points: 101
+  quadrature_nodes: 21
+
+robustness:
+  lookback_sessions: [210, 294]
+  false_alarm_loss: [0.75, 1.25]
+  friction_multiplier: 2.0

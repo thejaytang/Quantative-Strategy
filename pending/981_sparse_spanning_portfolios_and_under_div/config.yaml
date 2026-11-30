@@ -1,0 +1,32 @@
+strategy: 981_sparse_spanning_portfolios_and_under_div
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free: BIL
+
+data_start: "1998-12-01"
+backtest_start: "2011-01-01"
+is_end: "2016-12-31"
+backtest_end: "2025-12-31"
+signal_lag_sessions: 1
+annualization_sessions: 252
+transaction_cost_bps: 35
+slippage_bps: 5
+
+model:
+  lookback_months: 120
+  max_assets: 4
+  threshold_quantiles: [0.10, 0.30, 0.50, 0.70]
+  gap_tolerance_bps: 0.01
+
+robustness:
+  - name: cap_3
+    max_assets: 3
+  - name: cap_5
+    max_assets: 5
+  - name: lookback_108
+    lookback_months: 108
+  - name: lookback_132
+    lookback_months: 132
+  - name: higher_cost
+    transaction_cost_bps: 70
+    slippage_bps: 10

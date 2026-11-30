@@ -1,0 +1,17 @@
+strategy: '778_ a_krasnoselskii_mann_proximity_algorithm'
+universe: [SPY, IWM, EFA, EEM, VNQ, IEF, TLT, LQD, TIP, GLD, DBC, BIL]
+risk_free: BIL
+data_start: 2007-07-01
+test_start: 2010-01-04
+oos_start: 2020-01-01
+test_end: 2025-12-31
+lookback_months: 18
+annual_return_band: [0.03, 0.10]
+max_weight: 0.35
+execution_lag_sessions: 1
+cost_bps: 2
+slippage_bps: 3
+robustness:
+  nearby_return_bands: [[0.02, 0.09], [0.04, 0.11]]
+  nearby_lookbacks_months: [15, 21]
+  higher_friction: {cost_bps: 10, slippage_bps: 10}

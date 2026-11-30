@@ -1,0 +1,22 @@
+strategy: '1033_ on_cost_sensitive_distributionally_robus'
+risky_universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+risk_free_ticker: BIL
+benchmark: SPY
+data_start: '2011-09-01'
+start: '2013-01-01'
+oos_start: '2021-01-01'
+end: '2025-12-31'
+lookback_sessions: 252
+horizon_sessions: 21
+signal_lag_sessions: 1
+ambiguity_radius: 0.25
+max_risky_weight: 0.35
+commission_bps: 8
+slippage_bps: 2
+min_trade_weight: 0.000001
+robustness:
+  - {name: lower_radius, ambiguity_radius: 0.15}
+  - {name: higher_radius, ambiguity_radius: 0.35}
+  - {name: shorter_lookback, lookback_sessions: 189}
+  - {name: longer_lookback, lookback_sessions: 315}
+  - {name: higher_cost, commission_bps: 16, slippage_bps: 4}

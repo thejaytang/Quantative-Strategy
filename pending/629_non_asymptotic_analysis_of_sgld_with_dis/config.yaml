@@ -1,0 +1,26 @@
+strategy: "629_ non_asymptotic_analysis_of_sgld_with_dis"
+universe: [SPY, EFA, EEM, IEF, TLT, LQD, TIP, GLD, VNQ, DBC]
+risk_free: BIL
+dates:
+  data_start: "2008-01-02"
+  start: "2010-01-04"
+  is_end: "2019-12-31"
+  end: "2025-12-31"
+model:
+  lookback: 252
+  confidence: 0.95
+  regularization: 0.00005
+  inverse_temperature: 10000000.0
+  step_size: 0.0005
+  batch_size: 8
+  steps: 60000
+  average_last: 10000
+  seed: 629
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  lookbacks: [231, 273]
+  confidences: [0.94, 0.96]
+  friction_multiplier: 2.0

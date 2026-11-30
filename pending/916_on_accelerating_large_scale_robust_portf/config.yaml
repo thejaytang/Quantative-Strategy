@@ -1,0 +1,30 @@
+strategy: '916_ on_accelerating_large_scale_robust_portf'
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, BIL]
+benchmark: SPY
+risk_free_proxy: BIL
+
+dates:
+  history_start: '2009-01-01'
+  start: '2010-01-01'
+  is_end: '2019-12-31'
+  end: '2025-12-31'
+
+model:
+  lookback_days: 126
+  ambiguity: 0.10
+  sector_weight_cap: 0.25
+  return_tolerance: 0.001
+  friction_tolerance: 0.00001
+
+execution:
+  rebalance_months: 3
+  lag_sessions: 1
+  cost_bps: 10
+  slippage_bps: 2
+
+robustness:
+  ambiguity: [0.05, 0.15]
+  lookback_days: [105, 147]
+  higher_friction:
+    cost_bps: 20
+    slippage_bps: 4

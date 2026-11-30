@@ -1,0 +1,32 @@
+strategy: 1122_correlation_structures_and_regime_shifts
+
+data:
+  universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+  risk_free: BIL
+  start: '2007-06-01'
+  end: '2025-12-31'
+
+evaluation:
+  start: '2010-01-04'
+  is_end: '2017-12-29'
+  trading_days_per_year: 252
+
+model:
+  correlation_days: 252
+  detrend_days: 252
+  smoothing_days: 10
+  crisis_threshold: 0.0
+  covariance_shrinkage: 0.10
+  market_mode_cap: 0.30
+  second_mode_floor: 0.20
+  rebalance_every_sessions: 5
+
+execution:
+  lag_sessions: 1
+  cost_bps: 1.0
+  slippage_bps: 4.0
+
+robustness:
+  tighter: {market_mode_cap: 0.28, second_mode_floor: 0.22}
+  looser: {market_mode_cap: 0.32, second_mode_floor: 0.18}
+  higher_cost: {cost_bps: 2.0, slippage_bps: 8.0}

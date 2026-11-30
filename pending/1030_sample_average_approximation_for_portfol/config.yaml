@@ -1,0 +1,22 @@
+strategy: "1030_ sample_average_approximation_for_portfol"
+universe: [SPY, QQQ, IWM, TLT, GLD]
+risk_free_proxy: BIL
+data_start: 2007-06-01
+backtest_start: 2008-10-01
+is_end: 2018-12-31
+data_end: 2025-12-31
+signal_lag_sessions: 1
+
+model:
+  lookback: 252
+  confidence: 0.99
+  cvar_limit: 0.025
+  max_weight: 0.40
+  cost_bps: 2
+  slippage_bps: 3
+
+robustness:
+  tighter_cvar: {cvar_limit: 0.020}
+  looser_cvar: {cvar_limit: 0.030}
+  longer_window: {lookback: 315}
+  double_friction: {cost_bps: 4, slippage_bps: 6}

@@ -1,0 +1,28 @@
+strategy: 841_transfer_learning_for_portfolio_optimiza
+
+# Each column maps the same sector between the source and target tasks.
+sectors:
+  technology: [XLK, IXN]
+  financials: [XLF, IXG]
+  energy: [XLE, IXC]
+  health_care: [XLV, IXJ]
+  consumer_discretionary: [XLY, RXI]
+  industrials: [XLI, EXI]
+risk_free_proxy: BIL
+
+data_start: 2010-01-01
+backtest_start: 2014-01-01
+is_end: 2019-12-31
+backtest_end: 2025-12-31
+
+source_lookback: 756
+target_lookback: 252
+transfer_strength: 0.20
+signal_lag_sessions: 1
+initial_capital: 100000
+cost_bps: 5
+slippage_bps: 5
+
+robustness:
+  transfer_strengths: [0.10, 0.30, 0.00]
+  cost_multiplier: 2.0

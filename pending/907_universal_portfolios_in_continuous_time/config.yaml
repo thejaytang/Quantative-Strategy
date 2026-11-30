@@ -1,0 +1,22 @@
+strategy: 907_universal_portfolios_in_continuous_time
+universe: [SPY, TLT, GLD]
+risk_free_ticker: BIL
+
+data_start: 2008-01-02
+start_date: 2010-01-04
+is_end: 2019-12-31
+end_date: 2026-10-30
+
+# Daily close signal, followed by sizing and execution at a later session's open.
+signal_lag_sessions: 1
+cost_bps: 2
+slippage_bps: 3
+
+model:
+  lookback_sessions: 252
+  simplex_divisions: 20
+
+robustness:
+  lookback_sessions: [189, 315]
+  simplex_divisions: [16, 24]
+  friction_multiplier: 2

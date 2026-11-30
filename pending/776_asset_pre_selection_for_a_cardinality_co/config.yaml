@@ -1,0 +1,43 @@
+strategy: '776_ asset_pre_selection_for_a_cardinality_co'
+
+data_start: 2007-06-01
+backtest_start: 2010-07-01
+is_end: 2016-12-30
+backtest_end: 2023-12-29
+benchmark: SPY
+risk_free_proxy: BIL
+
+# Select Sector SPDR fund inception dates.
+universe:
+  XLB: 1998-12-16
+  XLE: 1998-12-16
+  XLF: 1998-12-16
+  XLI: 1998-12-16
+  XLK: 1998-12-16
+  XLP: 1998-12-16
+  XLU: 1998-12-16
+  XLV: 1998-12-16
+  XLY: 1998-12-16
+  XLRE: 2015-10-07
+  XLC: 2018-06-18
+
+lookback_sessions: 754
+cardinality: 5
+annual_enhancement: 0.02
+mean_error_penalty: 5.0
+rebalance_months: [1, 7]
+lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 5.0
+distribution_delay_days: 30
+
+robustness:
+  - name: cardinality_4
+    cardinality: 4
+  - name: cardinality_6
+    cardinality: 6
+  - name: plain_tracking
+    annual_enhancement: 0.0
+  - name: double_friction
+    commission_bps: 4.0
+    slippage_bps: 10.0

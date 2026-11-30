@@ -1,0 +1,38 @@
+strategy: 769_latent_variable_estimation_in_bayesian_b
+universe:
+  XLB: '1998-12-22'
+  XLE: '1998-12-22'
+  XLF: '1998-12-22'
+  XLI: '1998-12-22'
+  XLK: '1998-12-22'
+  XLP: '1998-12-22'
+  XLU: '1998-12-22'
+  XLV: '1998-12-22'
+  XLY: '1998-12-22'
+  XLRE: '2015-10-08'
+  XLC: '2018-06-19'
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: '2005-07-01'
+start: '2008-01-02'
+oos_start: '2017-01-03'
+end: '2025-12-31'
+execution:
+  lag_sessions: 1
+  cost_bps: 3
+  slippage_bps: 5
+model:
+  risk_sessions: 100
+  training_sessions: 252
+  forecast_sessions: 21
+  momentum_sessions: 126
+  short_sessions: 21
+  medium_sessions: 63
+  covariance_shrinkage: 0.15
+  ridge: 0.25
+  tau: 0.10
+  risk_aversion: 6.0
+  max_weight: 0.30
+robustness:
+  training_sessions: [210, 294]
+  friction_multiplier: 2.0

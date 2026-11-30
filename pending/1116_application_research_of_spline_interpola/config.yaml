@@ -1,0 +1,23 @@
+strategy: "1116_ application_research_of_spline_interpola"
+universe:
+  equity: SPY
+  risk_free: BIL
+dates:
+  data_start: 2010-01-01
+  evaluation_start: 2011-01-01
+  oos_start: 2024-01-01
+  evaluation_end: 2025-12-31
+model:
+  window_sessions: 126
+  spline_lambda: 1.0
+  open_order: [2, 1, 2]
+  close_order: [2, 1, 3]
+  horizon_sessions: 5
+  max_iterations: 120
+execution:
+  signal_lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  spline_lambdas: [0.5, 2.0, 0.0]
+  higher_slippage_bps: 8.0

@@ -1,0 +1,28 @@
+strategy: "723_ kendall_correlation_coefficients_for_por"
+
+universe:
+  assets: [SPY, IWM, QQQ, EFA, EEM, EWJ, EWZ, VNQ,
+           XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY,
+           IEF, TLT, TIP, LQD, HYG, EMB, GLD, SLV, DBC, DBA, UUP]
+  risk_free: BIL
+
+dates:
+  data_start: "2009-01-01"
+  backtest_start: "2010-01-01"
+  is_end: "2017-12-31"
+  end: "2025-12-31"
+
+execution:
+  rebalance: monthly
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+
+model:
+  lookback_sessions: 60
+  folds: 10
+  max_weight: 0.25
+
+robustness:
+  lookback_sessions: [45, 75]
+  friction_multiplier: 2

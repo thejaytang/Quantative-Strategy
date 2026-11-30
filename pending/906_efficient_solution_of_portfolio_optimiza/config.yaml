@@ -1,0 +1,21 @@
+strategy: 906_efficient_solution_of_portfolio_optimiza
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free: BIL
+data_start: '2010-01-04'
+backtest_start: '2012-01-03'
+oos_start: '2023-07-03'
+backtest_end: '2025-12-31'
+lag_trading_days: 1
+lookback_days: 252
+mad_return_weights: [0, 0.25, 0.5, 1, 2, 4]
+correlation_threshold: 0.85
+risk_aversion: 10.0
+cost_bps: 2.0
+slippage_bps: 3.0
+distribution_cash_delay_days: 60
+
+robustness:
+  risk_aversion: [8.0, 12.0]
+  correlation_threshold: [0.82, 0.88]
+  dense_full_universe: true

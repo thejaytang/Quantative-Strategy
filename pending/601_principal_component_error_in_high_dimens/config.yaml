@@ -1,0 +1,59 @@
+strategy: 601_principal_component_error_in_high_dimens
+universe:
+  - RWR
+  - XLY
+  - KIE
+  - XLV
+  - XLE
+  - XHS
+  - XTL
+  - XLI
+  - XBI
+  - XAR
+  - XLP
+  - XSW
+  - XLU
+  - XLB
+  - XTN
+  - XRT
+  - XHE
+  - XSD
+  - XLK
+  - XPH
+  - KRE
+  - KCE
+  - XOP
+  - XHB
+  - KBE
+  - XME
+  - XLF
+  - XES
+risk_free_ticker: BIL
+dates:
+  warmup_start: '2016-08-01'
+  backtest_start: '2017-01-01'
+  is_end: '2021-12-31'
+  end: '2025-12-31'
+execution:
+  lag_sessions: 1
+  cost_bps: 3
+  slippage_bps: 7
+model:
+  lookback_sessions: 21
+  factor_count: 3
+  equal_weight_penalty: 1.0
+  max_weight: 0.10
+  use_error_floor: true
+robustness_is:
+  - name: lookback_18
+    lookback_sessions: 18
+  - name: lookback_25
+    lookback_sessions: 25
+  - name: two_factors
+    factor_count: 2
+  - name: four_factors
+    factor_count: 4
+  - name: without_error_floor
+    use_error_floor: false
+  - name: double_execution_bps
+    cost_multiplier: 2

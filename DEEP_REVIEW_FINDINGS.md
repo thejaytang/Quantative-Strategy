@@ -604,3 +604,13 @@ Method: the packed file was built by stage_new.py (sha256 `2c3ec7e47e977aea2cf41
 Behavior: the single-file run's stdout (sha256 `f724674e59df13965b91711794cc8b83d46a8014383ade84895dff22282e0c16`) is byte-identical to the original official log run_20261128_034643.log (sha256 `d5da0d65556f677b129f0cc5a0d915f261f585ea798df52d2f7a418a38901e75`) once the lines with the prefixes Data source, Input SHA-256, DATA_SHA256 and MARKET_DATA_SNAPSHOT are removed from both sides (the four provenance lines the embed adds). A second run was byte-identical to the first. The final published file (after the header edit) was run once more in an empty directory: stdout sha256 `f724674e59df13965b91711794cc8b83d46a8014383ade84895dff22282e0c16`, identical to the staged run.
 
 Defects (author self-review REVIEW_codex_self.md sha256 `9f87a9f563bc2ffc5bb94d10a4a93bd9a0c6249f80d00dec39665825bb68dfba`, PASS; META sha256 `b6853ccc0770e6a2802da0d2c6c700770bd0b99f14795e421117cae84e6b8177`, lag_ok=True, sizing_ok=True; neither is a PASS, see the sizing_ok definition above): 无独立非作者审查（仅作者 Codex 自审，未经 Gatekeeper 或其他非作者审查）; 中：对照结果与样本外证据（自审 REVIEW_codex_self.md）; 中：固定基金池的适用范围（自审 REVIEW_codex_self.md）; 中：开盘执行与摩擦假设（自审 REVIEW_codex_self.md）; META lag_ok=True（作者自评，不是 PASS；快照/下载数据无法证明各报价的首次发布时间或后续修订）.
+
+
+## 2026-11-30 pending batch (source + author-run results, not snapshot-embedded)
+
+User order (Europe/Oslo 2026-11-30 08:06 and 15:17 widget answer): push existing work to the public repo, free-data results only. The user, top of the reporting chain, explicitly overrode the Gatekeeper-before-push hold **for this push only**. Strategies in this batch remain **PENDING**: not reviewed by Gatekeeper, not accepted, not in the accepted table, and not placed into the investment system. Labels were not changed to accepted / 已验证 / verified.
+
+343 strategy directories were added under `pending/`. Each directory contains only documentation and source (`strategy.py`, `config.yaml`, `README.md`, `backtest_results.md`, and `REVIEW*` / fix notes when present). Price caches, logs, data files, checker/test files, and files with CRSP/WRDS/PERMNO (except author reviews that only say the code does not use them), paid-data, crypto, broker, or banned-label (`已验证` / tradable / verified) hits were left out.
+
+These are not the later snapshot-embedded single-file packs. A one-command rerun may still need public-data network access. Numbers are unreviewed author runs. See the README pending-batch table.
+

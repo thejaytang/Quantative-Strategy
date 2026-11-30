@@ -1,0 +1,41 @@
+strategy: 1020_portfolio_time_consistency_and_utility_w
+
+universe:
+  equity: SPY
+  sharpe_reference: BIL
+  cash_rate_series: TB3MS
+
+dates:
+  warmup_start: 2007-06-01
+  start: 2008-01-01
+  oos_start: 2018-01-01
+  end: 2025-12-31
+
+execution:
+  signal_lag_sessions: 1
+  publication_lag_days_after_month_end: 20
+  costs_bps: 2.0
+  slippage_bps: 3.0
+  sessions_per_year: 252
+
+model:
+  volatility_lookback: 60
+  utility_exponent: -5.0
+  equity_risk_premium: 0.08331
+  volatility_elasticity: -0.4
+  volatility_floor: 0.15
+  volatility_cap: 0.45
+  horizon_years: 10.0
+  hyperbolic_a: 1.0
+  hyperbolic_b: 0.02
+  exponential_rate: 0.02
+  time_steps: 60
+  state_points: 101
+  log_price_limit: 3.0
+  fixed_point_tolerance: 1.0e-11
+  fixed_point_steps: 30
+
+robustness:
+  lookbacks: [45, 75]
+  refined_time_steps: 100
+  refined_state_points: 161

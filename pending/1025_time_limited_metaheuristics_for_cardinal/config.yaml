@@ -1,0 +1,38 @@
+strategy: "1025_ time_limited_metaheuristics_for_cardinal"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, SHY, IEF, TLT, LQD]
+benchmark: {SPY: 0.60, IEF: 0.40}
+excess_reference: BIL
+
+dates:
+  data_start: 2008-01-01
+  backtest_start: 2010-01-01
+  is_end: 2017-12-31
+  backtest_end: 2024-12-31
+
+model:
+  lookback_sessions: 252
+  cardinality: 10
+  min_weight: 0.01
+  max_weight: 0.18
+  risk_aversion: 3.0
+  mean_shrinkage: 0.50
+  covariance_shrinkage: 0.15
+  seed: 1025
+  random_starts: 48
+  search_steps: 1600
+  initial_temperature: 0.008
+  final_temperature: 0.00002
+  max_weight_transfer: 0.05
+
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 3
+  slippage_bps: 2
+  distribution_cash_delay_days: 30
+
+robustness:
+  - {name: lookback_189, model: {lookback_sessions: 189}}
+  - {name: lookback_315, model: {lookback_sessions: 315}}
+  - {name: cardinality_9, model: {cardinality: 9}}
+  - {name: cardinality_11, model: {cardinality: 11}}
+  - {name: double_cost_and_slippage, execution: {cost_bps: 6, slippage_bps: 4}}

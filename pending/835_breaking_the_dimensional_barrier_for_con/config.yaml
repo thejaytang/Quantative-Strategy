@@ -1,0 +1,39 @@
+strategy: "835_ breaking_the_dimensional_barrier_for_con"
+
+sample:
+  data_start: 2008-09-01
+  start: 2010-01-01
+  is_end: 2020-12-31
+  end: 2025-12-31
+
+risky_etfs: [SPY, EFA, EEM, VNQ, IEF, TLT, TIP, LQD, GLD, DBC]
+cash_proxy: BIL
+benchmark_weights: {SPY: 0.60, IEF: 0.40}
+
+model:
+  lookback_sessions: 252
+  scenario_horizon_sessions: 21
+  scenario_half_life_sessions: 126
+  risk_aversion: 2.0
+  barrier: 0.002
+  asset_cap: 0.30
+  group_caps:
+    equity_real_estate:
+      tickers: [SPY, EFA, EEM, VNQ]
+      max_weight: 0.60
+    bonds:
+      tickers: [IEF, TLT, TIP, LQD]
+      max_weight: 0.65
+    gold_commodities:
+      tickers: [GLD, DBC]
+      max_weight: 0.40
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+  distribution_cash_lag_sessions: 30
+
+robustness:
+  barriers: [0.001, 0.0015, 0.003]
+  friction_multiplier: 2.0

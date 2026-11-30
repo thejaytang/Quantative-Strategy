@@ -1,0 +1,32 @@
+strategy: 1039_momentum_integrated_multi_task_stock_rec
+universe:
+  - {exchange: SS, first: 600000, last: 600039}
+  - {exchange: SZ, first: 1, last: 39}
+benchmark: 510300.SS
+risk_free: ^IRX
+data_start: 2012-06-01
+start: 2015-01-01
+is_end: 2016-12-31
+end: 2020-12-31
+lag_sessions: 1
+commission_bps: 10
+slippage_bps: 10
+sell_tax_bps: 10
+opening_limit: 0.095
+stale_mark_sessions: 120
+min_names: 12
+top_fraction: 0.20
+momentum_gap: 4
+momentum_line_length: 6
+lookbacks: [1, 5, 10, 20, 60]
+hidden_width: 12
+aux_weight: 0.50
+list_weight: 0.50
+l2_penalty: 0.001
+max_iterations: 45
+seed: 1039
+robustness:
+  - {name: momentum_3_5, momentum_gap: 3, momentum_line_length: 5}
+  - {name: momentum_5_7, momentum_gap: 5, momentum_line_length: 7}
+  - {name: return_head_only, aux_weight: 0.0}
+  - {name: double_commission_slippage, commission_bps: 20, slippage_bps: 20}

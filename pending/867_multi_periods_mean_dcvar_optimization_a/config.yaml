@@ -1,0 +1,23 @@
+strategy: 867_multi_periods_mean_dcvar_optimization_a
+universe: [SPY, QQQ, TLT, GLD]
+regime_ticker: SPY
+benchmark_ticker: SPY
+risk_free_ticker: BIL
+
+data_start: '2007-06-01'
+backtest_start: '2010-01-04'
+oos_start: '2020-01-01'
+backtest_end: '2025-12-31'
+
+signal_lag_sessions: 1
+horizon_sessions: 21
+lookback_sessions: 500
+confidence: 0.95
+dcvar_limit: 0.07
+max_asset_weight: 0.65
+
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  dcvar_limits: [0.055, 0.085]
+  friction_multiplier: 2.0

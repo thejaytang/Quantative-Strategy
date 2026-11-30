@@ -1,0 +1,23 @@
+strategy: 644_penalize_the_common_trade_a_collision_aw
+universe: [SPY, QQQ, IWM, EFA, EEM, VNQ, IEF, TLT, GLD, DBC]
+risk_free_ticker: BIL
+dates:
+  warmup_start: 2009-01-01
+  start: 2012-01-01
+  is_end: 2018-12-28
+  end: 2026-07-24
+model:
+  momentum_weeks: 52
+  covariance_weeks: 104
+  top_n: 3
+  penalty: 0.75
+  component: 1
+execution:
+  lag_sessions: 1
+  cost_bps: 8.0
+  slippage_bps: 2.0
+robustness_is:
+  - {name: penalty_050, penalty: 0.50}
+  - {name: penalty_100, penalty: 1.00}
+  - {name: pc2_placebo, component: 2}
+  - {name: double_friction, cost_multiplier: 2.0}

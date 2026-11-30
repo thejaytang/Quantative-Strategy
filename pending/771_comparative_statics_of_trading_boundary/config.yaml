@@ -1,0 +1,24 @@
+strategy: 771_comparative_statics_of_trading_boundary
+universe:
+  risky: SPY
+  excess_sharpe: BIL
+  cash_rate: DGS3MO
+dates:
+  warmup_start: 2007-06-01
+  start: 2009-01-01
+  is_end: 2018-12-31
+  end: 2025-12-31
+signal_lag_sessions: 1
+fred_publication_lag_calendar_days: 2
+policy:
+  lookback_sessions: 252
+  horizon_sessions: 504
+  weight_grid_points: 401
+  quadrature_nodes: 9
+  commission_bps: 5
+  slippage_bps: 3
+robustness_is_only:
+  shorter_lookback: {lookback_sessions: 210}
+  longer_lookback: {lookback_sessions: 294}
+  double_friction: {commission_bps: 10, slippage_bps: 6}
+  finer_grid: {weight_grid_points: 801}

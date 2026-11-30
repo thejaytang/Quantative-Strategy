@@ -1,0 +1,39 @@
+strategy: 1105_an_adaptive_volatility_method_for_probab
+universe:
+  sectors: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+  calendar: SPY
+  cash_proxy: BIL
+dates:
+  download_start: '1998-12-01'
+  start: '2008-01-02'
+  is_end: '2017-12-31'
+  end: '2025-12-31'
+model:
+  seed_sessions: 21
+  alpha_initial: 0.06
+  beta_initial: 0.90
+  persistence_cap: 0.995
+  adagrad_epsilon: 1.0e-8
+  variance_floor: 1.0e-8
+  learning_rate: 0.10
+  forecast_sessions: 20
+  correlation_sessions: 63
+  correlation_shrinkage: 0.20
+execution:
+  signal_lag_sessions: 1
+  initial_cash: 100000.0
+  commission_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  - name: learning_rate_0.05
+    model: {learning_rate: 0.05}
+  - name: learning_rate_0.15
+    model: {learning_rate: 0.15}
+  - name: correlation_42_sessions
+    model: {correlation_sessions: 42}
+  - name: correlation_84_sessions
+    model: {correlation_sessions: 84}
+  - name: fixed_garch_coefficients
+    model: {learning_rate: 0.0}
+  - name: doubled_friction
+    execution: {commission_bps: 4.0, slippage_bps: 6.0}

@@ -1,0 +1,18 @@
+strategy: "748_ performance_evaluation_of_equal_weight_p"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: equal_weight
+risk_free_ticker: "^IRX"
+data_start: "1999-01-01"
+start: "2006-01-01"
+oos_start: "2016-01-01"
+end: "2025-12-31"
+initial_capital: 100000
+rebalance: annual
+lookback_sessions: 1260
+signal_lag_sessions: 1
+risk_free_lag_sessions: 1
+cost_bps: 5
+slippage_bps: 5
+robustness:
+  lookback_sessions: [1134, 1386]
+  extra_cost_bps: 10

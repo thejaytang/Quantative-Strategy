@@ -1,0 +1,71 @@
+strategy: "857_ large_scale_portfolio_optimization_with"
+universe:
+  - AAPL
+  - MSFT
+  - IBM
+  - ORCL
+  - CSCO
+  - TXN
+  - QCOM
+  - JPM
+  - BAC
+  - WFC
+  - USB
+  - GS
+  - JNJ
+  - PFE
+  - MRK
+  - ABT
+  - PG
+  - KO
+  - PEP
+  - WMT
+  - COST
+  - CL
+  - HD
+  - LOW
+  - MCD
+  - NKE
+  - DIS
+  - XOM
+  - CVX
+  - SLB
+  - CAT
+  - UNP
+  - UPS
+  - HON
+  - DUK
+  - SO
+  - NEE
+benchmark: SPY
+cash_proxy: BIL
+data_start: 2007-01-01
+backtest_start: 2013-01-01
+is_end: 2019-12-31
+backtest_end: 2025-12-31
+parameters:
+  momentum_months: 12
+  covariance_months: 60
+  diagonal_shrinkage: 0.25
+  risk_aversion: 5.0
+  annual_volatility_target: 0.18
+  volatility_penalty: 8.0
+  max_weight: 0.12
+  gross_turnover_limit: 0.30
+  turnover_penalty_bps: 15.0
+  cost_bps: 5.0
+  slippage_bps: 5.0
+  signal_lag_sessions: 1
+  max_stale_sessions: 5
+robustness:
+  - name: momentum_9_months
+    momentum_months: 9
+  - name: momentum_15_months
+    momentum_months: 15
+  - name: turnover_limit_20pct
+    gross_turnover_limit: 0.20
+  - name: turnover_limit_40pct
+    gross_turnover_limit: 0.40
+  - name: double_friction
+    cost_bps: 10.0
+    slippage_bps: 10.0

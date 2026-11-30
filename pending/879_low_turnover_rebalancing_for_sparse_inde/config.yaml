@@ -1,0 +1,40 @@
+strategy: "879_ low_turnover_rebalancing_for_sparse_inde"
+universe: [AAPL, AMGN, AMZN, AXP, BA, CAT, CRM, CSCO, CVX, DIS, DOW, GS, HD, HON, IBM, INTC, JNJ, JPM, KO, MCD, MMM, MRK, MSFT, NKE, PG, TRV, UNH, V, VZ, WMT]
+benchmark: SPY
+cash_proxy: BIL
+data_start: "2021-12-01"
+initial_signal_date: "2024-02-26"
+is_end: "2026-07-08"
+data_end: "2026-11-25"
+lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+lookback_sessions: 500
+max_initial_names: 15
+initial_weight_floor: 0.005
+ridge_strength: 0.03
+bootstrap_block_sessions: 10
+bootstrap_draws: 64
+random_seed: 879
+rebalance_months: 3
+min_monitor_sessions: 30
+trigger_rmse_bps: 17.0
+trigger_jump_bps: 7.0
+one_way_budget: 0.01
+one_way_cap: 0.02
+max_pair_weight: 0.005
+max_repair_pairs: 4
+min_repair_weight: 0.0001
+repair_penalty: 0.02  # Squared return in percentage points per unit of one-way turnover.
+existing_direction_probability: 0.525
+new_direction_probability: 0.575
+robustness:
+  - name: lower_turnover_budget
+    one_way_budget: 0.0075
+  - name: higher_turnover_budget
+    one_way_budget: 0.0125
+  - name: double_friction
+    cost_bps: 4.0
+    slippage_bps: 6.0
+  - name: initial_tracker_only
+    one_way_budget: 0.0

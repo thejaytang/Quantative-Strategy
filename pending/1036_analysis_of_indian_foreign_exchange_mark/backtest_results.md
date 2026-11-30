@@ -1,0 +1,31 @@
+# backtest_results — 1036_analysis_of_indian_foreign_exchange_mark
+
+- 状态：已回测
+- 作者：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）；来源候选 C466；审查：完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查
+- 运行命令：`cd /workspace/investment-system/strategies/1036_analysis_of_indian_foreign_exchange_mark && /workspace/investment-system/strategies/.venv/bin/python strategy.py`
+- 运行开始：2026-11-29 06:13:20 CET；耗时：1s；退出码：0
+- 日志路径：/workspace/investment-system/strategies/1036_analysis_of_indian_foreign_exchange_mark/logs/run_20261129_061320.log
+- 日志 sha256：02c7106eb1d48b749306184174e3b2a43006a395b8456ec9791aacf3ad7f6a3a
+- 全样本 n_trades：195
+- 本文件由编排器从日志逐字复制生成，未改动任何数字。
+
+## 日志原文（最后 80 行，逐字复制）
+
+```
+DATA_FETCHED_AT: 2026-11-29T04:13:01+00:00
+PRICE_ADJUSTMENT: Yahoo split-normalized fund OHLC with causal ex-date total-return factors; unadjusted spot FX closes
+ROBUSTNESS (IS only)
+official {"cagr": -0.00451634768640552, "ann_vol": 0.04241377521364983, "sharpe": -0.08535906521207007, "sharpe_excess": -0.1491358537954444, "max_drawdown": -0.12898413465008662, "total_return": -0.035495486613604355, "turnover": 5.161236797505508, "n_trades": 125}
+dfa_window_315 {"cagr": -0.00469459770053815, "ann_vol": 0.033389482370517025, "sharpe": -0.12424466753776912, "sharpe_excess": -0.20475795978821226, "max_drawdown": -0.10192264776941806, "total_return": -0.036873506848656756, "turnover": 5.030815256150683, "n_trades": 123}
+dfa_window_441 {"cagr": -0.007882285288756563, "ann_vol": 0.038779780079936474, "sharpe": -0.18448903663237443, "sharpe_excess": -0.2541049793292214, "max_drawdown": -0.10700923991905453, "total_return": -0.06122787383578654, "turnover": 4.776570416033859, "n_trades": 117}
+hurst_threshold_045 {"cagr": -0.014894542479893302, "ann_vol": 0.04887465254785782, "sharpe": -0.2824611962360924, "sharpe_excess": -0.33797899152575633, "max_drawdown": -0.12176015830167264, "total_return": -0.11291497182470533, "turnover": 7.799590454514978, "n_trades": 174}
+hurst_threshold_055 {"cagr": -0.009111544074086986, "ann_vol": 0.030845507359041936, "sharpe": -0.28121778820298965, "sharpe_excess": -0.3685200868530956, "max_drawdown": -0.11866583486517512, "total_return": -0.07047462632571844, "turnover": 4.016856954226744, "n_trades": 84}
+slippage_15_bps {"cagr": -0.00964398689994539, "ann_vol": 0.04264572887207211, "sharpe": -0.2057551730447744, "sharpe_excess": -0.2693161143307348, "max_drawdown": -0.14629441827148626, "total_return": -0.07445498387217853, "turnover": 5.1590937384869235, "n_trades": 125}
+momentum_only {"cagr": -0.009729295273962713, "ann_vol": 0.05227785977061958, "sharpe": -0.16087630693904753, "sharpe_excess": -0.21285172378149475, "max_drawdown": -0.1537987410333126, "total_return": -0.07509133185145411, "turnover": 7.298708228257651, "n_trades": 207}
+PARAM_COMBOS_TRIED: 7
+IS {"cagr": -0.00451634768640552, "ann_vol": 0.04241377521364983, "sharpe": -0.08535906521207007, "sharpe_excess": -0.1491358537954444, "max_drawdown": -0.12898413465008662, "total_return": -0.035495486613604355, "turnover": 5.161236797505508, "n_trades": 125}
+OOS {"cagr": 0.00791539456185597, "ann_vol": 0.02947077453708043, "sharpe": 0.28225754385379587, "sharpe_excess": -0.5727107589372946, "max_drawdown": -0.07419030432847129, "total_return": 0.056608741108840954, "turnover": 3.3122650333342665, "n_trades": 70}
+FULL {"cagr": 0.00126505594674442, "ann_vol": 0.036940519469626454, "sharpe": 0.05279221380459118, "sharpe_excess": -0.30532604108585787, "max_drawdown": -0.14193873077423869, "total_return": 0.01910389968299442, "turnover": 4.298514023130804, "n_trades": 195}
+BENCHMARK (monthly equal-weight currency funds) {"is": {"cagr": -0.016700434851028234, "ann_vol": 0.03417707254147708, "sharpe": -0.4756737865157773, "sharpe_excess": -0.5538067047397479, "max_drawdown": -0.18495487472504035, "total_return": -0.12581595763593778, "turnover": 0.3282046787428737, "n_trades": 384}, "oos": {"cagr": 0.0024647810026965367, "ann_vol": 0.036702050514871735, "sharpe": 0.08540394011441133, "sharpe_excess": -0.6049863024579278, "max_drawdown": -0.14084446128545702, "total_return": 0.017341816666123222, "turnover": 0.1850556235318642, "n_trades": 336}, "full": {"cagr": -0.007804049480432229, "ann_vol": 0.03537816499318422, "sharpe": -0.2037719514018064, "sharpe_excess": -0.5782944502211312, "max_drawdown": -0.24341044463601824, "total_return": -0.11065601824080684, "turnover": 0.26141190642808665, "n_trades": 720}}
+RESULTS_JSON: {"strategy": "1036_ analysis_of_indian_foreign_exchange_mark", "data_range": {"start": "2011-01-03", "end": "2025-12-31"}, "is": {"cagr": -0.00451634768640552, "ann_vol": 0.04241377521364983, "sharpe": -0.08535906521207007, "sharpe_excess": -0.1491358537954444, "max_drawdown": -0.12898413465008662, "total_return": -0.035495486613604355, "turnover": 5.161236797505508, "n_trades": 125}, "oos": {"cagr": 0.00791539456185597, "ann_vol": 0.02947077453708043, "sharpe": 0.28225754385379587, "sharpe_excess": -0.5727107589372946, "max_drawdown": -0.07419030432847129, "total_return": 0.056608741108840954, "turnover": 3.3122650333342665, "n_trades": 70}, "full": {"cagr": 0.00126505594674442, "ann_vol": 0.036940519469626454, "sharpe": 0.05279221380459118, "sharpe_excess": -0.30532604108585787, "max_drawdown": -0.14193873077423869, "total_return": 0.01910389968299442, "turnover": 4.298514023130804, "n_trades": 195}, "benchmark": {"name": "monthly equal-weight currency funds", "is": {"cagr": -0.016700434851028234, "ann_vol": 0.03417707254147708, "sharpe": -0.4756737865157773, "sharpe_excess": -0.5538067047397479, "max_drawdown": -0.18495487472504035, "total_return": -0.12581595763593778, "turnover": 0.3282046787428737, "n_trades": 384}, "oos": {"cagr": 0.0024647810026965367, "ann_vol": 0.036702050514871735, "sharpe": 0.08540394011441133, "sharpe_excess": -0.6049863024579278, "max_drawdown": -0.14084446128545702, "total_return": 0.017341816666123222, "turnover": 0.1850556235318642, "n_trades": 336}, "full": {"cagr": -0.007804049480432229, "ann_vol": 0.03537816499318422, "sharpe": -0.2037719514018064, "sharpe_excess": -0.5782944502211312, "max_drawdown": -0.24341044463601824, "total_return": -0.11065601824080684, "turnover": 0.26141190642808665, "n_trades": 720}}}
+```

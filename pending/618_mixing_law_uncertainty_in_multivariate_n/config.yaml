@@ -1,0 +1,46 @@
+strategy: 618_mixing_law_uncertainty_in_multivariate_n
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+defensive_etf: BIL
+benchmark: SPY
+
+dates:
+  history_start: '2018-01-02'
+  evaluation_start: '2020-01-02'
+  oos_start: '2024-01-01'
+  end_exclusive: '2026-06-02'
+
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+
+model:
+  lookback_sessions: 252
+  training_fraction: 0.70
+  covariance_shrinkage: 0.10
+  bil_rate_lookback: 63
+  mixing_laws: [gamma, inverse_gamma, lognormal]
+  mixing_log_scale_bound: 4.0
+  mixing_nodes: 65
+  mixing_variance_bounds: [0.025, 2.0]
+  em_iterations: 80
+  em_tolerance: 0.000001
+  validation_block_sessions: 5
+  validation_bootstrap_draws: 4000
+  validation_confidence: 0.95
+  sobol_power: 11
+  exposure_grid_points: 1001
+  seed: 618
+
+cpt:
+  annual_reference: 0.05
+  alpha_gain: 0.88
+  alpha_loss: 0.88
+  loss_aversion: 2.25
+  delta_gain: 0.61
+  delta_loss: 0.69
+
+robustness:
+  lookback_sessions: [210, 294]
+  high_cost_bps: 10
+  high_slippage_bps: 10

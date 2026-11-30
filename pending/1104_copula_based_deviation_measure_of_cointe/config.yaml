@@ -1,0 +1,28 @@
+strategy: 1104_copula_based_deviation_measure_of_cointe
+data_start: 2009-01-01
+start: 2011-01-01
+oos_start: 2024-01-01
+end: 2025-12-31
+
+pairs:
+  - [EWA, EWC]
+  - [IWM, IJR]
+  - [XLE, VDE]
+base: SPY
+benchmark: SPY
+risk_free: BIL
+
+formation_sessions: 252
+refit_sessions: 21
+cointegration_p: 0.10
+cointegration_lags: 1
+entry_tail: 0.10
+exit_percentile: 0.50
+max_hold_sessions: 10
+lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+
+robustness:
+  entry_tails: [0.075, 0.125]
+  cost_multipliers: [2.0]

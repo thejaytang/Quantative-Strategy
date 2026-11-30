@@ -1,0 +1,41 @@
+strategy: 610_weighted_selection_from_elliptical_distr
+
+universe: [SPY, IWM, EFA, EEM, IEF, TLT, LQD, GLD, DBC, VNQ]
+cash_proxy: BIL
+benchmark_weights: {SPY: 0.60, IEF: 0.40}
+factor_proxies:
+  long_treasury: TLT
+  short_treasury: SHY
+  commodity: DBC
+
+dates:
+  history_start: 2008-01-02
+  start: 2010-01-04
+  is_end: 2017-12-29
+  end: 2025-12-31
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+model:
+  lookback_sessions: 252
+  factor_lookback_sessions: 63
+  bandwidth: 1.0
+  uniform_weight: 0.25
+  ridge: 0.10
+  scatter_shrinkage: 0.15
+  direction_pairs_per_sample: 2
+  seed: 610
+  sleeve_asset_cap: 0.40
+  grid_divisions: 20
+  max_annual_semideviation: 0.10
+  cdf_quantiles: [0.10, 0.25, 0.50, 0.75, 0.90]
+  cdf_penalty: 0.25
+
+robustness:
+  bandwidths: [0.8, 1.2]
+  max_annual_semideviations: [0.08, 0.12]
+  high_cost_bps: 15.0
+  high_slippage_bps: 15.0

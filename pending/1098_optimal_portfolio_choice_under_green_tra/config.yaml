@@ -1,0 +1,26 @@
+strategy: "1098_ optimal_portfolio_choice_under_green_tra"
+universe:
+  green: ICLN
+  brown: XLE
+  cash_proxy: BIL
+benchmark: SPY
+dates:
+  data_start: "2009-01-01"
+  start: "2012-01-03"
+  is_end: "2019-12-31"
+  end: "2025-12-31"
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+model:
+  lookback_sessions: 504
+  drift_weight: 0.50
+  horizon_years: 10.0
+  annual_intensity: 0.10
+  ambiguity: 2.0
+  green_jump: 0.10
+  brown_jump: -0.20
+robustness:
+  annual_intensity: [0.075, 0.125, 0.0]
+  ambiguity: [1.5, 2.5]

@@ -1,0 +1,28 @@
+strategy: 1133_signal_inference_in_financial_stock_retu
+universe:
+  stocks: [AFL, AIG, ALL, AXP, BAC, BLK, BNY, C, CME, COF, GS, ICE, JPM, MCO, MET, MS, PNC, PRU, SCHW, SPGI, TRV, USB, WFC]
+  benchmark: XLF
+  risk_free_proxy: BIL
+dates:
+  data_start: '2016-01-04'
+  backtest_start: '2017-01-03'
+  is_end: '2021-12-31'
+  backtest_end: '2025-12-31'
+model:
+  lookback_sessions: 120
+  max_weight: 0.12
+  edge_modes: 2
+  potential_minimum: 2.0
+  temperature_fraction: 0.10
+  temperature_horizon: 10.0
+  null_draws: 127
+  curvature_quantile: 0.90
+  null_seed: 593
+execution:
+  signal_lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 5.0
+  distribution_delay_sessions: 30
+robustness:
+  lookback_sessions: [100, 140]
+  friction_multiplier: 2.0

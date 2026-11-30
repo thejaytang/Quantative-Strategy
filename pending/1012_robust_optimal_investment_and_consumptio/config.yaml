@@ -1,0 +1,24 @@
+strategy: 1012_robust_optimal_investment_and_consumptio
+universe: [SPY, TLT, GLD]  # Cholesky factor order matters.
+bill_etf: BIL
+dates:
+  download_start: 2007-06-01
+  first_session: 2010-01-04
+  last_session: 2025-12-31
+  oos_start: 2020-01-01
+execution:
+  lag_sessions: 1
+  cost_bps: 3.0
+  slippage_bps: 2.0
+  distribution_delay_days: 30
+model:
+  lookback_sessions: 252
+  risk_aversion: 4.0
+  shock_ambiguity: [1.0, 3.0, 5.0]
+  mean_uncertainty_radius: 0.5
+  covariance_shrinkage: 0.1
+  max_asset_weight: 0.7
+robustness:
+  mean_uncertainty_radii: [0.25, 0.75]
+  shock_ambiguity_scales: [0.5, 1.5]
+  higher_cost_multiplier: 3.0

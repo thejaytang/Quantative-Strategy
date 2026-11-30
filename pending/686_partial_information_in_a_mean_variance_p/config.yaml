@@ -1,0 +1,27 @@
+strategy: "686_ partial_information_in_a_mean_variance_p"
+risky_etfs: [SPY, QQQ, TLT, GLD]
+reserve_etf: BIL
+history_start: 2008-11-01
+backtest_start: 2010-01-04
+is_end: 2019-12-31
+backtest_end: 2025-12-31
+signal_lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 3.0
+sessions_per_year: 252
+
+model:
+  lookback_sessions: 252
+  drift_half_life_sessions: 63
+  prior_annual_excess_drift: 0.06
+  stationary_annual_drift_sd: 0.09
+  covariance_diagonal_shrinkage: 0.20
+  risk_aversion: 8.0
+  hedge_horizon_sessions: 63
+  max_risky_weight: 0.60
+
+robustness:
+  drift_half_life_sessions: [42, 84]
+  hedge_horizon_sessions: [42, 84, 0]
+  signal_lag_sessions: [2]
+  friction_multiplier: 2.0

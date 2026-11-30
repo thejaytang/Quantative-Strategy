@@ -1,0 +1,27 @@
+strategy: "782_ the_mean_variance_portfolio_selection_ba"
+universe:
+  risky: SPY
+  defensive: SHY
+  excess_sharpe_reference: BIL
+
+warmup_start: "2011-01-03"
+backtest_start: "2014-01-02"
+is_end: "2024-08-30"
+backtest_end: "2026-10-30"
+
+annualization_sessions: 252
+planning_sessions: 252
+lookback_sessions: 252
+risk_aversion: 1.4
+regime_volatility: 0.10
+volatility_floor: 0.01
+signal_lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 3.0
+distribution_cash_delay_days: 60
+
+robustness:
+  lookback_sessions: [210, 294]
+  regime_volatility: [0.08, 0.12]
+  include_a_without_switch: true
+  higher_cost_multiplier: 2.0

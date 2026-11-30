@@ -1,0 +1,31 @@
+strategy: 1132_ofter_an_online_pipeline_for_time_series
+
+universe: [XLF, XLB, XLK, XLV, XLI, XLU, XLY, XLP, XLE]
+benchmark: SPY
+volatility_index: ^VIX
+risk_free_proxy: BIL
+
+dates:
+  download_start: '2007-08-01'
+  backtest_start: '2012-01-01'
+  is_end: '2019-12-31'
+  backtest_end: '2025-12-31'
+
+model:
+  feature_lags: [1, 2, 3]
+  lookback_sessions: 800
+  neighbors: 20
+  pca_explained_variance: 0.90
+  minimum_abs_correlation: 0.01
+  target_horizon_sessions: 5
+  long_fraction: 0.20
+
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+
+robustness:
+  neighbors: [15, 30]
+  lookback_sessions: [600, 1000]
+  execution_cost_multiplier: 2.0

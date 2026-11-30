@@ -1,0 +1,60 @@
+strategy: '1027_ correlation_diversified_portfolio_constr'
+data_start: 2010-01-01
+start: 2013-04-01
+is_end: 2023-12-31
+end: 2025-12-31
+benchmark: SPY
+risk_free: BIL
+universe:
+  # US sectors and broad equity exposures
+  - XLB
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLU
+  - XLV
+  - XLY
+  - DIA
+  - IWM
+  - QQQ
+  # International equity exposures
+  - EFA
+  - EEM
+  - EWJ
+  - EWU
+  - EWG
+  - EWC
+  - EWA
+  # Rates and credit
+  - SHY
+  - IEF
+  - TLT
+  - TIP
+  - LQD
+  - HYG
+  # Property, commodities and US dollar
+  - VNQ
+  - GLD
+  - SLV
+  - DBC
+  - USO
+  - UUP
+rebalance: monthly
+lookback_sessions: 756
+correlation_threshold: 0.23
+weighting: inverse_volatility
+signal_lag_sessions: 1
+fee_bps: 10
+slippage_bps: 5
+robustness:
+  lower_threshold:
+    correlation_threshold: 0.20
+  higher_threshold:
+    correlation_threshold: 0.26
+  two_year_window:
+    lookback_sessions: 504
+  double_friction:
+    fee_bps: 20
+    slippage_bps: 10

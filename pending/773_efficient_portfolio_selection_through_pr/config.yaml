@@ -1,0 +1,28 @@
+strategy: "773_ efficient_portfolio_selection_through_pr"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free_proxy: BIL
+warmup_start: "2010-01-01"
+start: "2012-01-01"
+is_end: "2019-12-31"
+end: "2025-12-31"
+cost_bps: 5.0
+slippage_bps: 5.0
+signal_lag_sessions: 1
+
+model:
+  comparison_graph: quicksort_cycle
+  momentum_days: 126
+  momentum_skip_days: 21
+  sharpe_days: 252
+  volatility_days: 126
+  block_days: 21
+  probability_floor: 0.01
+  top_k: 3
+
+robustness_is:
+  momentum_105: {momentum_days: 105}
+  momentum_147: {momentum_days: 147}
+  select_2: {top_k: 2}
+  select_4: {top_k: 4}
+  all_pairs: {comparison_graph: complete}

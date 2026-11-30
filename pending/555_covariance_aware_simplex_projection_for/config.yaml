@@ -1,0 +1,81 @@
+strategy: 555_covariance_aware_simplex_projection_for
+
+# Fixed research panel of U.S. large caps, not a historical index membership feed.
+universe:
+  - AAPL
+  - ABBV
+  - ABT
+  - ACN
+  - ADBE
+  - AMGN
+  - AMZN
+  - BA
+  - BAC
+  - BMY
+  - BRK-B
+  - CMCSA
+  - COST
+  - CSCO
+  - CVX
+  - DIS
+  - GOOG
+  - GOOGL
+  - HD
+  - HON
+  - IBM
+  - INTC
+  - JNJ
+  - JPM
+  - KO
+  - LLY
+  - MA
+  - MCD
+  - MDT
+  - META
+  - MRK
+  - MSFT
+  - NEE
+  - NFLX
+  - NVDA
+  - ORCL
+  - PEP
+  - PFE
+  - PG
+  - PM
+  - T
+  - TMO
+  - UNH
+  - UNP
+  - UPS
+  - V
+  - VZ
+  - WFC
+  - WMT
+  - XOM
+benchmark: SPY
+risk_free: BIL
+
+price_start: '2018-06-01'
+start: '2020-01-02'
+is_end: '2023-12-29'
+end: '2024-11-29'
+execution_lag_sessions: 1  # Month-end signal close to a later session close.
+
+default:
+  lookback_sessions: 252
+  cardinality: 15
+  min_weight: 0.02
+  max_weight: 0.15
+  shrinkage: 0.10
+  projection: covariance
+  costs_bps: 10.0
+  slippage_bps: 5.0
+
+# Each case overrides only the listed default settings and runs through is_end.
+robustness:
+  lookback_210: {lookback_sessions: 210}
+  lookback_294: {lookback_sessions: 294}
+  cardinality_12: {cardinality: 12}
+  cardinality_18: {cardinality: 18}
+  higher_friction: {costs_bps: 20.0, slippage_bps: 10.0}
+  euclidean_projection: {projection: euclidean}

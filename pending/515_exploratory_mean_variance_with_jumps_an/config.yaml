@@ -1,0 +1,24 @@
+strategy: 515_exploratory_mean_variance_with_jumps_an
+universe: [SPY, IEF, SHY]
+benchmark: SPY
+cash_rate_series: DFF
+sharpe_reference: '^IRX'
+dates:
+  price_start: 2002-08-01
+  start: 2004-01-01
+  is_end: 2013-12-31
+  end: 2023-12-31
+execution:
+  lag_sessions: 1
+  fred_release_lag_business_days: 3
+parameters:
+  lookback: 252
+  jump_sigma: 3.0
+  risk_aversion: 5.0
+  exploration_weight: 0.01
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  lookbacks: [210, 294]
+  jump_sigmas: [2.5, 3.5]
+  cost_multiplier: 4.0

@@ -1,0 +1,41 @@
+strategy: 727_black_litterman_asset_allocation_under_h
+data_start: '2008-01-02'
+start: '2010-01-04'
+oos_start: '2024-01-02'
+end: '2025-12-31'
+
+# Fixed cross-asset reference weights for the equilibrium prior.
+universe:
+  SPY: 0.25
+  EFA: 0.15
+  IEF: 0.20
+  TLT: 0.15
+  GLD: 0.10
+  DBC: 0.10
+  VNQ: 0.05
+benchmark: SPY
+risk_free_proxy: BIL
+
+rebalance: monthly_first_open
+signal_lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+
+model:
+  risk_lookback_sessions: 252
+  momentum_lookback_sessions: 252
+  equilibrium_risk_aversion: 2.5
+  tau: 0.025
+  view_variance_multiplier: 1.0
+  covariance_shrinkage: 0.10
+  skew_moment_shrinkage: 0.50
+  max_skew_variance_share: 0.75
+  portfolio_risk_aversion: 2.5
+  downside_skew_penalty: 0.10
+  max_weight: 0.40
+
+robustness:
+  view_variance_multipliers: [0.75, 1.25]
+  downside_skew_penalties: [0.075, 0.125]
+  gaussian_instead: true
+  friction_multiplier: 2.0

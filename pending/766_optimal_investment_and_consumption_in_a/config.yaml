@@ -1,0 +1,24 @@
+strategy: 766_optimal_investment_and_consumption_in_a
+universe:
+  risky: SPY
+  cash_yield: '^IRX'
+sample:
+  data_start: 1998-12-01
+  calibration_end: 2009-12-31
+  is_start: 2010-01-01
+  is_end: 2017-12-31
+  end: 2025-12-31
+model:
+  volatility_lookback_sessions: 60
+  horizon_months: 12
+  risk_aversion: 2.0
+  annual_excess_premium: 0.04
+execution:
+  signal_lag_sessions: 1
+  yield_lag_calendar_days: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  risk_aversions: [1.5, 2.5]
+  myopic_horizon_months: 1
+  cost_multiplier: 3.0

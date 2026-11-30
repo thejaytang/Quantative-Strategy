@@ -1,0 +1,45 @@
+strategy: 975_block_diagonal_idiosyncratic_covariance
+universe:
+  - XLB
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLU
+  - XLV
+  - XLY
+  - EFA
+  - EEM
+  - EWJ
+  - EWZ
+  - EWC
+  - EWA
+  - IWM
+  - MDY
+  - SHY
+  - IEF
+  - TLT
+  - LQD
+  - HYG
+  - TIP
+  - GLD
+  - SLV
+  - VNQ
+  - DBC
+risk_free_ticker: BIL
+data_start: '2010-01-01'
+backtest_start: '2011-07-01'
+is_end: '2019-12-31'
+end: '2025-12-31'
+lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+max_weight: 0.20
+lookback: 252
+factor_count: 4
+cluster_cutoff: 1.0
+robustness:
+  lookbacks: [231, 273]
+  cluster_cutoffs: [0.8, 1.25]
+  cost_multiplier: 2.0

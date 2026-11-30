@@ -1,0 +1,36 @@
+strategy: 513_mean_variance_optimization_in_ambiguous
+universe: [SPY, EFA, EEM, IEF, TLT, GLD]
+benchmark_ticker: SPY
+excess_ticker: BIL
+fred_series: DGS3MO
+
+data_start: 2008-01-01
+start: 2010-01-01
+is_end: 2017-12-31
+end: 2025-12-31
+
+execution_lag_sessions: 1
+fred_lag_business_days: 2
+
+model:
+  prior_sessions: 252
+  learning_sessions: 60
+  horizon_sessions: 21
+  covariance_diagonal_weight: 0.10
+  risk_aversion: 5.0
+  ambiguity_premium: 45.0
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+# Each row changes one parameter or one cost assumption on IS only.
+robustness:
+  - [prior_210, {prior_sessions: 210}]
+  - [prior_294, {prior_sessions: 294}]
+  - [learning_45, {learning_sessions: 45}]
+  - [learning_75, {learning_sessions: 75}]
+  - [risk_4, {risk_aversion: 4.0}]
+  - [risk_6, {risk_aversion: 6.0}]
+  - [ambiguity_30, {ambiguity_premium: 30.0}]
+  - [ambiguity_60, {ambiguity_premium: 60.0}]
+  - [ambiguity_neutral, {ambiguity_premium: 0.0}]
+  - [costs_10_10, {cost_bps: 10.0, slippage_bps: 10.0}]

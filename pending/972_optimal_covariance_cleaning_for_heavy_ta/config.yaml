@@ -1,0 +1,35 @@
+strategy: 972_optimal_covariance_cleaning_for_heavy_ta
+universe: [SPY, IWM, EFA, EEM, IEF, TLT, TIP, LQD, HYG, GLD, DBC, VNQ]
+bond_tickers: [IEF, TLT, TIP, LQD, HYG]
+risk_free_ticker: BIL
+dates:
+  download_start: '2007-07-02'
+  backtest_start: '2010-01-05'
+  is_end: '2019-12-31'
+  end: '2025-12-31'
+execution:
+  lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 5.0
+  max_weight: 0.20
+  max_bond_weight: 0.50
+model:
+  estimator: student_t
+  lookback: 252
+  calibration_fraction: 0.3333333333333333
+  degrees_of_freedom: 6.0
+  log_spectrum_penalty: 0.25
+  eigenvalue_ratio_limit: 8.0
+robustness:
+  - name: shorter_window
+    lookback: 210
+  - name: longer_window
+    lookback: 294
+  - name: heavier_tails
+    degrees_of_freedom: 5.0
+  - name: lighter_tails
+    degrees_of_freedom: 8.0
+  - name: gaussian_likelihood
+    estimator: gaussian
+  - name: mp_clipping_only
+    estimator: mp

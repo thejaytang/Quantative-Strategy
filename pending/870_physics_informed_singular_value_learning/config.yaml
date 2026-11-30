@@ -1,0 +1,34 @@
+strategy: "870_ physics_informed_singular_value_learning"
+
+universe:
+  replication: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, IJR, RSP, VNQ]
+  target: [SPY, QQQ, IWM, MDY, VIG]
+  risk_free: BIL
+
+dates:
+  data_start: "2006-05-02"
+  start: "2008-01-02"
+  is_end: "2016-12-31"
+  end: "2024-12-31"
+
+model:
+  lookback_days: 252
+  validation_blocks: 4
+  validation_days: 21
+  spectral_blend: 0.75
+  marginal_shrinkage: 0.05
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+  distribution_delay_sessions: 30
+  initial_value: 100000.0
+
+robustness:
+  - {name: shorter_lookback, lookback_days: 210}
+  - {name: longer_lookback, lookback_days: 294}
+  - {name: weaker_shrinkage, spectral_blend: 0.50}
+  - {name: stronger_shrinkage, spectral_blend: 1.00}
+  - {name: empirical_cross_block, spectral_blend: 0.0}
+  - {name: double_friction, cost_bps: 10.0, slippage_bps: 10.0}

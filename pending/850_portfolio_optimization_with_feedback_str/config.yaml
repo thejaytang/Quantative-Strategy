@@ -1,0 +1,29 @@
+strategy: 850_portfolio_optimization_with_feedback_str
+universe: [SPY]
+cash_series: DTB3
+excess_reference: BIL
+
+data_start: '2007-06-01'
+backtest_start: '2014-01-02'
+is_end: '2019-12-31'
+backtest_end: '2025-12-31'
+
+signal_lag_sessions: 1
+cash_release_lag_federal_days: 3
+commission_bps: 1.0
+slippage_bps: 3.0
+
+state_window: 252
+scenario_window: 1260
+holding_sessions: 21
+risk_aversion: 2.0
+state_bandwidth: 1.0
+state_mix: 0.65
+
+robustness:
+  risk_aversion_1_5: {risk_aversion: 1.5}
+  risk_aversion_2_5: {risk_aversion: 2.5}
+  state_window_210: {state_window: 210}
+  state_window_294: {state_window: 294}
+  unconditional_scenarios: {state_mix: 0.0}
+  double_friction: {commission_bps: 2.0, slippage_bps: 6.0}

@@ -1,0 +1,40 @@
+strategy: 1092_hyper_adaptive_momentum_dynamics_for_nat
+universe:
+  - XLB
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLU
+  - XLV
+  - XLY
+  - EFA
+  - EEM
+  - EWJ
+  - EWU
+  - EWC
+  - IEF
+  - TLT
+  - LQD
+  - TIP
+  - GLD
+  - DBC
+risk_free: BIL
+data_start: 2007-07-01
+start: 2010-01-01
+is_end: 2017-12-31
+end: 2025-12-31
+rebalance: monthly
+lag_sessions: 1
+lookback_sessions: 252
+cardinality: 4
+risk_aversion: 30.0
+covariance_diagonal_weight: 0.20
+cubic_weight: 1.0
+cost_bps: 2.0
+slippage_bps: 3.0
+distribution_cash_lag_sessions: 63
+robustness:
+  cubic_weights: [0.75, 1.25, 0.0]
+  friction_multiplier: 2.0

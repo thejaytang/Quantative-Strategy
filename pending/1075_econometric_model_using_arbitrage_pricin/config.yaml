@@ -1,0 +1,38 @@
+strategy: 1075_econometric_model_using_arbitrage_pricin
+
+universe:
+  oil: USO
+  market: SPY
+  industrials: XLI
+  volatility: ^VIX
+  risk_free: BIL
+  fred:
+    long_yield: DGS5
+    short_yield: DGS3MO
+    breakeven: T5YIE
+
+dates:
+  warmup_start: 2007-06-01
+  evaluation_start: 2014-01-02
+  is_end: 2019-12-31
+  end: 2025-12-31
+
+availability:
+  fred_lag_days: 7
+  fred_max_age_days: 14
+  volatility_lag_sessions: 1
+
+execution:
+  signal_lag_sessions: 1
+  commission_bps: 5
+  slippage_bps: 5
+
+model:
+  lookback_months: 24
+  quantile: 0.50
+  momentum_months: 12
+
+robustness:
+  lookback_months: [18, 30]
+  quantiles: [0.45, 0.55]
+  execution_cost_multiplier: 2.0

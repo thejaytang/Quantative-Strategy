@@ -1,0 +1,40 @@
+strategy: 1054_optimal_entry_and_exit_with_signature_in
+
+data:
+  start: '2017-12-01'
+  sample_start: '2019-01-02'
+  oos_start: '2024-04-01'
+  end: '2025-12-31'
+  risk_free_ticker: BIL
+  pairs:
+    - [WM, RSG]
+    - [UAL, DAL]
+    - [V, MA]
+    - [GS, MS]
+
+model:
+  fit_sessions: 252
+  is_refit_sessions: 63
+  horizon_sessions: 20
+  threshold: 0.05
+  sigmoid_steepness: 20.0
+  simulation_paths: 256
+  discount_annual: 0.02
+  ridge: 0.002
+  seed: 1054
+
+execution:
+  lag_sessions: 1
+  gross_fraction: 0.70
+  cost_bps: 5.0
+  slippage_bps: 5.0
+  borrow_bps_annual: 50.0
+
+benchmark:
+  lookback_sessions: 100
+  band: 0.1
+
+robustness:
+  horizons: [16, 24]
+  thresholds: [0.04, 0.06]
+  friction_multiplier: 2.0

@@ -1,0 +1,34 @@
+strategy: 1074_macroeconomic_forecasting_and_sovereign
+universe:
+  risk_on: SPY
+  risk_off: IEF
+  benchmark: SPY
+  risk_free: BIL
+  exchange_timezone: America/New_York
+dates:
+  macro_start: '1976-06-01'
+  price_start: '2007-12-01'
+  evaluation_start: '2008-01-01'
+  is_end: '2018-12-31'
+  evaluation_end: '2025-12-31'
+fred:
+  labor: {id: SAHMREALTIME, release_lag_days: 45}
+  inflation: {id: CPIAUCNS, release_lag_days: 45}
+  yield_spread: {id: T10Y2Y, release_lag_days: 7}
+model:
+  feature_buffer_days: 7
+  feature_max_age_days: 75
+  feature_change_months: 3
+  horizon_months: 3
+  labor_threshold_pp: 0.50
+  pca_components: 2
+  min_train_months: 180
+  logit_c: 1.0
+  defensive_score: 0.50
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  pca_components: [1, 3]
+  extra_cost_bps: 10.0

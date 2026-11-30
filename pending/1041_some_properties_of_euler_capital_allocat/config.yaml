@@ -1,0 +1,31 @@
+strategy: "1041_ some_properties_of_euler_capital_allocat"
+universe: [SPY, TLT, GLD, IEF, DBC]
+regime_proxy: SPY
+risk_free_proxy: BIL
+data_start: 2008-01-02
+start: 2010-01-04
+is_end: 2019-12-31
+end: 2025-12-31
+signal_lag_sessions: 1
+distribution_delay_sessions: 20
+
+model:
+  lookback_sessions: 252
+  confidence: 0.95
+  conditional: true
+  volatility_sessions: 21
+  volatility_median_sessions: 126
+  commitment_sessions: 21
+  transition_prior: 1.0
+  scenario_prior: 20.0
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+# These cases are run only through is_end and cannot replace the official model.
+robustness:
+  lookback_210: {lookback_sessions: 210}
+  lookback_294: {lookback_sessions: 294}
+  confidence_925: {confidence: 0.925}
+  confidence_975: {confidence: 0.975}
+  pooled_es: {conditional: false}
+  double_friction: {cost_bps: 10.0, slippage_bps: 10.0}

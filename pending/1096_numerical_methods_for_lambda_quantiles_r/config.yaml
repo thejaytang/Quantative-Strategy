@@ -1,0 +1,30 @@
+strategy: '1096_ numerical_methods_for_lambda_quantiles_r'
+universe: [SPY, EFA, EEM, IEF, TLT, LQD, GLD, VNQ]
+benchmark: SPY
+risk_free_proxy: BIL
+download_start: '2008-01-02'
+start: '2010-01-04'
+is_end: '2017-12-29'
+end: '2025-12-31'
+lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+
+lookback_sessions: 252
+weight_cap: 0.35
+lambda_return_knots: [-0.025, -0.004]
+lambda_probabilities: [0.025, 0.050]
+cvar_tail_probability: 0.05
+weight_steps: [0.10, 0.05, 0.025, 0.0125]
+max_steps_per_scale: 32
+
+robustness:
+  - label: narrower_lambda_band
+    lambda_probabilities: [0.030, 0.045]
+  - label: wider_lambda_band
+    lambda_probabilities: [0.020, 0.055]
+  - label: fixed_tail_cvar
+    tail_measure: cvar
+  - label: doubled_cost_and_slippage
+    cost_bps: 4.0
+    slippage_bps: 6.0

@@ -1,0 +1,31 @@
+strategy: "1013_ analysis_of_optimal_portfolio_on_finite"
+universe: [XLF, XLK, XLE, XLI]
+market_factor: SPY
+cash_proxy: BIL
+
+dates:
+  warmup_start: "2007-06-01"
+  start: "2009-01-02"
+  is_end: "2017-12-29"
+  end: "2025-12-31"
+
+execution:
+  lag_sessions: 1
+  fee_bps: 1.0
+  slippage_bps: 5.0
+  distribution_delay_days: 30
+
+model:
+  covariance_sessions: 60
+  regression_sessions: 252
+  market_vol_half_life: 20
+  horizon_sessions: 21
+  risk_aversion: 3.0
+  factor_ridge: 1.0
+  max_jacobi_row_sum: 0.95
+
+robustness:
+  - {name: covariance_45, covariance_sessions: 45}
+  - {name: covariance_75, covariance_sessions: 75}
+  - {name: zero_horizon, horizon_sessions: 0}
+  - {name: double_cost, cost_multiplier: 2.0}

@@ -1,0 +1,20 @@
+strategy: 824_optimizing_portfolio_performance_through
+universe: [SPY, IWM, EFA, EEM, IEF, TLT, LQD, GLD, DBC, VNQ]
+bill_ticker: BIL
+data_start: '2008-01-01'
+start: '2010-01-01'
+oos_start: '2020-01-01'
+end: '2025-12-31'
+lag_sessions: 1
+model:
+  lookback_sessions: 252
+  clusters: 3
+  random_seed: 384
+  kmeans_restarts: 20
+execution:
+  commission_bps: 2
+  slippage_bps: 3
+robustness:
+  lookback_sessions: [210, 294]
+  clusters: [2, 4]
+  friction_multiplier: 2

@@ -1,0 +1,31 @@
+strategy: 1070_heterogenous_macro_finance_model_a_mean
+universe:
+  equity: SPY
+  bills: BIL
+  regional_banks: KRE
+  corporate_bonds: LQD
+  intermediate_treasuries: IEF
+dates:
+  data_start: '2006-07-01'
+  start: '2008-01-01'
+  is_end: '2017-12-31'
+  end: '2025-12-31'
+execution:
+  execution_lag_sessions: 1
+  cost_bps: 2
+  slippage_bps: 3
+signal:
+  shock_sessions: 21
+  baseline_sessions: 252
+  clip_z: 3.0
+  expert_stress_half_life: 5
+  expert_recovery_half_life: 20
+  market_half_life: 40
+  cross_feedback: 0.30
+  expert_weight: 0.60
+  stress_thresholds: [0.30, 0.80, 1.30]
+  equity_weights: [1.0, 0.75, 0.50, 0.0]
+robustness:
+  baseline_sessions: [210, 294]
+  no_feedback: 0.0
+  high_slippage_bps: 13

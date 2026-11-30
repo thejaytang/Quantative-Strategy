@@ -1,0 +1,26 @@
+strategy: "733_ optimal_mean_variance_portfolio_selectio"
+universe: [SPY, IEF, TLT]
+state_ticker: SPY
+cash_proxy: BIL
+dates:
+  data_start: "2007-06-01"
+  start: "2008-09-01"
+  oos_start: "2018-01-01"
+  end: "2025-12-31"
+model:
+  lookback: 252
+  horizon: 21
+  risk_aversion: 5.0
+  prior_days: 15.0
+  mean_shrinkage: 0.50
+  covariance_shrinkage: 0.15
+  max_risky_weight: 0.70
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+benchmark_weights: {SPY: 0.60, IEF: 0.40}
+robustness:
+  lookbacks: [210, 294]
+  risk_aversions: [4.0, 6.0]
+  friction_multiple: 2.0

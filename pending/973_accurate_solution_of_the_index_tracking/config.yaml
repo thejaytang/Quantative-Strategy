@@ -1,0 +1,55 @@
+strategy: 973_accurate_solution_of_the_index_tracking
+universe:
+  - XLB
+  - XLC
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLRE
+  - XLU
+  - XLV
+  - XLY
+  - VAW
+  - VCR
+  - VDC
+  - VDE
+  - VFH
+  - VGT
+  - VHT
+  - VIS
+  - VNQ
+  - VOX
+  - VPU
+benchmark: SPY
+risk_free: BIL
+dates:
+  data_start: '2019-01-01'
+  backtest_start: '2022-01-03'
+  is_end: '2023-12-29'
+  backtest_end: '2025-12-31'
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+model:
+  lookback_sessions: 504
+  half_life_sessions: 504
+  basket_size: 10
+  annealing_steps: 96
+  restarts: 2
+  initial_temperature: 0.003
+  final_temperature: 0.00003
+  seed: 973
+robustness:
+  - name: smaller_basket
+    model: {basket_size: 9}
+  - name: larger_basket
+    model: {basket_size: 11}
+  - name: shorter_half_life
+    model: {half_life_sessions: 378}
+  - name: longer_half_life
+    model: {half_life_sessions: 630}
+  - name: higher_execution_drag
+    execution: {cost_bps: 5.0, slippage_bps: 8.0}

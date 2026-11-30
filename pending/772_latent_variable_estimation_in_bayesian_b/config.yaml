@@ -1,0 +1,41 @@
+strategy: 772_latent_variable_estimation_in_bayesian_b
+data_start: "2003-01-01"
+start: "2004-05-03"
+is_end: "2015-12-31"
+end: "2024-02-22"
+
+universe:
+  XLB: "1998-12-22"
+  XLE: "1998-12-22"
+  XLF: "1998-12-22"
+  XLI: "1998-12-22"
+  XLK: "1998-12-22"
+  XLP: "1998-12-22"
+  XLU: "1998-12-22"
+  XLV: "1998-12-22"
+  XLY: "1998-12-22"
+  XLRE: "2015-10-08"
+  XLC: "2018-06-19"
+benchmark: SPY
+risk_free: "^IRX"
+
+model:
+  lookback_sessions: 100
+  tau: 0.05
+  covariance_shrinkage: 0.10
+  ridge: 0.05
+  momentum_sessions: [20, 60]
+  trend_sessions: 20
+  volatility_sessions: 20
+  rsi_sessions: 14
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+  distribution_delay_days: 30
+
+robustness:
+  lookback_sessions: [80, 120]
+  tau: [0.025, 0.10]
+  friction_multiplier: 2

@@ -1,0 +1,81 @@
+strategy: "566_ covariance_aware_simplex_projection_for"
+
+# SPY's 50 largest positions by disclosed market value on 2019-09-30.
+# Yahoo uses META for the historical FB series and BRK-B for Berkshire Class B.
+universe:
+  - MSFT
+  - AAPL
+  - AMZN
+  - META
+  - BRK-B
+  - JPM
+  - GOOG
+  - GOOGL
+  - JNJ
+  - PG
+  - XOM
+  - V
+  - T
+  - HD
+  - VZ
+  - BAC
+  - MA
+  - DIS
+  - INTC
+  - CVX
+  - MRK
+  - CSCO
+  - KO
+  - UNH
+  - CMCSA
+  - BA
+  - WFC
+  - PFE
+  - PEP
+  - WMT
+  - MCD
+  - C
+  - ABT
+  - MDT
+  - ADBE
+  - CRM
+  - IBM
+  - COST
+  - ACN
+  - PYPL
+  - HON
+  - ORCL
+  - TXN
+  - PM
+  - NKE
+  - NFLX
+  - TMO
+  - AMGN
+  - UNP
+  - NEE
+benchmark: SPY
+risk_free: BIL
+
+data_start: "2018-01-01"
+start: "2020-01-02"
+is_end: "2023-12-29"
+end: "2024-11-29"
+execution_lag_sessions: 1
+cost_bps: 3
+slippage_bps: 2
+
+parameters:
+  lookback_sessions: 252
+  cardinality: 15
+  min_weight: 0.02
+  max_weight: 0.15
+  covariance_shrinkage: 0.10
+  projection: covariance
+
+# Each change is applied individually to the official specification on IS.
+robustness:
+  - {lookback_sessions: 210}
+  - {lookback_sessions: 294}
+  - {cardinality: 12}
+  - {cardinality: 18}
+  - {projection: euclidean}

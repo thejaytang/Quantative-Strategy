@@ -1,0 +1,16 @@
+strategy: 903_portfolio_optimization_in_incomplete_mar
+universe: [SPY, IWM, EFA, EEM, IEF, TLT, GLD]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: 2007-11-01
+backtest_start: 2014-01-02
+oos_start: 2020-01-02
+end_exclusive: 2026-01-01
+lookback_months: 60
+risk_aversion: 150
+interval_penalty: 250
+initial_capital: 100000
+signal_lag_sessions: 1
+commission_bps: 5
+slippage_bps: 5
+robustness_lookbacks: [48, 72]

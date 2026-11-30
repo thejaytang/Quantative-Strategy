@@ -1,0 +1,27 @@
+strategy: 1145_caesar_conditional_autoregressive_expect
+universe:
+  risk_asset: SPY
+  cash_proxy: BIL
+dates:
+  download_start: 2007-06-01
+  backtest_start: 2015-01-02
+  is_end: 2019-12-31
+  download_end_exclusive: 2026-01-01
+model:
+  alpha: 0.05
+  fit_sessions: 1512
+  seed_fraction: 0.10
+  max_persistence: 0.98
+  loss_floor_pct: 0.005
+  optimizer_max_iterations: 160
+signal:
+  threshold_sessions: 252
+  threshold_quantile: 0.90
+  lag_sessions: 1
+execution:
+  commission_bps: 1.0
+  slippage_bps: 2.0
+robustness:
+  alpha: [0.04, 0.06]
+  threshold_quantile: [0.85, 0.95]
+  cost_multiplier: 2.0

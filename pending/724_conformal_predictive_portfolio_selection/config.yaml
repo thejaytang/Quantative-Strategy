@@ -1,0 +1,30 @@
+strategy: 724_conformal_predictive_portfolio_selection
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free: BIL
+
+dates:
+  data_start: 2008-01-01
+  evaluation_start: 2015-01-01
+  oos_start: 2020-01-01
+  end: 2025-12-31
+
+model:
+  ar_order: 3
+  training_months: 36
+  calibration_months: 30
+  alpha: 0.20
+  shortlist_fraction: 0.10
+  weight_units: 4
+  max_units_per_asset: 2
+
+execution:
+  lag_sessions: 1
+  initial_capital: 100000.0
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+robustness:
+  alpha: [0.15, 0.25]
+  alternate_training_months: 48
+  friction_multiplier: 2.0

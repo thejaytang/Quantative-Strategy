@@ -1,0 +1,18 @@
+strategy: 523_asset_allocation_using_a_markov_process
+universe: [SPY, EFA, TLT, GLD, VNQ]
+risk_free: BIL
+download_start: '2007-06-01'
+start: '2012-07-01'
+is_end: '2018-12-31'
+end: '2025-12-31'
+warmup_months: 60
+states: 4
+covariance_shrinkage: 0.10
+transition_pseudocount: 1.0
+signal_lag_sessions: 1
+cost_bps: 5
+slippage_bps: 5
+robustness:
+  states: [3, 5]
+  higher_cost_bps: 10
+  higher_slippage_bps: 10

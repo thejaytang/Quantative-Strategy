@@ -1,0 +1,39 @@
+strategy: 1063_explaining_exchange_rate_forecasts_with
+
+universe:
+  currency: FXC
+  reserve: BIL
+  factors:
+    oil: CL=F
+    gold: GC=F
+    canada_equity: ^GSPTSE
+    us_equity: ^GSPC
+
+dates:
+  download_start: '2007-06-01'
+  backtest_start: '2010-01-01'
+  oos_start: '2019-01-01'
+  backtest_end: '2025-12-31'
+
+model:
+  short_lookback_sessions: 5
+  long_lookback_sessions: 60
+  horizon_sessions: 5
+  train_months: 24
+  min_train_samples: 350
+  ridge_alpha: 10.0
+
+timing:
+  execution_lag_sessions: 1
+  factor_lag_calendar_days: 1
+  max_factor_age_calendar_days: 7
+  distribution_cash_lag_days: 30
+
+execution:
+  cost_bps: 5.0
+  slippage_bps: 10.0
+
+robustness:
+  long_lookback_sessions: [40, 80]
+  ridge_alpha: [1.0, 100.0]
+  friction_multiplier: 2.0

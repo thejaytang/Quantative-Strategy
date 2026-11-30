@@ -1,0 +1,17 @@
+strategy: "839_ portfolio_optimization_a_comparative_stu"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+risk_free: BIL
+benchmark: mean_variance_max_sharpe
+data_start: '2016-10-03'
+start: '2018-01-02'
+is_end: '2021-12-31'
+end: '2025-12-31'
+lookback_sessions: 252
+linkage: ward
+signal_lag_sessions: 1
+commission_bps: 5
+slippage_bps: 5
+robustness:
+  lookback_sessions: [210, 294]
+  linkage: single
+  higher_cost_multiplier: 2

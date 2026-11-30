@@ -1,0 +1,31 @@
+strategy: 989_forecasting_and_backtesting_gradient_all
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+risk_free: BIL
+
+dates:
+  download_start: 2004-01-01
+  download_end_exclusive: 2026-01-01
+  backtest_start: 2011-01-01
+  is_end: 2017-12-31
+
+model:
+  confidence: 0.975
+  scenario_lookback: 504
+  score_lookback: 1008
+  ewma_decay: 0.97
+  covariance_lookback: 7
+  covariance_floor: 0.000001
+  share_floor_multiple: 0.10
+  min_training_exceedances: 10
+  ridge: 0.02
+  coefficient_bound: 1.0
+  inverse_share_blend: 0.50
+
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+
+robustness:
+  scenario_lookbacks: [378, 630]
+  friction_multiplier: 2.0

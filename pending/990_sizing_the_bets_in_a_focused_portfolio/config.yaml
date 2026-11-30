@@ -1,0 +1,22 @@
+strategy: '990_ sizing_the_bets_in_a_focused_portfolio'
+universe: [AAPL, MSFT, JNJ, PG, XOM, JPM, WMT, CAT]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: '2008-01-02'
+backtest_start: '2012-01-01'
+oos_start: '2020-01-01'
+end_date: '2025-12-31'
+lookback_sessions: 756
+scenario_horizon_sessions: 63
+single_stock_loss_probability: 0.01
+max_position_weight: 0.30
+loss_budget_probability: 0.05
+loss_budget_severity: 0.50
+signal_lag_sessions: 1
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  loss_budget_probabilities: [0.04, 0.06]
+  include_no_loss_limit: true
+  higher_cost_bps: 15.0
+  higher_slippage_bps: 15.0

@@ -1,0 +1,26 @@
+strategy: 777_ bayesian_optimization_for_cvar_based_por
+universe: [SPY, QQQ, IWM, EFA, IEF, TLT, GLD, DBC]
+reserve_etf: BIL
+benchmark: SPY
+dates:
+  data_start: 2007-06-01
+  start: 2009-01-01
+  is_end: 2017-12-31
+  end: 2025-12-31
+execution:
+  signal_lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+model:
+  lookback_sessions: 252
+  alpha: 0.95
+  annual_excess_floor: 0.04
+  return_band_fraction: 0.10
+  initial_band_points: 10
+  candidate_directions: 128
+  proposals: 20
+  seed: 777
+robustness:
+  alpha: [0.925, 0.975]
+  return_band_fraction: [0.05, 0.15]
+  include_exact_cvar: true

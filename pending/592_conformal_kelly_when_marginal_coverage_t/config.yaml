@@ -1,0 +1,42 @@
+strategy: "592_ conformal_kelly_when_marginal_coverage_t"
+universe: [SPY, QQQ, DIA, MDY, GLD, SLV, USO, DBC]
+risk_free_proxy: BIL
+dates:
+  fetch_start: 2006-05-01
+  sample_start: 2016-01-01
+  is_end: 2021-12-31
+  oos_start: 2022-01-01
+  sample_end: 2024-09-20
+forecast:
+  momentum_days: [21, 63, 252]
+  volatility_span: 20
+  horizons: [12, 16, 21, 27, 34]
+  reference_days: 21
+  min_train_rows: 750
+  ridge_alpha: 10.0
+  refit_days: 21
+parameters:
+  coverage: 0.75
+  calibration_days: 500
+  anchor_weight: 0.30
+  anchor_refit_days: 21
+  gaussian_scale: 1.2816
+  kelly_fraction: 0.15
+  per_asset_cap: 0.75
+  gross_cap: 1.0
+  sleeve_days: 5
+  sizing_scale: conformal
+  lag_sessions: 1
+  cost_bps: 3.0
+  slippage_bps: 2.0
+annualization: 252
+robustness:
+  - name: calibration_400
+    calibration_days: 400
+  - name: calibration_600
+    calibration_days: 600
+  - name: residual_standard_deviation
+    sizing_scale: residual_std
+  - name: higher_friction
+    cost_bps: 13.0
+    slippage_bps: 7.0

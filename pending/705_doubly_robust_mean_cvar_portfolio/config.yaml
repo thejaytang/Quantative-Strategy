@@ -1,0 +1,20 @@
+strategy: 705_doubly_robust_mean_cvar_portfolio
+universe: [SPY, XLK, XLF, AGG, GLD]
+risk_free_reference: BIL
+benchmark: equal_weight_monthly
+dates:
+  data_start: '2007-06-01'
+  start: '2013-01-02'
+  is_end: '2018-12-31'
+  end: '2025-12-31'
+model:
+  lookback_sessions: 1260
+  tail_confidences: [0.95, 0.96, 0.97, 0.98, 0.99]
+  mean_confidence: 0.95
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  mean_confidences: [0.90, 0.99]
+  friction_multiplier: 2.0

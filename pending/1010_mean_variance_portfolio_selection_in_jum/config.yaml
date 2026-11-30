@@ -1,0 +1,25 @@
+strategy: '1010_ mean_variance_portfolio_selection_in_jum'
+universe: [SPY, QQQ, EFA, EEM, IEF, TLT, TIP, GLD, DBC, BIL]
+benchmark: SPY
+cash_proxy: BIL
+data_start: '2007-07-01'
+backtest_start: '2009-01-02'
+is_end: '2024-06-28'
+backtest_end: '2026-10-30'
+signal_lag_sessions: 1
+parameters:
+  lookback_sessions: 252
+  horizon_sessions: 21
+  jump_threshold: 3.0
+  diffusion_covariance_shrinkage: 0.10
+  expected_excess_retention: 0.25
+  risk_aversion: 8.0
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  lookback_210: {lookback_sessions: 210}
+  lookback_294: {lookback_sessions: 294}
+  jump_threshold_2.5: {jump_threshold: 2.5}
+  jump_threshold_3.5: {jump_threshold: 3.5}
+  diffusion_only: {jump_threshold: null}
+  double_cost_and_slippage: {cost_bps: 4.0, slippage_bps: 6.0}

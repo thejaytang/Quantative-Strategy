@@ -1,0 +1,26 @@
+strategy: 932_risk_management_in_multi_objective_portf
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, IEF, GLD]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: 2008-01-01
+backtest_start: 2010-02-01
+oos_start: 2024-08-01
+data_end: 2025-12-31
+
+lookback: 252
+regime_lookback: 21
+covariance_shrinkage: 0.20
+benchmark_variance_limit: 0.03
+max_weight: 0.35
+regret_penalty: 3.5
+
+lag_sessions: 1
+cost_bps: 5
+slippage_bps: 5
+
+robustness:
+  - {name: lookback_189, lookback: 189}
+  - {name: lookback_315, lookback: 315}
+  - {name: regret_penalty_2_5, regret_penalty: 2.5}
+  - {name: regret_penalty_5_0, regret_penalty: 5.0}
+  - {name: double_friction, cost_bps: 10, slippage_bps: 10}

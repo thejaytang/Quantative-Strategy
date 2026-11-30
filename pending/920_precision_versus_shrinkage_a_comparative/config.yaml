@@ -1,0 +1,20 @@
+strategy: 920_precision_versus_shrinkage_a_comparative
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+risk_free_ticker: BIL
+dates:
+  download_start: 2008-01-01
+  is_start: 2010-01-01
+  oos_start: 2018-01-01
+  end_exclusive: 2026-01-01
+portfolio:
+  lookback_sessions: 150
+  signal_lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+calibration:
+  alpha_grid: [0.01, 0.025, 0.05, 0.10, 0.20]
+  folds: 5
+  validation_sessions: 21
+robustness:
+  alpha_multipliers: [0.65, 1.50]
+  friction_multiplier: 2.0

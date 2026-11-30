@@ -1,0 +1,18 @@
+strategy: 1005_a_novel_portfolio_construction_strategy
+universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+risk_free_ticker: BIL
+data_start: 2018-07-01
+backtest_start: 2019-03-01
+is_end: 2022-12-31
+backtest_end: 2025-12-31
+rebalance: monthly
+lookback_sessions: 125
+selected_assets: 5
+signal_lag_sessions: 1
+dividend_cash_lag_days: 45
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  lookback_sessions: [105, 145]
+  selected_assets: [4, 6]
+  alternative: mean_absolute_correlation

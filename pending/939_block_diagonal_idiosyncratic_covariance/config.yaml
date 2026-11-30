@@ -1,0 +1,55 @@
+strategy: 939_block_diagonal_idiosyncratic_covariance
+universe:
+  - XLB
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLU
+  - XLV
+  - XLY
+  - EFA
+  - EEM
+  - EWJ
+  - EWG
+  - EWU
+  - EWC
+  - EWA
+  - EWZ
+  - EWT
+  - EWH
+  - IEF
+  - TLT
+  - SHY
+  - LQD
+  - HYG
+  - TIP
+  - MUB
+  - GLD
+  - SLV
+  - DBC
+  - VNQ
+risk_free_ticker: BIL
+download_start: '2010-01-01'
+start: '2012-01-03'
+is_end: '2018-12-31'
+end: '2025-12-31'
+lookback_sessions: 252
+components: 4
+cluster_cutoff: 1.0
+max_weight: 0.15
+lag_sessions: 1
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  - name: pca_3
+    components: 3
+  - name: pca_5
+    components: 5
+  - name: cutoff_0.8
+    cluster_cutoff: 0.8
+  - name: cutoff_1.2
+    cluster_cutoff: 1.2
+  - name: diagonal_residual
+    cluster_cutoff: null

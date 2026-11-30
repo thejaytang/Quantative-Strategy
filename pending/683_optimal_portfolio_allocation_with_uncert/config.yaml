@@ -1,0 +1,20 @@
+strategy: 683_optimal_portfolio_allocation_with_uncert
+universe: [SPY, TLT, GLD, IWM, EFA]
+risk_free_ticker: BIL
+data_start: 2007-06-01
+backtest_start: 2009-01-02
+is_end: 2023-12-31
+backtest_end: 2026-10-30
+lookback_sessions: 252
+annualization_sessions: 252
+risk_aversion: 6.0
+wishart_df: 10.0
+signal_lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 3.0
+distribution_cash_delay_days: 30
+robustness:
+  wishart_df: [8.0, 12.0]
+  risk_aversion: [5.0, 7.0]
+  high_commission_bps: 5.0
+  high_slippage_bps: 5.0

@@ -1,0 +1,32 @@
+strategy: 622_portfolio_choice_with_competing_precauti
+universe:
+  equity: SPY
+  defensive: SHY
+  cash_proxy: BIL
+dates:
+  download_start: 2007-07-01
+  backtest_start: 2013-01-01
+  out_of_sample_start: 2019-01-01
+  backtest_end: 2025-12-31
+execution:
+  initial_capital: 100000
+  lag_sessions: 1
+  cost_bps: 2
+  slippage_bps: 3
+  benchmark_equity_weight: 0.60
+model:
+  lookback_months: 60
+  deadline_months: 36
+  annual_shock_intensity: 0.20
+  accumulation_priority: 0.40
+  emergency_bounds: [0.65, 0.95]
+  accumulation_bounds: [1.04, 1.26]
+  precaution_tail_months: 60
+  equity_weights: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  wealth_grid_max: 4.0
+  wealth_grid_points: 801
+  goal_quadrature_points: 31
+robustness:
+  annual_shock_intensities: [0.15, 0.25]
+  accumulation_priorities: [0.35, 0.45]
+  execution_cost_multiplier: 2

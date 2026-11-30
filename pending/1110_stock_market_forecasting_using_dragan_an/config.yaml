@@ -1,0 +1,30 @@
+strategy: 1110_ stock_market_forecasting_using_dragan_an
+data:
+  universe: [AAPL, MSFT, AMZN, NVDA, GOOGL, TSLA]
+  benchmark: SPY
+  cash_proxy: BIL
+  warmup_start: 2013-01-01
+  backtest_start: 2015-01-01
+  oos_start: 2021-01-01
+  end: 2025-12-31
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+  top_fraction: 0.20
+model:
+  window: 3
+  training_sessions: 252
+  horizon_sessions: 21
+  width: 24
+  updates: 180
+  batch_size: 128
+  learning_rate: 0.001
+  penalty_weight: 10.0
+  penalty_noise_sd: 0.5
+  match_weight: 1.0
+  supervised_weight: 1.0
+  seed: 570
+robustness:
+  windows: [2, 4]
+  friction_multiplier: 2.0

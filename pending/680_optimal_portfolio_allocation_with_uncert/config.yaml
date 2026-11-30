@@ -1,0 +1,17 @@
+strategy: 680_optimal_portfolio_allocation_with_uncert
+universe: [SPY, TLT, GLD, IWM, EFA]
+excess_reference: BIL
+data_start: '2007-06-01'
+start: '2009-01-01'
+is_end: '2017-12-31'
+end: '2025-12-31'
+signal_lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+model:
+  lookback: 252
+  risk_aversion: 4.0
+  wishart_df: 8.0
+robustness:
+  risk_aversion: [3.0, 5.0]
+  wishart_df: [5.0, 12.0]

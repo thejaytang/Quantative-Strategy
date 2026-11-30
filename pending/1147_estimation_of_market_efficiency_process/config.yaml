@@ -1,0 +1,23 @@
+strategy: 1147_estimation_of_market_efficiency_process
+universe: [SPY, DIA]
+risk_free_ticker: BIL
+dates:
+  history_start: '1998-02-01'
+  calibration_end: '2004-12-31'
+  evaluation_start: '2008-01-02'
+  oos_start: '2021-01-04'
+  end: '2025-12-31'
+filter:
+  initial_beta: 0.0
+  beta_process_variance: 0.0001
+  measurement_variance: 0.000001
+  long_threshold: 0.0
+execution:
+  signal_lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+  distribution_cash_lag_days: 60
+  initial_value: 100000.0
+robustness:
+  beta_variance_multipliers: [0.5, 2.0]
+  friction_multiplier: 2.0

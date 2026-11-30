@@ -1,0 +1,34 @@
+strategy: '1083_ a_nonlinear_target_factor_model_with_att'
+
+universe:
+  risk: SPY
+  defensive: SHY
+  benchmark: SPY
+  risk_free: BIL
+
+dates:
+  data_start: 2009-01-01
+  performance_start: 2015-01-01
+  is_end: 2020-12-31
+  end: 2025-12-31
+
+lags:
+  execution_sessions: 1
+  monthly_publication_days: 14
+  quarterly_publication_days: 14
+
+model:
+  context_months: 24
+  minimum_training_months: 40
+  recency_half_life_months: 6
+  similarity_temperature: 1.0
+  components: 2
+  full_tilt_return: 0.02
+
+execution:
+  costs_bps: 2.0
+  slippage_bps: 3.0
+
+robustness:
+  similarity_temperatures: [0.75, 1.25]
+  higher_friction_multiplier: 2.0

@@ -1,0 +1,38 @@
+strategy: 836_portfolio_stress_testing_and_value_at_ri
+universe:
+  equity: SPY
+  defensive: SHV
+  risk_free: BIL
+macro:
+  vix: VIXCLS
+  yield_spread: T10Y2Y
+  publication_lag_sessions: 2
+dates:
+  data_start: '2007-06-01'
+  backtest_start: '2012-01-03'
+  oos_start: '2019-01-01'
+  end: '2025-12-31'  # Inclusive
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+model:
+  feature_sessions: 60
+  fit_sessions: 756
+  components: 3
+  dirichlet_weight_prior: 1.0
+  prior_observations: 20.0
+  max_iter: 400
+  random_seed: 836
+  var_horizon: 10
+  var_samples: 250
+  var_confidence: 0.95
+  var_budget: 0.04
+  stress_horizon: 45
+  stress_duration: 15
+  stress_samples: 1000
+  stress_confidence: 0.95
+  stress_budget: 0.10
+robustness:
+  fit_sessions: [630, 882]
+  cost_multiplier: 2.0

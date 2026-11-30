@@ -1,0 +1,22 @@
+strategy: "927_risk_budgeting_allocation_for_dynamic_ri"
+universe: [SPY, EFA, IEF, VNQ, GLD]
+state_ticker: SPY
+risk_free_ticker: BIL
+data_start: "2007-07-02"
+backtest_start: "2010-01-04"
+oos_start: "2020-01-02"
+backtest_end: "2025-12-31"
+lookback_sessions: 252
+stage_sessions: 21
+stages: 2
+es_confidence: 0.75
+es_weight: 0.50
+signal_lag_sessions: 1
+distribution_cash_lag_sessions: 20
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  es_weights: [0.40, 0.60]
+  lookbacks: [231, 273]
+  alternative_stages: 1
+  friction_multiplier: 2.0

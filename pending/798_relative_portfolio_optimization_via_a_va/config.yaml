@@ -1,0 +1,26 @@
+strategy: "798_ relative_portfolio_optimization_via_a_va"
+universe: [SPY, QQQ, AGG]
+benchmark_weights: {SPY: 0.60, QQQ: 0.00, AGG: 0.40}
+risk_free_proxy: BIL
+
+history_start: 2008-01-01
+backtest_start: 2010-01-04
+is_end: 2018-12-31
+backtest_end: 2025-12-31
+signal_lag_sessions: 1
+
+model:
+  lookback_sessions: 252
+  scenario_sessions: 21
+  confidence: 0.95
+  benchmark_fraction: 0.98
+  weight_grid_divisions: 100
+
+execution:
+  commission_bps: 2.0
+  slippage_bps: 3.0
+
+robustness:
+  benchmark_fractions: [0.975, 0.985]
+  confidences: [0.925, 0.975]
+  friction_multiple: 2.0

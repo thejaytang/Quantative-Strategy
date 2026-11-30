@@ -1,0 +1,23 @@
+strategy: 909_optimal_two_parameter_portfolio_manageme
+universe:
+  risk_asset: SPY
+  cash_proxy: BIL
+dates:
+  data_start: '2005-01-01'
+  calibration_end: '2008-12-31'
+  start: '2009-01-01'
+  is_end: '2018-12-31'
+  end: '2025-12-31'
+signal:
+  momentum_sessions: [63, 126, 252]
+  volatility_sessions: 63
+  alpha: 0.0
+  threshold: 1.0
+execution:
+  lag_sessions: 1
+  costs_bps: 5.0
+  slippage_bps: 5.0
+robustness:
+  thresholds: [0.75, 1.25]
+  alphas: [0.10, 0.20]
+  higher_cost_multiplier: 2.0

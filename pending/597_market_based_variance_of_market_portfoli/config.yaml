@@ -1,0 +1,33 @@
+strategy: 597_market_based_variance_of_market_portfoli
+universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+market_proxy: SPY
+defensive_etf: BIL
+
+dates:
+  warmup_start: 2018-07-02
+  start: 2019-01-02
+  oos_start: 2022-01-03
+  end: 2025-11-28
+
+model:
+  lookback_sessions: 45
+  target_ann_vol: 0.12
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+  volume_weighted: true
+
+robustness:
+  - label: lookback_35
+    lookback_sessions: 35
+  - label: lookback_55
+    lookback_sessions: 55
+  - label: target_10pct
+    target_ann_vol: 0.10
+  - label: target_14pct
+    target_ann_vol: 0.14
+  - label: constant_volume
+    volume_weighted: false
+  - label: higher_friction
+    cost_bps: 6.0
+    slippage_bps: 9.0

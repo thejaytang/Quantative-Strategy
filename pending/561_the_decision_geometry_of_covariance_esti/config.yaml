@@ -1,0 +1,47 @@
+strategy: '561_ the_decision_geometry_of_covariance_esti'
+
+dates:
+  data_start: '2008-01-01'
+  backtest_start: '2010-01-01'
+  oos_start: '2018-01-01'
+  end: '2025-12-31'
+
+universe:
+  benchmark: SPY
+  risk_free: BIL
+  liquidity_lookback: 63
+  size: 100
+  tickers: >-
+    AAPL MSFT GOOGL AMZN NVDA AVGO ORCL IBM CSCO ACN ADBE CRM QCOM TXN AMD AMAT
+    INTC MU LRCX KLAC ADI NOW FTNT INTU PANW CDNS SNPS
+    META NFLX DIS CMCSA T VZ TMUS CHTR
+    JPM BAC WFC C GS MS SCHW BLK AXP V MA USB PNC MET AIG PRU TRV CB CME ICE SPGI MCO
+    UNH JNJ ABBV MRK LLY PFE AMGN GILD BMY CVS CI HUM MDT ABT TMO DHR SYK BSX ISRG REGN VRTX
+    WMT COST PG KO PEP PM MO CL MDLZ KR KMB
+    HD LOW MCD SBUX NKE TJX TGT BKNG MAR ROST YUM ORLY AZO F GM
+    XOM CVX COP SLB EOG OXY PSX VLO MPC
+    CAT DE HON GE RTX UNP UPS FDX LMT NOC GD ETN EMR ITW MMM WM CSX NSC
+    LIN APD SHW FCX NEM
+    NEE SO DUK AEP SRE EXC D XEL
+    PLD AMT EQIX O SPG PSA
+
+execution:
+  rebalance: month_end
+  lag_sessions: 1
+
+parameters:
+  lookback: 252
+  tail_fraction: 0.01
+  diagonal_shrinkage: 0.05
+  cost_bps: 5
+  slippage_bps: 5
+
+robustness:
+  sensitivity:
+    lookback_210: {lookback: 210}
+    lookback_294: {lookback: 294}
+    clip_0.5pct: {tail_fraction: 0.005}
+    clip_2pct: {tail_fraction: 0.02}
+  alternatives:
+    unclipped: {tail_fraction: 0}
+    double_friction: {cost_bps: 10, slippage_bps: 10}

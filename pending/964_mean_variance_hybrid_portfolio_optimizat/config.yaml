@@ -1,0 +1,35 @@
+strategy: 964_mean_variance_hybrid_portfolio_optimizat
+universe:
+  risky: [SPY, EEM, IWM]
+  defensive: BIL
+  benchmark: SPY
+dates:
+  data_start: 2007-07-01
+  start: 2009-01-01
+  oos_start: 2018-01-01
+  end: 2025-12-31
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+model:
+  lookback_sessions: 252
+  grid_steps: 20
+  mean_shrinkage: 0.25
+  variance_aversion: 6.0
+  tail_penalty: 0.020
+  exponential_decay: 10.0
+  var_tail_probability: 0.10
+robustness_is_only:
+  - name: weaker_spectral_penalty
+    model: {tail_penalty: 0.015}
+  - name: stronger_spectral_penalty
+    model: {tail_penalty: 0.025}
+  - name: shorter_window
+    model: {lookback_sessions: 210}
+  - name: longer_window
+    model: {lookback_sessions: 294}
+  - name: var_instead_of_srm
+    tail_measure: var
+  - name: double_friction
+    execution: {cost_bps: 4.0, slippage_bps: 6.0}

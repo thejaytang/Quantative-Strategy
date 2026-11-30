@@ -1,0 +1,20 @@
+strategy: "992_uniform_pessimistic_risk_and_its_optimal"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+risk_free_ticker: BIL
+
+# Dates are inclusive. The IS segment ends on the session before oos_start.
+data_start: "2011-01-01"
+backtest_start: "2013-01-01"
+oos_start: "2024-05-20"
+backtest_end: "2026-10-30"
+
+lookback_sessions: 240
+rebalance_sessions: 60
+signal_lag_sessions: 1
+tail_cutoff: 0.00001
+cost_bps: 2.0
+slippage_bps: 3.0
+
+robustness:
+  lookback_sessions: [220, 260]
+  friction_multiplier: 2.0

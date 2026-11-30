@@ -1,0 +1,59 @@
+strategy: 936_optimal_covariance_cleaning_for_heavy_ta
+universe:
+  # Long-running US-listed sector and industry ETFs
+  - XLB
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLU
+  - XLV
+  - XLY
+  - IAI
+  - IBB
+  - IEO
+  - IHE
+  - IHF
+  - IGV
+  - IHI
+  - ITA
+  - IYR
+  - IYT
+  - IYZ
+  - KBE
+  - KRE
+  - PBW
+  - PKB
+  - SOXX
+  - XBI
+  - XHB
+  - XME
+  - XOP
+  - XPH
+  - XRT
+  - XSD
+risk_free_ticker: BIL
+benchmark: equal_weight_monthly
+
+download_start: "2010-01-01"
+backtest_start: "2013-01-01"
+oos_start: "2023-07-01"
+end_exclusive: "2026-01-01"
+signal_lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 5.0
+max_weight: 0.15
+
+model:
+  estimator: student_t_mp
+  lookback_sessions: 252
+  degrees_of_freedom: 6.0
+
+robustness:
+  - {lookback_sessions: 210}
+  - {lookback_sessions: 294}
+  - {degrees_of_freedom: 4.5}
+  - {degrees_of_freedom: 8.0}
+  - {commission_bps: 4.0, slippage_bps: 10.0}
+  - {estimator: sample}

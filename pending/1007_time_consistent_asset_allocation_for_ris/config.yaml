@@ -1,0 +1,29 @@
+strategy: 1007_time_consistent_asset_allocation_for_ris
+universe: [SPY, QQQ, IWM, TLT, IEF]
+benchmark: SPY
+excess_reference: BIL
+fred_series: DTB3
+
+dates:
+  fetch_start: '2007-06-01'
+  start: '2009-01-01'
+  is_end: '2017-12-31'
+  end: '2025-12-31'
+
+model:
+  lookback_sessions: 252
+  stage_sessions: 21
+  scenario_stride_sessions: 5
+  confidence: 0.95
+  risk_aversion: 0.25
+
+execution:
+  signal_lag_sessions: 1
+  fred_lag_federal_business_days: 3
+  distribution_cash_delay_days: 35
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+robustness:
+  risk_aversion: [0.20, 0.30]
+  friction_multiplier: 2.0

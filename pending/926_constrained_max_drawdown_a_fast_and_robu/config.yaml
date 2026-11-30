@@ -1,0 +1,24 @@
+strategy: "926_ constrained_max_drawdown_a_fast_and_robu"
+universe: [SPY, EFA, EEM, IEF, TLT, LQD, GLD, VNQ]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: "2007-06-01"
+start: "2009-01-01"
+is_end: "2018-12-31"
+end: "2025-12-31"
+
+model:
+  lookback_sessions: 252
+  min_weight: 0.05
+  max_weight: 0.50
+  solver_seconds: 0.90
+
+execution:
+  lag_sessions: 1
+  cost_bps: 3.0
+  slippage_bps: 5.0
+
+robustness:
+  lookback_sessions: [210, 294]
+  min_weights: [0.04, 0.06]
+  higher_cost_multiplier: 2.0

@@ -1,0 +1,31 @@
+strategy: 1103_implementing_portfolio_risk_management_a
+
+universe: [SPY, EFA, EEM, IEF, TLT, LQD, HYG, GLD]
+benchmark_weights: {SPY: 0.60, IEF: 0.40}
+risk_free_ticker: BIL
+dates:
+  data_start: '2008-01-02'
+  backtest_start: '2010-01-01'
+  is_end: '2017-12-31'
+  backtest_end: '2025-12-31'
+
+lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+
+model:
+  lookback_sessions: 252
+  risk_horizon_sessions: 21
+  max_weight: 0.60
+  tracking_penalty: 1.0
+  turnover_penalty_multiplier: 1.0
+  factor_bounds:
+    equity: [0.30, 0.50]
+    treasury: [0.20, 0.75]
+    credit: [-0.25, 0.35]
+    gold: [-0.15, 0.25]
+
+robustness:
+  lookback_sessions: [210, 294]
+  equity_beta_caps: [0.45, 0.55]
+  cost_multiplier: 2.0

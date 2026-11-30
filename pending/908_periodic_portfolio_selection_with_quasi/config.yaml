@@ -1,0 +1,36 @@
+strategy: 908_periodic_portfolio_selection_with_quasi
+universe: [SPY, SHY]  # Risky equity, short Treasury
+risk_free_proxy: BIL
+dates:
+  data_start: 2003-01-01
+  start: 2010-01-04
+  oos_start: 2019-01-01
+  end: 2025-12-31
+model:
+  lookback_sessions: 1260
+  sessions_per_month: 21
+  weight_steps: 20
+  alpha: 0.5
+  loss_aversion: 1.25
+  reference_multiple: 1.0
+  beta: 0.4
+  annual_discount: 0.3
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+benchmark:
+  risky_weight: 0.6
+robustness:
+  - name: lookback_1008
+    model: {lookback_sessions: 1008}
+  - name: lookback_1512
+    model: {lookback_sessions: 1512}
+  - name: beta_025
+    model: {beta: 0.25}
+  - name: beta_055
+    model: {beta: 0.55}
+  - name: exponential_discount
+    model: {beta: 1.0}
+  - name: three_times_friction
+    execution: {cost_bps: 6.0, slippage_bps: 9.0}

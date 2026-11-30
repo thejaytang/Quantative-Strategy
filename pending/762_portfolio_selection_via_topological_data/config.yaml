@@ -1,0 +1,36 @@
+strategy: 762_portfolio_selection_via_topological_data
+
+# The 30 largest issuers in the 2019-12-31 OEF disclosure, filed 2020-02-27.
+# Combine share classes for issuer ranking and use the largest class for prices.
+universe: [AAPL, MSFT, GOOGL, AMZN, META, BRK-B, JPM, JNJ, V, PG, XOM, T, BAC, UNH, MA, DIS, INTC, VZ, HD, MRK, CVX, PFE, KO, WFC, CMCSA, CSCO, PEP, C, BA, WMT]
+universe_published: '2020-02-27'
+benchmark: SPY
+risk_free_proxy: BIL
+
+dates:
+  warmup_start: '2019-01-01'
+  start: '2020-04-01'
+  is_end: '2023-08-31'
+  end: '2025-12-31'
+
+model:
+  lookback_sessions: 126
+  clusters: 11
+  picks_per_cluster: 2
+  delay_sessions: 2
+  embedding_dimension: 3
+  max_points: 32
+  image_bins: 16
+  image_bandwidth: 0.04
+  covariance_sessions: 63
+  max_stock_weight: 0.18
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+
+robustness:
+  lookback_sessions: [105, 147]
+  clusters: [10, 12]
+  friction_multiplier: 2

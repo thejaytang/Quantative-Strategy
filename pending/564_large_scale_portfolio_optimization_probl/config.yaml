@@ -1,0 +1,129 @@
+strategy: "564_ large_scale_portfolio_optimization_probl"
+
+universe:
+  - AAPL
+  - ABBV
+  - ABT
+  - ACN
+  - ADP
+  - AMD
+  - AMGN
+  - AMAT
+  - AMZN
+  - AVGO
+  - AXP
+  - BAC
+  - BLK
+  - BRK-B
+  - C
+  - CAT
+  - CME
+  - COP
+  - COST
+  - CRM
+  - CSCO
+  - CVS
+  - CVX
+  - DE
+  - DHR
+  - DIS
+  - ELV
+  - EOG
+  - FDX
+  - GE
+  - GILD
+  - GOOGL
+  - GS
+  - HD
+  - HON
+  - IBM
+  - INTU
+  - ISRG
+  - JNJ
+  - JPM
+  - KO
+  - LIN
+  - LLY
+  - LOW
+  - LRCX
+  - MA
+  - MCD
+  - MDT
+  - META
+  - MRK
+  - MS
+  - MSFT
+  - MU
+  - NEE
+  - NFLX
+  - NKE
+  - 'NOW'
+  - NVDA
+  - ORCL
+  - PANW
+  - PEP
+  - PFE
+  - PG
+  - PGR
+  - PLD
+  - PM
+  - QCOM
+  - REGN
+  - RTX
+  - SBUX
+  - SCHW
+  - SLB
+  - SPG
+  - SPGI
+  - T
+  - TJX
+  - TMO
+  - TSLA
+  - TXN
+  - UBER
+  - UNH
+  - UNP
+  - UPS
+  - USB
+  - V
+  - VZ
+  - WFC
+  - WMT
+  - XOM
+benchmark: SPY
+risk_free_proxy: BIL
+
+dates:
+  fetch_start: '2012-01-01'
+  sample_start: '2015-01-01'
+  is_end: '2020-12-31'
+  oos_start: '2021-01-01'
+  sample_end: '2025-12-31'
+
+parameters:
+  lookback_sessions: 252
+  liquidity_sessions: 20
+  liquid_universe_size: 50
+  cardinality: 10
+  min_weight: 0.01
+  max_weight: 0.99
+  risk_aversion: 5.0
+  signal_lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+  max_stale_sessions: 5
+
+robustness:
+  - name: cardinality_8
+    cardinality: 8
+  - name: cardinality_12
+    cardinality: 12
+  - name: risk_aversion_3
+    risk_aversion: 3.0
+  - name: risk_aversion_7
+    risk_aversion: 7.0
+  - name: lookback_189
+    lookback_sessions: 189
+  - name: higher_friction
+    cost_bps: 10.0
+    slippage_bps: 10.0

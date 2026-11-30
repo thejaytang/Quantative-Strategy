@@ -1,0 +1,19 @@
+strategy: 994_ dynamically_optimal_portfolios_for_monot
+universe: [SPY, QQQ, IWM, TLT, GLD]
+benchmark: SPY
+risk_free: BIL
+data_start: 2007-06-01
+start: 2009-01-05
+is_end: 2018-12-31
+end: 2025-12-31
+signal_lag_sessions: 1
+lookback_sessions: 252
+scenario_horizon_sessions: 5
+local_exposure_limit: 20.0
+quarter_target_gain: 0.05
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  lookback_sessions: [189, 315]
+  quarter_target_gain: [0.04, 0.06]
+  friction_multiplier: 2.0

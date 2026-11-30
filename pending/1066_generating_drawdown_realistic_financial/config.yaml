@@ -1,0 +1,25 @@
+strategy: 1066_generating_drawdown_realistic_financial
+risky_assets: [SPY, AGG, VNQ, GLD]
+defensive_asset: SHY
+risk_free_proxy: BIL
+dates:
+  data_start: 2004-11-19
+  backtest_start: 2010-01-01
+  oos_start: 2018-01-01
+  end_exclusive: 2026-01-01
+execution:
+  lag_sessions: 1
+  costs_bps: 2.0
+  slippage_bps: 3.0
+model:
+  feature_sessions: 20
+  forecast_sessions: 20
+  log_price_scale: 0.05
+  neighbors: 24
+  tail_fraction: 0.25
+  average_drawdown_budget: 0.020
+  risky_weight_steps: 40
+robustness:
+  neighbors: [16, 32]
+  average_drawdown_budget: [0.015, 0.025]
+  cost_multiplier: 2.0

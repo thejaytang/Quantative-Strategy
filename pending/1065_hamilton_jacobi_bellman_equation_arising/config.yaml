@@ -1,0 +1,34 @@
+strategy: 1065_hamilton_jacobi_bellman_equation_arising
+universe:
+  risky: [SPY, EFA, IEF, GLD]
+  defensive: BIL
+  benchmark: SPY
+dates:
+  history_start: '2007-06-01'
+  start: '2008-01-02'
+  is_end: '2017-12-31'
+  end: '2025-12-31'
+model:
+  lookback_sessions: 60
+  risk_aversion: 4.0
+  drift_uncertainty_se: 0.5
+execution:
+  signal_lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  - name: lookback_50
+    lookback_sessions: 50
+  - name: lookback_70
+    lookback_sessions: 70
+  - name: risk_aversion_3
+    risk_aversion: 3.0
+  - name: risk_aversion_5
+    risk_aversion: 5.0
+  - name: drift_uncertainty_0
+    drift_uncertainty_se: 0.0
+  - name: drift_uncertainty_0_75
+    drift_uncertainty_se: 0.75
+  - name: triple_friction
+    commission_bps: 6.0
+    slippage_bps: 9.0

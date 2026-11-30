@@ -1,0 +1,39 @@
+strategy: "1078_ planning_for_the_efficient_updating_of_m"
+
+universe:
+  assets: [SPY, IWM, EFA, EEM, AGG, TLT, GLD, VNQ]
+  benchmark: SPY
+  risk_free_proxy: BIL
+
+dates:
+  warmup_start: 2007-06-01
+  start: 2008-07-01
+  is_end: 2017-12-31
+  end: 2025-12-31
+
+model:
+  momentum_sessions: 252
+  selection_count: 2
+  planning_sessions: 5
+  daily_gross_limit: 0.45
+  turnover_penalty_bps: 10.0
+
+execution:
+  signal_lag_sessions: 1
+  sale_release_sessions: 1
+  distribution_release_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+
+robustness:
+  - label: daily_gross_limit_35pct
+    daily_gross_limit: 0.35
+  - label: daily_gross_limit_55pct
+    daily_gross_limit: 0.55
+  - label: planning_window_4_sessions
+    planning_sessions: 4
+  - label: practical_removal_of_daily_limit
+    daily_gross_limit: 2.0
+  - label: double_commission_and_slippage
+    commission_bps: 4.0
+    slippage_bps: 6.0

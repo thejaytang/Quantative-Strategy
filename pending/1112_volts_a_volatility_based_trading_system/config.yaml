@@ -1,0 +1,25 @@
+strategy: 1112_volts_a_volatility_based_trading_system
+# 九只股票来自原论文表 1。SPY 为买入持有基准，BIL 用于超额 Sharpe。
+universe: [MSFT, GOOGL, MU, NVDA, AMZN, META, QCOM, IBM, INTC]
+benchmark: SPY
+excess_reference: BIL
+data_start: '2022-07-01'
+backtest_start: '2023-09-01'
+oos_start: '2025-01-01'
+end_inclusive: '2026-11-25'
+execution_lag_sessions: 1
+initial_capital: 100000
+commission_bps: 3
+slippage_bps: 7
+volatility_window: 21
+fit_window: 252
+n_clusters: 3
+granger_lag: 5
+granger_p_threshold: 0.025
+trend_window: 21
+max_target_weight: 0.25
+random_seed: 42
+robustness:
+  volatility_windows: [16, 26]
+  granger_lags: [4, 6]
+  cost_multiplier: 2

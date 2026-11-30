@@ -1,0 +1,30 @@
+strategy: 765_ portfolio_selection_via_topological_data
+universe: [AAPL, ABBV, ABT, ACN, ADBE, AMGN, AMZN, BAC, BMY, BRK-B, CMCSA, COST, CRM, CSCO, CVX, DHR, DIS, GOOGL, HD, HON, INTC, JNJ, JPM, KO, LLY, MA, MCD, MDT, META, MRK, MSFT, NEE, NFLX, NKE, NVDA, PEP, PFE, PG, PYPL, QCOM, T, TMO, TSLA, TXN, UNH, UNP, V, VZ, WMT, XOM]
+benchmark: SPY
+risk_free: BIL
+dates:
+  data_start: '2020-06-01'
+  universe_published: '2021-02-25'
+  start: '2021-04-01'
+  is_end: '2022-12-31'
+  end: '2025-12-31'
+model:
+  lookback: 126
+  clusters: 11
+  stocks_per_cluster: 2
+  embedding_dimension: 3
+  embedding_delay: 2
+  embedding_stride: 5
+  image_birth_max: 6.0
+  image_persistence_max: 3.0
+  image_birth_bins: 12
+  image_persistence_bins: 6
+  image_bandwidth: 0.30
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+  initial_cash: 1000000.0
+robustness:
+  lookbacks: [105, 147]
+  cost_and_slippage_multiplier: 2.0

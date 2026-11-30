@@ -1,0 +1,32 @@
+strategy: '1017_ on_consistency_of_optimal_portfolio_choi'
+universe:
+  equity: SPY
+  bond: IEF
+  defensive: BIL
+data_start: '2007-07-02'
+backtest_start: '2010-01-01'
+is_end: '2017-12-31'
+backtest_end: '2025-12-31'
+signal_lag_sessions: 1
+benchmark_equity_weight: 0.60
+
+parameters:
+  volatility_sessions: 60
+  scenario_count: 252
+  horizon_sessions: 21
+  excess_mean_retention: 0.50
+  reference_volatility: 0.16
+  base_risk_aversion: 8.0
+  min_risk_aversion: 2.0
+  max_risk_aversion: 32.0
+  state_dependence: true
+  cost_bps: 2.0
+  slippage_bps: 3.0
+
+robustness:
+  volatility_45: {volatility_sessions: 45}
+  volatility_75: {volatility_sessions: 75}
+  risk_aversion_6: {base_risk_aversion: 6.0}
+  risk_aversion_10: {base_risk_aversion: 10.0}
+  constant_risk_aversion: {state_dependence: false}
+  double_friction: {cost_bps: 4.0, slippage_bps: 6.0}

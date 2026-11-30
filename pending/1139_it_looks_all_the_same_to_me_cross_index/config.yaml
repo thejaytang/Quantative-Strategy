@@ -1,0 +1,23 @@
+strategy: "1139_ it_looks_all_the_same_to_me_cross_index"
+universe:
+  training: QQQ
+  targets: [DIA, EWJ, EWG]
+  risk_free: BIL
+dates:
+  data_start: "2005-01-01"
+  evaluation_start: "2010-01-01"
+  oos_start: "2018-01-01"
+  end_exclusive: "2026-01-01"
+model:
+  lookback_sessions: 30
+  horizon_sessions: 30
+  path_blocks: 5
+  ridge_penalty: 0.1
+  min_training_rows: 504
+execution:
+  lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  lookback_sessions: [25, 35]
+  cost_multiplier: 2.0

@@ -1,0 +1,38 @@
+strategy: 726_black_litterman_asset_allocation_under_h
+universe: [SPY, EFA, EEM, IEF, TLT, LQD, GLD, VNQ]
+risk_free_proxy: BIL
+policy_weights:
+  SPY: 0.30
+  EFA: 0.15
+  EEM: 0.05
+  IEF: 0.15
+  TLT: 0.10
+  LQD: 0.10
+  GLD: 0.10
+  VNQ: 0.05
+dates:
+  warmup_start: '2008-01-02'
+  start: '2010-01-04'
+  is_end: '2018-12-31'
+  end: '2025-12-31'
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+model:
+  risk_lookback_sessions: 252
+  momentum_lookback_sessions: 252
+  sessions_per_month: 21
+  covariance_shrinkage: 0.20
+  third_moment_shrinkage: 0.50
+  max_shape_variance_share: 0.50
+  risk_aversion: 2.5
+  tau: 0.025
+  monthly_view_error: 0.01
+  skew_preference: 0.50
+  monthly_risk_scale: 0.04
+  max_asset_weight: 0.40
+robustness:
+  skew_preferences: [0.25, 0.75]
+  compare_gaussian: true
+  cost_multiplier: 2.0

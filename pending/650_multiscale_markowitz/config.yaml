@@ -1,0 +1,17 @@
+strategy: 650_multiscale_markowitz
+universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+risk_free_ticker: BIL
+
+data_start: '2018-06-19'
+start_date: '2019-02-01'
+is_end: '2024-12-31'
+end_date: '2026-10-30'
+
+lookback_sessions: 125
+horizons_sessions: [1, 5, 21]
+signal_lag_sessions: 1
+costs_bps: 5.0
+slippage_bps: 3.0
+
+robustness_lookbacks: [105, 145]
+robustness_alternative_horizons: [1]

@@ -1,0 +1,32 @@
+strategy: 630_self_consistent_adjoint_policy_iteration
+universe: [SPY, QQQ, XLF, XLV, XLE, EFA, VNQ, IEF, GLD]
+defensive_etf: BIL
+benchmark: SPY
+factor_pairs:
+  treasury_duration: [IEF, SHY]
+  corporate_credit: [HYG, LQD]
+  equity_risk: [SPY, BIL]
+data_start: '2008-01-02'
+start: '2009-01-02'
+is_end: '2018-12-31'
+end: '2025-12-31'
+signal_lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 5.0
+model:
+  lookback_sessions: 120
+  factor_sessions: 21
+  forecast_sessions: 21
+  ridge: 0.35
+  covariance_shrinkage: 0.20
+  risk_aversion: 3.0
+  policy_iterations: 2
+  damping: 0.5
+  continuation_steps: 2
+  anchors: 16
+  paths: 64
+  rollout_solver_steps: 24
+  seed: 630
+robustness:
+  lookback_sessions: [100, 140]
+  friction_multiplier: 2.0

@@ -1,0 +1,25 @@
+strategy: "1151_ the_gt_score_a_robust_objective_function"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free: BIL
+dates:
+  data_start: 2010-01-01
+  evaluation_start: 2015-01-01
+  oos_start: 2021-01-01
+  end_exclusive: 2025-01-01
+execution:
+  signal_lag_sessions: 1
+  commission_bps: 2
+  slippage_bps: 3
+model:
+  fast_spans: [6, 9, 12, 15, 18]
+  slow_spans: [22, 26, 32, 40, 48]
+  signal_span: 9
+  max_sectors: 3
+  training_years: 4
+  embargo_days: 30
+  min_exits: 50
+  downside_epsilon: 0.000001
+robustness:
+  signal_spans: [7, 11]
+  cost_multiplier: 2

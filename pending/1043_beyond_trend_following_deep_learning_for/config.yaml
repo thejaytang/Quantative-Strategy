@@ -1,0 +1,36 @@
+strategy: "1043_ beyond_trend_following_deep_learning_for"
+
+data:
+  start: "2008-01-01"
+  end_exclusive: "2026-01-01"
+  evaluation_start: "2014-01-01"
+  oos_start: "2020-01-01"
+  universe:
+    risk_on: XLK
+    risk_off: XLP
+    benchmark: SPY
+    risk_free: BIL
+    feature_tickers: [SPY, QQQ, XLK, XLP, IEF, HYG, GLD, UUP]
+
+model:
+  return_windows: [5, 21, 63]
+  feature_lags: [0, 5, 10]
+  volatility_window: 21
+  horizon_sessions: 21
+  drawdown_threshold: 0.05
+  risk_threshold: 0.30
+  hidden_layers: [24, 12]
+  l2_alpha: 5.0
+  max_iterations: 120
+  random_seed: 1043
+
+execution:
+  rebalance_period: "W-SUN"
+  signal_lag_sessions: 1
+  commission_bps: 1.0
+  slippage_bps: 3.0
+
+robustness:
+  risk_thresholds: [0.25, 0.35]
+  stress_commission_bps: 5.0
+  stress_slippage_bps: 10.0

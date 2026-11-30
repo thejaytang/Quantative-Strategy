@@ -1,0 +1,24 @@
+strategy: 725_worst_case_values_of_target_semi_varianc
+universe: [SPY, IWM, EFA, EEM, IEF, TLT, GLD, DBC, VNQ]
+benchmark: SPY
+risk_free_proxy: BIL
+
+data_start: 2008-01-01
+start: 2010-01-04
+is_end: 2019-12-31
+end: 2025-12-31
+
+signal_lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+
+model:
+  lookback_sessions: 252
+  daily_target_return: 0.003
+  diagonal_shrinkage: 0.10
+  max_weight: 0.30
+
+robustness:
+  lookback_sessions: [210, 294]
+  daily_target_return: [0.0025, 0.0035]
+  cost_multiplier: 2.0

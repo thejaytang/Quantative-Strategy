@@ -1,0 +1,27 @@
+strategy: 1022_ mitigating_extremal_risks_a_network_base
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, EFA, EEM, VNQ, GLD, IEF, TLT, LQD]
+benchmark: SPY
+risk_free: BIL
+
+dates:
+  data_start: 2008-07-01
+  start: 2010-01-04
+  is_end: 2024-12-31
+  end: 2025-12-31
+
+model:
+  lookback_sessions: 252
+  radial_tail_fraction: 0.10
+  edge_threshold: 0.15
+  es_confidence: 0.95
+  max_weight: 0.30
+
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+
+robustness:
+  edge_thresholds: [0.12, 0.18]
+  lookback_sessions: [315]
+  cost_multiplier: 2.0

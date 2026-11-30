@@ -1,0 +1,18 @@
+strategy: 1081_forecasting_tangency_portfolios_and_inve
+universe: [SPY, EFA, IEF, DBC]
+benchmark: equal_weight_monthly
+risk_free_ticker: "^IRX"
+history_start: "2007-01-01"
+start: "2010-01-01"
+is_end: "2017-12-31"
+end: "2026-10-30"
+cost_bps: 5
+slippage_bps: 5
+signal_lag_sessions: 1
+risk_free_lag_sessions: 1
+predictor_window: 252
+frontier_window: 21
+min_training_rows: 400
+covariance_shrinkage: 0.05
+frontier_grid_points: 21
+robustness_windows: [16, 26]

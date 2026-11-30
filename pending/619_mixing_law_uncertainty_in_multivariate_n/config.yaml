@@ -1,0 +1,43 @@
+strategy: 619_mixing_law_uncertainty_in_multivariate_n
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+reserve: BIL
+benchmark: SPY
+
+data_start: 2008-01-02
+start: 2010-01-04
+is_end: 2020-12-31
+end: 2026-06-01
+execution_lag_sessions: 1
+commission_bps: 2
+slippage_bps: 3
+
+lookback_sessions: 252
+validation_fraction: 0.20
+covariance_diagonal_shrinkage: 0.10
+max_risky_weight: 1.0
+annual_model_cash_rate: 0.0125
+annual_reference_return: 0.05
+cpt:
+  gain_curvature: 0.88
+  loss_curvature: 0.88
+  loss_aversion: 2.25
+  gain_distortion: 0.61
+  loss_distortion: 0.69
+
+estimation:
+  mixing_grid_min: 0.015
+  mixing_grid_max: 64.0
+  mixing_grid_size: 161
+  em_max_iterations: 40
+  em_score_tolerance: 0.0005
+  bootstrap_block_sessions: 5
+  bootstrap_replicates: 1000
+  bootstrap_confidence: 0.95
+  sobol_power: 13
+  projection_quantiles: 1024
+  seed: 619
+
+robustness:
+  lookback_sessions: [210, 294]
+  annual_reference_returns: [0.04, 0.06]
+  higher_cost_multiplier: 2.0

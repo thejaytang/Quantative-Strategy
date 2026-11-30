@@ -1,0 +1,25 @@
+strategy: "1140_ modeling_and_evaluating_conditional_quan"
+universe: [IWD, IWF, IWN, IWO]
+benchmark: SPY
+risk_free: BIL
+download_start: "2007-06-01"
+start: "2010-01-04"
+is_end: "2020-12-31"
+end: "2025-12-31"
+execution_lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+model:
+  tail_probability: 0.05
+  moments_sessions: 60
+  seed_sessions: 250
+  band_sessions: 250
+  band_coverage: 0.80
+  breach_decay: 0.97
+  low_breach_multiplier: 0.99
+  high_breach_multiplier: 1.03
+  standardized_quantile_limits: [-4.0, -0.4]
+  min_loss_var: 0.003
+robustness:
+  breach_decay: [0.96, 0.98]
+  cost_multiplier: 2.0

@@ -1,0 +1,23 @@
+strategy: 709_sparse_index_tracking_simultaneous_asset
+universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+benchmark: SPY
+cash_proxy: BIL
+data_start: '2018-10-01'
+backtest_start: '2020-01-02'
+is_end: '2022-12-31'
+data_end: '2025-12-31'
+rebalance_frequency: Q
+signal_lag_sessions: 1
+initial_capital: 100000.0
+distribution_cash_delay_days: 30
+specification:
+  lookback_sessions: 200
+  max_assets: 6
+  weight_cap_multiplier: 4.0
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  five_sectors: {max_assets: 5}
+  seven_sectors: {max_assets: 7}
+  longer_window: {lookback_sessions: 252}
+  higher_cost: {cost_bps: 6.0, slippage_bps: 9.0}

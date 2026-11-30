@@ -1,0 +1,42 @@
+strategy: "563_ a_novel_robust_mixed_integer_linear_prog"
+benchmark: SPY
+risk_free_proxy: BIL
+
+dates:
+  data_start: 2016-01-01
+  start: 2018-01-02
+  oos_start: 2022-01-01
+  end: 2025-12-31
+
+# Fixed watchlist of long-listed US large caps. Screen by trailing dollar volume.
+universe:
+  [AAPL, ABBV, ABT, ACN, ADBE, AMGN, AMZN, AVGO, BAC, BKNG, BLK, C, CAT,
+   CL, CMCSA, COP, COST, CRM, CSCO, CVS, CVX, DE, DHR, DIS, EBAY, F, GD, GE,
+   GILD, GM, GOOG, GS, HD, HON, IBM, INTC, JNJ, JPM, KO, LLY, LMT, LOW, MA,
+   MCD, META, MMM, MO, MRK, MS, MSFT, NEE, NFLX, NKE, NVDA, ORCL, PEP, PFE,
+   PG, QCOM, SBUX, SLB, T, TGT, TJX, TXN, UNH, UNP, UPS, USB, V, VZ, WFC,
+   WMT, XOM]
+
+model:
+  liquidity_top_n: 50
+  liquidity_days: 63
+  lookback_days: 252
+  correlation_block_days: 50
+  cardinality: 10
+  min_weight: 0.01
+  max_weight: 0.90
+  uncertainty_fraction: 0.75
+  tracking_loss_scale: 100
+  candidates_per_step: 5
+
+execution:
+  rebalance_months: 12
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+
+# One change at a time, evaluated only on IS dates.
+robustness:
+  cardinalities: [8, 12]
+  uncertainty_fractions: [0.50, 0.90]
+  high_cost_bps: 20

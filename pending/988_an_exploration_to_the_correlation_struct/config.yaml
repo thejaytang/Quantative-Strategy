@@ -1,0 +1,42 @@
+strategy: "988_ an_exploration_to_the_correlation_struct"
+
+dates:
+  data_start: "2008-01-01"
+  evaluation_start: "2014-01-01"
+  oos_start: "2020-01-01"
+  end: "2025-12-31"
+
+universe:
+  equity: SPY
+  defensive: IEF
+  benchmark: SPY
+  risk_free: BIL
+  sector_proxies: [XLI, XLY, XHB]
+  credit_proxy: [HYG, LQD]
+
+fred:
+  rate_differences: [DGS3MO, DGS2, DGS10, T10YIE]
+  log_differences: [DEXJPUS, VIXCLS]
+  publication_lag_months: 1
+
+model:
+  difference_months: [3, 6, 12]
+  lookback_months: 24
+  second_eigenvalue_cutoff: 1.0
+  baseline_months: 24
+  cluster_drop: 1
+
+execution:
+  lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+
+robustness:
+  - label: lookback_21_months
+    model: {lookback_months: 21}
+  - label: lookback_27_months
+    model: {lookback_months: 27}
+  - label: contraction_two_clusters
+    model: {cluster_drop: 2}
+  - label: double_costs
+    execution: {commission_bps: 4.0, slippage_bps: 6.0}

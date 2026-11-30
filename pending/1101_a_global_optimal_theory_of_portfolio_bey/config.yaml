@@ -1,0 +1,17 @@
+strategy: "1101_ a_global_optimal_theory_of_portfolio_bey"
+universe: [SPY, QQQ, IWM, EFA, EEM, IEF, TLT, GLD, VNQ, DBC]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: "2007-06-01"
+data_end_exclusive: "2026-11-01"
+first_signal_from: "2009-01-01"
+is_end: "2019-12-31"
+signal_lag_sessions: 1
+lookback_sessions: 252
+dfa_scales: [6, 8, 12, 16, 24, 32, 48]
+estimator: centroid
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  lookback_sessions: [189, 315]
+  estimators: [incenter, without_hurst]

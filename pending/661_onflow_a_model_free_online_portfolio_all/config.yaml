@@ -1,0 +1,20 @@
+universe:
+  - SPY
+  - QQQ
+  - IWM
+  - TLT
+  - GLD
+risk_free: BIL
+history_start: 2009-12-01
+start: 2010-01-04
+is_end: 2019-12-31
+end: 2025-12-31
+lag_sessions: 1
+cost_bps: 5
+slippage_bps: 2
+tau: 0.05
+smoothing: 0.000001
+robustness:
+  tau_values: [0.025, 0.075, 0.10]
+  stress_cost_bps: 15
+  stress_slippage_bps: 6

@@ -1,0 +1,37 @@
+strategy: 634_ex_ante_and_scenario_conditional_value_o
+universe: [SPY, EFA, IEF, GLD, DBC, BIL]
+benchmark: SPY
+cash_proxy: BIL
+
+dates:
+  data_start: 2007-06-01
+  calibration_end: 2012-12-31
+  start: 2013-01-02
+  is_end: 2019-12-31
+  end: 2025-12-31
+
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+
+macro:
+  inflation_series: CPILFESL
+  policy_rate_series: FEDFUNDS
+  vintage_lag_days: 2
+  max_staleness_days: 92
+
+model:
+  lookback_sessions: 60
+  horizon_sessions: 21
+  annual_prior_premium: 0.04
+  annual_prior_drift_sd: 0.30
+  annual_attention_capacity: 0.5
+  covariance_shrinkage: 0.20
+  ridge_penalty: 10.0
+  risk_aversion: 4.0
+  max_risky_weight: 0.45
+
+robustness:
+  nearby_lookbacks: [45, 75]
+  cost_multiplier: 2.0

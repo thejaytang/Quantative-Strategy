@@ -1,0 +1,31 @@
+strategy: "1153_ transforming_investment_strategies_and_s"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+defensive_etf: BIL
+market_factors: [SPY, QQQ, IWM, TLT, XLI, XLF, XLK, XLE]
+style_factors: [MTUM, QUAL, VLUE, USMV]
+data_start: 2013-10-01
+start: 2018-01-03
+is_end: 2024-05-31
+end: 2025-12-31
+
+execution:
+  lag_sessions: 1
+  cost_bps: 3
+  slippage_bps: 5
+
+model:
+  linkage: single
+  risk_lookback: 126
+  momentum_lookbacks: [21, 63]
+  forecast_horizon: 21
+  training_window: 756
+  ridge_alpha: 100
+  neutral_exposure: 0.75
+  min_exposure: 0.50
+  max_exposure: 1.00
+
+robustness:
+  risk_lookbacks: [105, 147]
+  ridge_alphas: [50, 200]
+  include_hrp_without_forecast: true

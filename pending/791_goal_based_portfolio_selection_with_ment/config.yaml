@@ -1,0 +1,31 @@
+strategy: '791_ goal_based_portfolio_selection_with_ment'
+universe:
+  equity: SPY
+  bonds: AGG
+  bills: BIL
+data_start: '2007-08-01'
+start: '2012-01-01'
+is_end: '2017-12-31'
+end: '2025-12-31'
+execution_lag_sessions: 1
+cost_bps: 2
+slippage_bps: 3
+benchmark_weights: [0.60, 0.40, 0.00]
+model:
+  near_months: 12
+  far_months: 24
+  targets: [0.5777777777777778, 0.4622222222222222]
+  initial_near_share: 0.5555555555555556
+  near_priority: 1.0
+  far_to_near_penalty: 0.30
+  near_to_far_penalty: 0.10
+  lookback_months: 48
+  prior_annual_excess: [0.04, 0.01]
+  prior_weight: 0.50
+  wealth_grid_max: 1.50
+  wealth_grid_points: 61
+  allocation_divisions: 2
+robustness:
+  far_to_near_penalties: [0.25, 0.35]
+  near_to_far_penalties: [0.075, 0.125]
+  cost_multiplier: 2

@@ -1,0 +1,19 @@
+strategy: 436_idiosyncratic_market_effects_in_global_t
+universe: [SPY, EFA, EEM, EWJ, EWU, EWG, IEF, TLT, GLD, SLV, DBC, USO, FXE, FXY]
+cash_proxy: BIL
+data_start: '2007-06-01'
+evaluation_start: '2012-01-03'
+is_end: '2018-12-31'
+end: '2026-06-30'
+cost_bps: 2.0
+slippage_bps: 3.0
+execution_lag_sessions: 1
+lookbacks: [21, 126, 252]
+forecast_horizons: [1, 5, 21]
+volatility_span: 40
+feature_clip: 10.0
+feature_bins: 256
+kernel_bandwidth: 0.30
+bootstrap_draws: 100
+bootstrap_fraction: 0.10
+seed: 436

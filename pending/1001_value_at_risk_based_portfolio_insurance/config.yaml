@@ -1,0 +1,28 @@
+strategy: 1001_value_at_risk_based_portfolio_insurance
+universe:
+  equity: SPY
+  excess_reference: BIL
+  cash_rate: DGS3MO
+data_start: '2006-01-01'
+backtest_start: '2008-01-01'
+is_end: '2018-12-31'
+end: '2025-12-31'
+initial_capital: 100.0
+floor_fraction: 1.0
+max_equity_weight: 1.0
+lookback_sessions: 252
+var_horizon_sessions: 21
+tail_probability: 0.05
+signal_lag_sessions: 1
+rate_publication_lag_sessions: 2
+max_rate_age_calendar_days: 10
+fee_bps: 2.0
+slippage_bps: 3.0
+robustness:
+  - label: lower_tail_probability
+    tail_probability: 0.035
+  - label: higher_tail_probability
+    tail_probability: 0.065
+  - label: higher_execution_cost
+    fee_bps: 5.0
+    slippage_bps: 10.0

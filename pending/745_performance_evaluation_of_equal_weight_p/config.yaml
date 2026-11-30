@@ -1,0 +1,16 @@
+strategy: 745_performance_evaluation_of_equal_weight_p
+universe: [XOM, AAPL, MSFT, GE, CVX, IBM, PG, T, JNJ, JPM]
+risk_free_ticker: BIL
+universe_published: 2011-02-25
+data_start: 2007-07-02
+backtest_start: 2013-01-01
+is_end: 2019-12-31
+backtest_end: 2025-12-31
+lookback_sessions: 1260
+rebalance: annual
+lag_sessions: 1
+cost_bps: 5
+slippage_bps: 5
+robustness:
+  lookback_sessions: [1134, 1386]
+  friction_multiplier: 2

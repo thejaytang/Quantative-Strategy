@@ -1,0 +1,21 @@
+strategy: 848_model_free_portfolio_allocation_in_conti
+universe: [SPY, TLT, GLD]
+risk_free_ticker: BIL
+data_start: 2008-01-02
+start_date: 2009-01-02
+is_end: 2018-12-31
+end_date: 2025-12-31
+
+signal_lag_sessions: 1
+rebalance_every_sessions: 5
+cost_bps: 5
+slippage_bps: 3
+
+model:
+  lookback_sessions: 120
+  quadrature_order: 12
+
+robustness:
+  lookback_sessions: [90, 150]
+  friction_multiplier: 2
+  expanding_window: true

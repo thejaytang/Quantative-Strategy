@@ -1,0 +1,26 @@
+strategy: 1113_principal_component_analysis_and_hidden
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: '2002-01-01'
+backtest_start: '2013-01-01'
+oos_start: '2019-01-01'
+data_end: '2025-12-31'
+
+model:
+  lookback_weeks: 520
+  retained_variance: 0.85
+  top_n: 3
+  hmm_iterations: 60
+  hmm_tolerance: 0.001
+  variance_floor_fraction: 0.001
+  transition_pseudocount: 0.001
+
+execution:
+  lag_sessions: 1
+  cost_bps: 2
+  slippage_bps: 5
+
+robustness:
+  retained_variance: [0.75, 0.90]
+  higher_slippage_bps: 15

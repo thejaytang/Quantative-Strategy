@@ -1,0 +1,31 @@
+strategy: "1087_ do_better_volatility_forecasts_lead_to_b"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+market_reference: SPY
+risk_free_reference: BIL
+
+dates:
+  data_start: 2011-01-01
+  backtest_start: 2015-01-01
+  is_end: 2023-12-31
+  backtest_end: 2025-12-31
+
+model:
+  har_days: [5, 21, 63]
+  peer_corr_days: 252
+  peer_corr_threshold: 0.30
+  min_train_weeks: 104
+  min_sessions_per_label: 3
+  ridge_penalty: 0.02
+  covariance_days: 63
+  correlation_shrinkage: 0.15
+  max_weight: 0.30
+
+execution:
+  signal_lag_sessions: 1
+  transaction_cost_bps: 10.0
+  slippage_bps: 3.0
+  distribution_cash_lag_days: 30
+
+robustness:
+  peer_corr_days: [189, 315]
+  higher_slippage_bps: 13.0

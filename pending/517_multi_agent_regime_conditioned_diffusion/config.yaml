@@ -1,0 +1,35 @@
+strategy: 517_multi_agent_regime_conditioned_diffusion
+universe: [SPY, QQQ, IWM, TLT, GLD, DBC]
+regime_symbol: SPY
+risk_free_symbol: BIL
+
+dates:
+  data_start: 2007-06-01
+  start: 2009-01-01
+  is_end: 2019-12-31
+  end: 2025-12-31
+
+execution:
+  rebalance: monthly
+  signal_lag_sessions: 1
+  cost_bps: 10.0
+  slippage_bps: 5.0
+  weight_cap: 0.30
+  turnover_cap_l1: 0.20
+
+model:
+  lookback_days: 252
+  short_vol_days: 21
+  vol_ratio: 1.25
+  tail_fraction: 0.05
+  crisis_tail_multiplier: 3.0
+  scenario_count: 1024
+  seed: 517
+  cvar_alpha: 0.95
+  variance_weight: 1.0
+
+robustness:
+  lookback_days: [231, 273]
+  cvar_alpha: [0.925, 0.975]
+  crisis_tail_multiplier: [2.0, 4.0]
+  cost_bps: [20.0]

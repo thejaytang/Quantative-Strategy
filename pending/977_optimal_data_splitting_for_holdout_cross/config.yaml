@@ -1,0 +1,26 @@
+strategy: 977_optimal_data_splitting_for_holdout_cross
+universe:
+  [SPY, QQQ, IWM, IVE, IVW, EFA, EEM, EWJ, EWZ, EWT, FXI, VNQ,
+   XLE, XLP, XLU, XLV, XLF, XLI, XLY, XLB, IEF, TLT, TIP, LQD, HYG, GLD, DBC]
+risk_free_ticker: BIL
+benchmark: Monthly equal weight in the same ETF universe
+download_start: '2007-07-02'
+backtest_start: '2010-01-04'
+oos_start: '2018-01-02'
+end_exclusive: '2026-11-26'
+signal_lag_sessions: 1
+max_weight: 0.20
+model:
+  estimation_sessions: 336
+  calibration_sessions: 252
+  split_multiplier: 1.0
+  fixed_holdout_fraction: null
+  min_holdout_sessions: 20
+  relative_variance_floor: 0.000001
+  commission_bps: 2.0
+  slippage_bps: 5.0
+robustness:
+  smaller_k: {split_multiplier: 0.8}
+  larger_k: {split_multiplier: 1.2}
+  fixed_80_20: {fixed_holdout_fraction: 0.20}
+  double_slippage: {slippage_bps: 10.0}

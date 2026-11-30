@@ -1,0 +1,26 @@
+strategy: 1107_optimal_probabilistic_forecasts_for_risk
+universe:
+  equity: SPY
+  defensive: SHY
+  volatility_index: ^VIX
+  risk_free_proxy: BIL
+dates:
+  fetch_start: '2004-01-01'
+  evaluation_start: '2008-09-24'
+  oos_start: '2023-03-07'
+  end: '2025-12-31'
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+model:
+  lookback_sessions: 1000
+  refit_every_sessions: 21
+  equity_tail_probability: 0.05
+  vix_percentile: 0.80
+  equity_expected_shortfall_limit_pct: 3.0
+  vix_limit_points: 40.0
+  equity_weights: [1.0, 0.7, 0.4]
+robustness:
+  lookback_sessions: [900, 1100]
+  stressed_slippage_bps: 10.0

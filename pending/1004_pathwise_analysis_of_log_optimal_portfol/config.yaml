@@ -1,0 +1,22 @@
+strategy: '1004_ pathwise_analysis_of_log_optimal_portfol'
+universe: [SPY, QQQ, IWM, EFA, IEF, TLT, GLD]
+benchmark: SPY
+cash_proxy: BIL
+data_start: '2008-06-01'
+data_end_exclusive: '2026-01-01'
+backtest_start: '2010-01-01'
+oos_start: '2018-01-01'
+
+lookback_sessions: 252
+lag_sessions: 1
+commission_bps: 2
+slippage_bps: 3
+
+robustness:
+  - name: lookback_189
+    lookback_sessions: 189
+  - name: lookback_315
+    lookback_sessions: 315
+  - name: higher_friction
+    commission_bps: 10
+    slippage_bps: 10

@@ -1,0 +1,19 @@
+strategy: "1111_ forecasting_the_turkish_lira_exchange_ra"
+universe:
+  signal: USDTRY=X
+  position: UUP
+  risk_free_reference: BIL
+data_start: 2014-01-01
+sample_start: 2016-01-01
+out_of_sample_start: 2024-01-01
+sample_end: 2025-12-31
+ses_alpha: 0.026
+fx_publication_lag_calendar_days: 1
+execution_lag_sessions: 1
+transaction_cost_bps: 5.0
+slippage_bps: 5.0
+sessions_per_year: 252
+robustness:
+  ses_alphas: [0.020, 0.035]
+  transaction_cost_bps: 15.0
+  slippage_bps: 15.0

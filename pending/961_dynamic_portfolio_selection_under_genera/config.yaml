@@ -1,0 +1,30 @@
+strategy: 961_dynamic_portfolio_selection_under_genera
+universe:
+  risky: SPY
+  defensive: BIL
+dates:
+  data_start: '2007-06-01'
+  backtest_start: '2009-01-02'
+  is_end: '2018-12-31'
+  backtest_end: '2025-12-31'
+signal:
+  lookback_sessions: 252
+  lag_sessions: 1
+  sessions_per_year: 252
+  horizon_years: 3.0
+  beta: 0.5
+  delta: 0.9
+execution:
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  - name: beta_lower
+    beta: 0.35
+  - name: beta_higher
+    beta: 0.65
+  - name: delta_lower
+    delta: 0.85
+  - name: delta_higher
+    delta: 0.95
+  - name: expected_utility
+    beta: 0.0

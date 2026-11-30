@@ -1,0 +1,41 @@
+strategy: 475_multiperiod_bond_portfolio_optimization
+universe:
+  SHY: 2.0
+  IEI: 5.0
+  IEF: 10.0
+risk_free_ticker: BIL
+fred_maturities_years:
+  DGS3MO: 0.25
+  DGS1: 1.0
+  DGS2: 2.0
+  DGS3: 3.0
+  DGS5: 5.0
+  DGS7: 7.0
+  DGS10: 10.0
+  DGS30: 30.0
+
+history_start: 2007-01-01
+backtest_start: 2014-01-01
+is_end: 2019-12-31
+backtest_end: 2026-10-30
+fred_release_lag_business_days: 2
+execution_lag_sessions: 1
+cost_bps: 5.0
+slippage_bps: 5.0
+
+model:
+  decay_per_year: 0.7308
+  horizon_months: 6
+  yield_grid_bps: 40.0
+  max_states: 80
+  max_successors: 25
+  simulation_paths: 10000
+  random_seed: 475
+  # Column order follows the universe above.
+  allocations:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+    - [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+    - [0.2, 0.3, 0.5]
+    - [0.5, 0.3, 0.2]

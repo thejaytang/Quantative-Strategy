@@ -1,0 +1,25 @@
+strategy: "691_ f_betas_and_portfolio_optimization_with"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free: BIL
+
+data_start: "2007-07-02"
+start: "2009-01-02"
+is_end: "2023-05-31"
+end: "2025-12-31"
+
+execution:
+  rebalance: monthly_first_session_open
+  lag_sessions: 1
+  commission_bps: 5
+  slippage_bps: 5
+
+model:
+  lookback_sessions: 252
+  hellinger_radius: 0.20
+  max_weight: 0.20
+
+robustness:
+  hellinger_radii: [0.15, 0.25]
+  lookback_sessions: [210, 294]
+  cost_multiplier: 2

@@ -1,0 +1,27 @@
+strategy: 929_ledoit_wolf_linear_shrinkage_with_unknow
+
+# Each row is a US-listed suite in sector order: communication, discretionary,
+# staples, energy, financials, health, industrials, materials, real estate,
+# technology, utilities.
+universe:
+  select_sector_spdr: [XLC, XLY, XLP, XLE, XLF, XLV, XLI, XLB, XLRE, XLK, XLU]
+  vanguard: [VOX, VCR, VDC, VDE, VFH, VHT, VIS, VAW, VNQ, VGT, VPU]
+  fidelity_msci: [FCOM, FDIS, FSTA, FENY, FNCL, FHLC, FIDU, FMAT, FREL, FTEC, FUTY]
+  ishares_us: [IYZ, IYC, IYK, IYE, IYF, IYH, IYJ, IYM, IYR, IYW, IDU]
+  ishares_global: [IXP, RXI, KXI, IXC, IXG, IXJ, EXI, MXI, REET, IXN, JXI]
+risk_free_proxy: BIL
+
+download_start: '2018-07-02'
+start: '2019-01-02'
+oos_start: '2024-01-02'
+end_exclusive: '2026-01-01'
+
+lookback: 63
+lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 5.0
+
+robustness:
+  lookbacks: [53, 73]
+  higher_slippage_bps: 15.0
+  compare_lw_s: true

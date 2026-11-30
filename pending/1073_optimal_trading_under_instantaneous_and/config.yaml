@@ -1,0 +1,31 @@
+strategy: 1073_optimal_trading_under_instantaneous_and
+universe:
+  risky_asset: SPY
+  risk_free_proxy: BIL
+dates:
+  fetch_start: 2006-07-01
+  backtest_start: 2008-01-01
+  is_end: 2016-12-31
+  backtest_end: 2025-12-31
+execution:
+  lag_sessions: 1
+  cost_bps: 1.0
+  slippage_bps: 2.0
+  temporary_impact_bps: 50.0
+  transient_impact_bps: 8.0
+  impact_half_life: 3.0
+model:
+  fast_vol_window: 5
+  slow_vol_window: 63
+  fast_variance_half_life: 5.0
+  fast_variance_weight: 1.0
+  annual_vol_floor: 0.05
+  momentum_windows: [63, 252]
+  momentum_skip: 21
+  alpha_half_lives: [21.0, 63.0]
+  annual_alpha_scale: 0.08
+  risk_aversion: 5.0
+  planning_sessions: 15
+robustness:
+  fast_vol_windows: [4, 6]
+  cost_multiplier: 2.0

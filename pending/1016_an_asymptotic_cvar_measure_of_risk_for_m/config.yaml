@@ -1,0 +1,29 @@
+strategy: 1016_ an_asymptotic_cvar_measure_of_risk_for_m
+universe: [SPY, TLT, GLD, VNQ]
+regime_ticker: SPY
+risk_free_proxy: BIL
+
+data_start: 2008-01-01
+backtest_start: 2010-01-01
+oos_start: 2018-01-01
+end_date: 2025-12-31
+
+rebalance: monthly_first_open
+signal_lag_sessions: 1
+initial_value: 100000.0
+commission_bps: 5.0
+slippage_bps: 5.0
+lookback_sessions: 252
+confidence: 0.90
+scenario_horizon_sessions: 21
+scenario_count: 1024
+random_seed: 437
+max_weight: 0.60
+min_regime_observations: 10
+
+robustness:
+  lookback_sessions: [210, 294]
+  confidence: [0.85, 0.95]
+  high_cost_commission_bps: 10.0
+  high_cost_slippage_bps: 10.0
+  include_iid: true

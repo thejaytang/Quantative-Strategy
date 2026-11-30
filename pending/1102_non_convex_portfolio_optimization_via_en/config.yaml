@@ -1,0 +1,54 @@
+strategy: 1102_non_convex_portfolio_optimization_via_en
+dates:
+  data_start: '2008-10-01'
+  start: '2010-01-01'
+  is_end: '2022-12-31'
+  end: '2025-12-31'
+universe:
+  technology: [XLK, VGT]
+  health_care: [XLV, VHT]
+  financials: [XLF, VFH]
+  consumer_discretionary: [XLY, VCR]
+  consumer_staples: [XLP, VDC]
+  energy: [XLE, VDE]
+  industrials: [XLI, VIS]
+  utilities: [XLU, VPU]
+  materials: [XLB, VAW]
+benchmark: SPY
+risk_free_proxy: BIL
+volatility_index: '^VIX'
+model:
+  lookback_sessions: 252
+  momentum_skip_sessions: 21
+  liquidity_recent_sessions: 21
+  cardinality: 8
+  min_sectors: 6
+  max_sector_fraction: 0.25
+  tracking_weight: 3.0
+  momentum_weight: 1.0
+  liquidity_weight: 1.5
+  energy_scale: 4.0
+  correlation_threshold: 0.5
+  coupling_base: 0.5
+  vix_reference: 20.0
+  vix_decay: 0.5
+  coupling_min: 0.1
+  coupling_max: 0.8
+  chains: 8
+  temperatures: 8
+  log10_inverse_temperature_min: 0.3
+  log10_inverse_temperature_max: 1.8
+  burnin_sweeps: 12
+  sample_sweeps: 12
+  seed: 1102
+execution:
+  lag_sessions: 1
+  vix_lag_sessions: 1
+  cost_bps: 10.0
+  slippage_bps: 5.0
+robustness:
+  cardinality: [7, 9]
+  coupling_base: [0.4, 0.6]
+  higher_cost:
+    cost_bps: 20.0
+    slippage_bps: 10.0

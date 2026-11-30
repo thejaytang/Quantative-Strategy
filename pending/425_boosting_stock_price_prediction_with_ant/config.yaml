@@ -1,0 +1,30 @@
+strategy: 425_boosting_stock_price_prediction_with_ant
+universe: [SPY, QQQ, IWM, DIA]
+benchmark: SPY
+cash_proxy: BIL
+dates:
+  data_start: 2008-01-01
+  is_start: 2012-01-01
+  selection_end: 2018-12-31
+  is_end: 2019-12-31
+  end: 2025-12-31
+execution:
+  lag_sessions: 1
+  costs_bps: 5.0
+  slippage_bps: 5.0
+fred:
+  policy_rate: {id: EFFR, lag_calendar_days: 7}
+  treasury_1m: {id: DGS1MO, lag_calendar_days: 7}
+  treasury_3m: {id: DGS3MO, lag_calendar_days: 7}
+  cpi: {id: CPIAUCNS, lag_days_after_month_end: 62}
+  unemployment: {id: UNRATENSA, lag_days_after_month_end: 62}
+features:
+  price_lag_sessions: 28
+  mean_windows: [7, 30, 60, 90, 180]
+  std_windows: [7, 30]
+model:
+  depths: [2, 4, 6]
+  min_samples_leaf: 20
+  min_training_weeks: 104
+  random_state: 425
+request_timeout_seconds: 15

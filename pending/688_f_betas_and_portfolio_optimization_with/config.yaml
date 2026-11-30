@@ -1,0 +1,30 @@
+strategy: "688_ f_betas_and_portfolio_optimization_with"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free_proxy: BIL
+
+dates:
+  warmup_start: 2006-07-01
+  start: 2008-01-02
+  is_end: 2023-07-31
+  oos_start: 2023-08-01
+  end: 2025-12-31
+
+model:
+  lookback_sessions: 252
+  hellinger_radius: 0.20
+  max_weight: 0.25
+
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+  initial_capital: 100000.0
+  distribution_cash_lag_days: 60
+
+robustness:
+  - {label: radius_0.15, hellinger_radius: 0.15}
+  - {label: radius_0.25, hellinger_radius: 0.25}
+  - {label: lookback_210, lookback_sessions: 210}
+  - {label: lookback_294, lookback_sessions: 294}
+  - {label: double_friction, cost_bps: 4.0, slippage_bps: 6.0}

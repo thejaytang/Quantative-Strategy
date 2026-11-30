@@ -1,0 +1,3 @@
+NOT_EVIDENCE
+GK 13:43 ruling (via TM): self-review of a NOT_EVIDENCE author output (killed 13:11). Dropped from the self-review queue. Not evidence of anything; REVIEW_codex_self.md here must not be cited. Already finished at 13:35-13:36, so there was no process to kill.
+time=2026-11-28 13:46:32 CET

@@ -1,0 +1,33 @@
+strategy: "696_ estimating_covariance_for_global_minimum"
+
+universe:
+  assets: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, IEF, TLT, GLD]
+  risk_free: BIL
+
+dates:
+  data_start: "2008-01-01"
+  backtest_start: "2013-01-02"
+  is_end: "2019-12-31"
+  end: "2025-12-31"
+
+execution:
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+
+model:
+  fast_sessions: 63
+  slow_sessions: 252
+  components: 3
+  max_weight: 0.25
+  min_training_months: 36
+  state_clip: 2.0
+  coefficient_bound: 4.0
+  penalty: 0.01
+  learn: true
+
+robustness:
+  components: [2, 4]
+  slow_sessions: [210, 294]
+  slow_pca_only: true
+  friction_multiplier: 2

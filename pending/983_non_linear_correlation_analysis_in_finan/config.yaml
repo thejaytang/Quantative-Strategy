@@ -1,0 +1,58 @@
+strategy: "983_ non_linear_correlation_analysis_in_finan"
+universe:
+  - AAPL
+  - MSFT
+  - IBM
+  - ORCL
+  - XOM
+  - CVX
+  - COP
+  - SLB
+  - JPM
+  - BAC
+  - WFC
+  - C
+  - KO
+  - PEP
+  - WMT
+  - PG
+  - HD
+  - LOW
+  - TGT
+  - MCD
+  - JNJ
+  - PFE
+  - MRK
+  - BMY
+benchmark: SPY
+cash_proxy: BIL
+dates:
+  download_start: "2010-01-01"
+  backtest_start: "2012-01-03"
+  oos_start: "2023-01-01"
+  backtest_end: "2025-12-31"
+parameters:
+  correlation: distance
+  lookback: 252
+  clusters: 6
+  max_pairs: 4
+  max_coint_p: 0.05
+  max_adf_lag: 5
+  min_beta: 0.25
+  max_beta: 4.0
+  entry_z: 2.0
+  exit_z: 0.5
+  stop_z: 4.0
+  max_hold_sessions: 20
+  lag_sessions: 1
+  gross_per_pair: 0.20
+  cash_buffer: 0.10
+  initial_capital: 1000000.0
+  cost_bps: 5.0
+  slippage_bps: 3.0
+  borrow_bps_annual: 50.0
+robustness:
+  lookbacks: [189, 315]
+  entry_z: [1.75, 2.25]
+  alternative_correlation: absolute_pearson
+  cost_multiplier: 2.0

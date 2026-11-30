@@ -1,0 +1,25 @@
+strategy: 755_distributional_portfolio_optimization_dp
+# Largest 25 common-stock lines by value in the 2020-10-31 DIA report.
+universe: [AAPL, AMGN, AXP, BA, CAT, CRM, CVX, DIS, GS, HD, HON, IBM, JNJ, JPM, MCD, MMM, MRK, MSFT, NKE, PG, TRV, UNH, V, VZ, WMT]
+risk_free: BIL
+dates:
+  universe_available: 2020-12-18
+  price_start: 2019-10-01
+  start: 2021-01-01
+  is_end: 2023-12-31
+  end: 2025-12-31
+model:
+  lookback_sessions: 252
+  risk_aversion: 5.0
+  credible_probability: 0.95
+  radius_scale: 1.0
+  sobol_power: 12
+  sobol_seed: 755
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+robustness:
+  lookback_sessions: [231, 273]
+  radius_scales: [0.75, 1.25, 0.0]
+  high_cost_bps: 15.0

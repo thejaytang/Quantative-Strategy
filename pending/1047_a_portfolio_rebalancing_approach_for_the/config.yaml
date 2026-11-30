@@ -1,0 +1,22 @@
+strategy: "1047_ a_portfolio_rebalancing_approach_for_the"
+universe: [RSPC, RSPD, RSPF, RSPG, RSPH, RSPM, RSPN, RSPR, RSPS, RSPT, RSPU]
+benchmark: SPY
+risk_free_ticker: BIL
+
+dates:
+  fetch_start: 2018-12-20
+  start: 2019-01-02
+  is_end: 2022-06-30
+  end: 2025-12-31
+
+rebalance_months: 12
+execution:
+  lag_sessions: 1
+  initial_capital: 100000
+  cost_bps: 5.0
+  slippage_bps: 10.0
+  dividend_cash_delay_sessions: 10
+
+robustness:
+  rebalance_months: [6, 18]
+  cost_multiplier: 2.0

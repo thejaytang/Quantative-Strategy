@@ -1,0 +1,28 @@
+strategy: 651_multiscale_markowitz
+universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+risk_free_proxy: BIL
+
+dates:
+  warmup_start: 2018-07-02
+  start: 2019-01-02
+  oos_start: 2025-01-02
+  end: 2025-11-28
+  special_market_closures: [2018-12-05, 2025-01-09]
+
+model:
+  lookback_sessions: 125
+  scales: [1, 5, 21]
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+
+robustness:
+  - label: short_horizon_16
+    scales: [1, 5, 16]
+  - label: long_horizon_26
+    scales: [1, 5, 26]
+  - label: lookback_110
+    lookback_sessions: 110
+  - label: higher_friction
+    cost_bps: 6.0
+    slippage_bps: 9.0

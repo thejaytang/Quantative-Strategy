@@ -1,0 +1,43 @@
+strategy: "1137_ leveraging_rnns_and_lstms_for_synchroniz"
+universe:
+  - HDFCBANK.NS
+  - ICICIBANK.NS
+  - RELIANCE.NS
+  - INFY.NS
+  - TCS.NS
+  - HINDUNILVR.NS
+  - ITC.NS
+  - SUNPHARMA.NS
+benchmark: Equal-weight NSE universe buy-and-hold
+calendar: "^NSEI"
+usd_inr: "INR=X"
+risk_free: BIL
+dates:
+  data_start: 2008-01-01
+  evaluation_start: 2013-01-01
+  oos_start: 2020-01-01
+  end: 2025-12-31
+execution:
+  rebalance_sessions: 5
+  signal_lag_sessions: 1
+  portfolio_size: 4
+  cost_bps: 10
+  slippage_bps: 10
+model:
+  feature_window: 63
+  feature_clip: 6.0
+  embedding: 4
+  block: 20
+  sequence: 20
+  recurrence_quantile: 0.45
+  training_sessions: 1008
+  training_stride: 3
+  hidden_units: 8
+  epochs: 5
+  batch_size: 256
+  learning_rate: 0.003
+  seed: 1137
+robustness:
+  blocks: [15, 25]
+  recurrence_quantiles: [0.40, 0.50]
+  friction_multiplier: 2

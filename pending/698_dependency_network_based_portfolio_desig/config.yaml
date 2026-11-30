@@ -1,0 +1,32 @@
+strategy: 698_dependency_network_based_portfolio_desig
+
+# SPY positions worth at least USD 2 billion on 2019-09-30, one class per issuer.
+universe: [AAPL, AMZN, BA, BAC, BRK-B, CMCSA, CSCO, CVX, DIS, GOOG, HD, INTC, JNJ, JPM, KO, MA, META, MRK, MSFT, PEP, PFE, PG, T, UNH, V, VZ, WFC, XOM]
+benchmark: SPY
+risk_free: BIL
+dates:
+  universe_available: '2019-11-27'
+  data_start: '2019-01-01'
+  start: '2020-01-02'
+  is_end: '2025-07-31'
+  end: '2026-10-30'
+
+model:
+  lookback: 120
+  fevd_horizon: 10
+  selected_count: 5
+  var_tail_probability: 0.05
+  var_floor: 0.001
+  network: gfevd
+
+execution:
+  rebalance: monthly
+  signal_lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+
+robustness:
+  lookbacks: [100, 140]
+  fevd_horizons: [8, 12]
+  alternative_network: correlation
+  cost_multiplier: 2

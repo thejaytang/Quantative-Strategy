@@ -1,0 +1,28 @@
+strategy: "707_ kernel_learning_for_mean_variance_tradin"
+universe: [SPY, QQQ, IWM, TLT]
+benchmark: SPY
+risk_free: BIL
+
+dates:
+  data_start: 2008-01-02
+  evaluation_start: 2014-01-07
+  oos_start: 2021-01-01
+  end: 2025-12-31
+
+execution:
+  initial_capital: 100000.0
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+
+model:
+  path_days: 40
+  training_weeks: 260
+  gamma_multiplier: 0.5
+  ridge: 0.004
+  risk_aversion: 10.0
+
+robustness:
+  path_days: [30, 50]
+  ridge: [0.002, 0.008]
+  friction_multiplier: 2.0

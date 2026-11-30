@@ -1,0 +1,32 @@
+# backtest_results — 1019_mean_field_game_of_optimal_tracking_port
+
+- 状态：已回测
+- 作者：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）；来源候选 C441；审查：完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查
+- 运行命令：`cd /workspace/investment-system/strategies/1019_mean_field_game_of_optimal_tracking_port && /workspace/investment-system/strategies/.venv/bin/python strategy.py`
+- 运行开始：2026-11-29 02:44:13 CET；耗时：69s；退出码：0
+- 日志路径：/workspace/investment-system/strategies/1019_mean_field_game_of_optimal_tracking_port/logs/run_20261129_024413.log
+- 日志 sha256：0de8112460b6647b7509791999e2f51608603220b439a20dec401cb5979abca7
+- 全样本 n_trades：1498
+- 本文件由编排器从日志逐字复制生成，未改动任何数字。
+
+## 日志原文（最后 80 行，逐字复制）
+
+```
+DATA_FETCHED_AT: 2026-11-29T00:23:16+00:00
+PRICE_ADJUSTMENT: Yahoo split-adjusted Open/Close (yfinance auto_adjust=False), close total returns from ex-date distributions and delayed distribution cash in the simulation
+ROBUSTNESS (IS only)
+  shorter_lookback {"params": {"lookback_sessions": 100}, "cagr": 0.12935642211818354, "ann_vol": 0.14565936853479952, "sharpe": 0.9083088339959898, "sharpe_excess": 0.8790172439561896, "max_drawdown": -0.19160521232430316, "total_return": 2.3671465876910784, "turnover": 2.297257080904411, "n_trades": 939, "mean_peak_shortfall": 0.0031659602452566824}
+  longer_lookback {"params": {"lookback_sessions": 140}, "cagr": 0.1313458111818253, "ann_vol": 0.14571913520174243, "sharpe": 0.920085886862904, "sharpe_excess": 0.8908054382492573, "max_drawdown": -0.1971234444305534, "total_return": 2.426812416792904, "turnover": 1.7323861551920507, "n_trades": 940, "mean_peak_shortfall": 0.0030872904817767916}
+  lower_peer_weight {"params": {"peer_weight": 0.1}, "cagr": 0.1358139398725331, "ann_vol": 0.14674603426719748, "sharpe": 0.9415445470603032, "sharpe_excess": 0.9124376728574815, "max_drawdown": -0.19783051997511192, "total_return": 2.5643027025972036, "turnover": 2.132141319352426, "n_trades": 934, "mean_peak_shortfall": 0.003197532477273779}
+  higher_peer_weight {"params": {"peer_weight": 0.3}, "cagr": 0.1323655534875392, "ann_vol": 0.1448260048054374, "sharpe": 0.9310819138492432, "sharpe_excess": 0.9015922072937992, "max_drawdown": -0.19298093497145896, "total_return": 2.4577638778812037, "turnover": 1.813146979491291, "n_trades": 945, "mean_peak_shortfall": 0.0029036705450255704}
+  double_friction {"params": {"transaction_cost_bps": 4.0, "slippage_bps": 6.0}, "cagr": 0.1329670526003861, "ann_vol": 0.14564112599019488, "sharpe": 0.930335859189371, "sharpe_excess": 0.9010237277187801, "max_drawdown": -0.19620060339219392, "total_return": 2.476138447560564, "turnover": 1.5535807269021074, "n_trades": 944, "mean_peak_shortfall": 0.003050342682705947}
+IS {"cagr": 0.13427074790054294, "ann_vol": 0.14576036986554167, "sharpe": 0.9375871652638594, "sharpe_excess": 0.9082866179537441, "max_drawdown": -0.19539732095039675, "total_return": 2.5162655933870917, "turnover": 1.9781975708555926, "n_trades": 943} mean_peak_shortfall=0.003011014816780327
+BENCHMARK SPY IS {"cagr": 0.13276206043517647, "ann_vol": 0.14691750386436897, "sharpe": 0.9223105253051521, "sharpe_excess": 0.8932754573309868, "max_drawdown": -0.19338780026848146, "total_return": 2.4698665104017676, "turnover": 0.10014873279066233, "n_trades": 1}
+OOS {"cagr": 0.13315679286527393, "ann_vol": 0.2035770693354569, "sharpe": 0.7162888203288572, "sharpe_excess": 0.5877039281080672, "max_drawdown": -0.3371538813438394, "total_return": 1.1128968384094469, "turnover": 1.9741716088161168, "n_trades": 555} mean_peak_shortfall=0.004609918596702181
+BENCHMARK SPY OOS {"cagr": 0.15045433350929693, "ann_vol": 0.20743021159484987, "sharpe": 0.7798271532354094, "sharpe_excess": 0.6536163638285692, "max_drawdown": -0.33699813656214483, "total_return": 1.3133967720305226, "turnover": 0.0, "n_trades": 0}
+FULL {"cagr": 0.1338530595722145, "ann_vol": 0.16973120040788942, "sharpe": 0.8253961359625814, "sharpe_excess": 0.7519202261493414, "max_drawdown": -0.33715388134383917, "total_return": 6.429506455275526, "turnover": 1.9766884605509616, "n_trades": 1498} mean_peak_shortfall=0.003593127209383366
+BENCHMARK SPY FULL {"cagr": 0.13936180829656952, "ann_vol": 0.1720881046284369, "sharpe": 0.8445995620935953, "sharpe_excess": 0.7721414218956079, "max_drawdown": -0.33699813656214483, "total_return": 7.027177984540279, "turnover": 0.06260851677069743, "n_trades": 1}
+LOOK_AHEAD_SELF_CHECK: past-through-close signals, later open fills, close-recognized distributions, split-consistent relative prices; IS-only robustness and fixed OOS settings
+PARAM_COMBOS_TRIED: 6
+RESULTS_JSON: {"strategy": "1019_ mean_field_game_of_optimal_tracking_port", "data_range": ["2010-01-05", "2025-12-31"], "is": {"cagr": 0.13427074790054294, "ann_vol": 0.14576036986554167, "sharpe": 0.9375871652638594, "sharpe_excess": 0.9082866179537441, "max_drawdown": -0.19539732095039675, "total_return": 2.5162655933870917, "turnover": 1.9781975708555926, "n_trades": 943}, "oos": {"cagr": 0.13315679286527393, "ann_vol": 0.2035770693354569, "sharpe": 0.7162888203288572, "sharpe_excess": 0.5877039281080672, "max_drawdown": -0.3371538813438394, "total_return": 1.1128968384094469, "turnover": 1.9741716088161168, "n_trades": 555}, "full": {"cagr": 0.1338530595722145, "ann_vol": 0.16973120040788942, "sharpe": 0.8253961359625814, "sharpe_excess": 0.7519202261493414, "max_drawdown": -0.33715388134383917, "total_return": 6.429506455275526, "turnover": 1.9766884605509616, "n_trades": 1498}, "benchmark": {"name": "SPY", "cagr": 0.13936180829656952, "ann_vol": 0.1720881046284369, "sharpe": 0.8445995620935953, "sharpe_excess": 0.7721414218956079, "max_drawdown": -0.33699813656214483, "total_return": 7.027177984540279, "turnover": 0.06260851677069743, "n_trades": 1, "is": {"cagr": 0.13276206043517647, "ann_vol": 0.14691750386436897, "sharpe": 0.9223105253051521, "sharpe_excess": 0.8932754573309868, "max_drawdown": -0.19338780026848146, "total_return": 2.4698665104017676, "turnover": 0.10014873279066233, "n_trades": 1}, "oos": {"cagr": 0.15045433350929693, "ann_vol": 0.20743021159484987, "sharpe": 0.7798271532354094, "sharpe_excess": 0.6536163638285692, "max_drawdown": -0.33699813656214483, "total_return": 1.3133967720305226, "turnover": 0.0, "n_trades": 0}, "full": {"cagr": 0.13936180829656952, "ann_vol": 0.1720881046284369, "sharpe": 0.8445995620935953, "sharpe_excess": 0.7721414218956079, "max_drawdown": -0.33699813656214483, "total_return": 7.027177984540279, "turnover": 0.06260851677069743, "n_trades": 1}}}
+```

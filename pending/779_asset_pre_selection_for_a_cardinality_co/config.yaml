@@ -1,0 +1,35 @@
+strategy: "779_ asset_pre_selection_for_a_cardinality_co"
+prior_combos_tried: 5  # Retired backward-OLS specifications run before the duplicate was identified.
+
+# The two U.S. sector and narrow-industry groups in the November 2011 S&P guide.
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY, KBE, KIE, KRE, XBI, XES, XHB, XOP, XPH, XRT]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: "2012-07-02"
+backtest_start: "2016-01-01"
+is_end: "2020-12-31"
+backtest_end: "2025-12-31"
+
+model:
+  lookback_sessions: 756
+  rebalance_months: 3
+  cardinality: 10
+  min_weight: 0.001
+  mean_penalty: 5.0
+  enhancement_annual: 0.0
+
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+  distribution_cash_lag_sessions: 20
+
+robustness:
+  - label: cardinality_8
+    model: {cardinality: 8}
+  - label: cardinality_12
+    model: {cardinality: 12}
+  - label: double_friction
+    execution: {cost_bps: 4.0, slippage_bps: 6.0}
+  - label: target_enhancement_5pct
+    model: {enhancement_annual: 0.05}

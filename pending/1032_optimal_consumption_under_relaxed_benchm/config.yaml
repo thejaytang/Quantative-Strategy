@@ -1,0 +1,35 @@
+strategy: 1032_ optimal_consumption_under_relaxed_benchm
+universe:
+  equity: SPY
+  treasury_bills: BIL
+dates:
+  warmup_start: 2007-07-02
+  start: 2009-01-02
+  is_end: 2018-12-31
+  end: 2025-12-31
+execution:
+  lag_sessions: 1
+  transaction_cost_bps: 2
+  slippage_bps: 3
+model:
+  lookback_sessions: 252
+  scenario_sessions: 21
+  consumption_exponent: -0.1
+  consumption_floor_fraction: 0.20
+  shortfall_penalty: 2.0
+  annual_discount_rate: 2.0
+  portfolio_drawdown_penalty: 0.50
+  monthly_spending_reference: 0.0033333333333333335
+  max_monthly_spending_multiple: 2.0
+  max_monthly_spending_fraction: 0.01
+  equity_steps: 20
+  spending_steps: 12
+robustness:
+  - name: beta_1.5
+    model: {shortfall_penalty: 1.5}
+  - name: beta_2.5
+    model: {shortfall_penalty: 2.5}
+  - name: lambda_0.30
+    model: {consumption_floor_fraction: 0.30}
+  - name: higher_cost
+    execution: {transaction_cost_bps: 5, slippage_bps: 10}

@@ -1,0 +1,21 @@
+strategy: "902_two_stochastic_control_methods_for_mean"
+universe:
+  risky: SPY
+  defensive: BIL
+fred_series: DGS3MO
+data_start: "2007-06-01"
+backtest_start: "2009-01-01"
+is_end: "2017-12-31"
+backtest_end: "2025-12-31"
+publication_lag_sessions: 2
+execution_lag_sessions: 1
+lookback_sessions: 252
+jump_threshold: 3.0
+terminal_premium: 0.10
+cost_bps: 2.0
+slippage_bps: 3.0
+robustness:
+  lookback_sessions: [231, 273]
+  jump_threshold: [2.5, 3.5]
+  terminal_premium: [0.08, 0.12]
+  extra_slippage_bps: 10.0

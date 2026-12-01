@@ -579,3 +579,8 @@ These entries were added under `pending/<name>/` (strategy source, config, READM
 | pending/1153_transforming_investment_strategies_and_s/ | Codex | not reviewed (pending); public free data; author-run results; not snapshot-embedded; see DEEP_REVIEW_FINDINGS.md |
 | pending/1154_local_and_global_balance_in_financial_co/ | Codex | not reviewed (pending); public free data; author-run results; not snapshot-embedded; see DEEP_REVIEW_FINDINGS.md |
 | pending/1155_basis_immunity_isotropy_as_a_regularizer/ | Codex | not reviewed (pending); public free data; author-run results; not snapshot-embedded; see DEEP_REVIEW_FINDINGS.md |
+
+<!-- storage-location -->
+---
+
+Storage: materials for this project that are not code (data, documents, large files), if any, are kept in the owner's Google Drive at `归档/quant/Quantative-Strategy/`.

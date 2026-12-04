@@ -1,0 +1,18 @@
+##### 841_transfer_learning_for_portfolio_optimiza
+CFG: {"strategy": "841_transfer_learning_for_portfolio_optimiza", "sectors": {"technology": ["XLK", "IXN"], "financials": ["XLF", "IXG"], "energy": ["XLE", "IXC"], "health_care": ["XLV", "IXJ"], "consumer_discretionary": ["XLY", "RXI"], "industrials": ["XLI", "EXI"]}, "risk_free_proxy": "BIL", "data_start": "2010-01-01", "backtest_start": "2014-01-01", "is_end": "2019-12-31", "backtest_end": "2025-12-31", "source_lookback": 756, "target_lookback": 252, "transfer_strength": 0.2, "signal_lag_sessions": 1, "initial_capital": 100000, "cost_bps": 5, "slippage_bps": 5, "robustness": {"transfer_strengths": [0.1, 0.3, 0.0], "cost_multiplier": 2.0}}
+EXEC:  | 项目 | 设置 | | --- | --- | | 数据 | Yahoo Finance 免费公开日线，经 `yfinance` 读取美元计价价格与分配。原始下载表以首次获取的 UTC 时间为首行保存在 `data_cache/`。 | | 源域与目标域 | 科技 XLK → IXN，金融 XLF → IXG，能源 XLE → IXC，医疗 XLV → IXJ，可选消费 XLY → RXI，工业 XLI → EXI。仅目标域参与组合模拟。 | | 样本 | 自 2010 年起为估计预热。回测为 2014-01-02 至 2025-12-31。IS 截止于 2019-12-31，OOS 为 2020-01-02 至 2025-12-31。组合状态在 IS 和 OOS 之间连续。 | | 信号和成交 | 用上月末交易日收盘后的数据计算信号。默认下一交易日开盘调仓，按当时的开盘价和可用资金计算数量。 | | 成本与滑点 | 买入或卖出均按开盘成交金额计费用 5 bps、滑点 5 bps。目标金额同时预留两者所需资金。多头、无杠杆，允许碎股，现金不计息。 | | 价格调整 | Yahoo 的拆股调整 Open 和 Close，关闭 `auto_adjust` 及 `repair`。信号和 BIL 的日收益以当日收盘价加当日每份分配再除以上一收盘价来计算。模拟中，除息日前已有的份额赚取分配，于除息日收盘记入现金。 | | 对照与指标 | 目标域 ETF 每月等权，用同一成交与费用口径。超额夏普使用扣除 BIL 日收益后的均值与波动率。日尺度指标按 252 个交易日年化。换手为每年买
+DEF:  - 无独立非作者审查 - ETF 名单是回顾性固定的存续样本，未模拟清盘基金和历史可选名单。全球 ETF 通常包含美国股票，与源域重叠会降低测得的分布差异。样本带有美元汇率、行业和基金选择暴露。 - IS/OOS 划分是历史回顾，2020 年附近的制度变化和疫情冲击可能影响结果。OOS 是滚动历史模拟。 - Yahoo 历史行情、拆股和分配存在回补或修订可能，缓存记录抓取时间，缺乏逐日原始发布快照。个别行情或分配错误可能传入拟合；源域和目标域均按美国上市 ETF 的交易时钟观察，其海外成分有不同的休市日和报价时间。 - 模拟按开盘报价一次性成交，使用固定比例滑点，忽略买卖价差变化、容量、税务、整数交易、流动性冲击及结算约束。除息日收盘将分配加入现金，简化了实际派息日期与应收分配处理。 - 论文还包含个股随机抽样、跨国家、跨行业及分钟级跨频率实验。本实现采用固定日线行业配对，追加了滚动估计、收缩协方差、迁移强度折减与执行规则，无法直接对比原论文实验。数值求解为多起点局部优化，缺少对全局最优的保证。 [原论文](https://arxiv.org/abs/2307.13546) - 高斯
+L: transfer_strength=0.1 SR=0.625 SRx=0.576 CAGR=0.084 vol=0.147 MDD=-0.215 TO=6.309
+L: transfer_strength=0.3 SR=0.686 SRx=0.637 CAGR=0.095 vol=0.148 MDD=-0.217 TO=5.611
+L: transfer_strength=0 SR=0.599 SRx=0.549 CAGR=0.080 vol=0.146 MDD=-0.213 TO=6.650
+L: cost_and_slippage_multiplier=2 SR=0.604 SRx=0.555 CAGR=0.081 vol=0.148 MDD=-0.220 TO=5.910
+L: PARAM_COMBOS_TRIED: 5
+L: BENCHMARK: Equal-weight target ETFs, monthly, matched fill timing and expenses
+L: IS SR=0.645 SRx=0.595 CAGR=0.088 vol=0.147 MDD=-0.216 TO=5.913
+L: BENCHMARK_IS SR=0.650 SRx=0.597 CAGR=0.083 vol=0.137 MDD=-0.205 TO=0.364
+L: OOS SR=0.852 SRx=0.742 CAGR=0.191 vol=0.239 MDD=-0.308 TO=4.426
+L: BENCHMARK_OOS SR=0.692 SRx=0.564 CAGR=0.129 vol=0.206 MDD=-0.382 TO=0.317
+L: FULL SR=0.752 SRx=0.668 CAGR=0.138 vol=0.199 MDD=-0.308 TO=5.170
+L: BENCHMARK_FULL SR=0.662 SRx=0.566 CAGR=0.105 vol=0.175 MDD=-0.382 TO=0.340
+SELF: ['PASS']  1. **中｜固定存续样本。** 行业配对回顾性选定并贯穿全期。代码要求固定名单在整张行情表中均有有效数据，基金若清盘后缺价会使回测中止。缺少回测起点可核验的行业纳入规则、历史候选名单与清盘处置，幸存者偏差的方向和幅度无法由现有日志量化。`config.yaml:4–11`，`strategy.py:97–109,304–306`，`README.md:45`。 2. **中｜公司行动的可用时间及现金口径。** 信号按 Yahoo 快照的除息日期使用每份分配额，快照只有总抓取时间，无法核对历史首次发布时间和事后修订。模拟在除息日收盘将应收分配记入可用现金，可能在实际派息前用于后续调仓。固定滑点和开盘一次成交也仅刻画简化执行。README 已披露这些局限。`strategy.py:61–79,97–102,254–265,329–335`，`README.md:28–29,47–48`。 3. **中｜样本外证据的范围。** 代码的备选参数计算和压力测试截断于 2019-12-31，主规格在 OOS 沿用同一参数滚动估计，持仓跨分界连续。OOS 在 2020 年开始，早于策略所引论文的
+

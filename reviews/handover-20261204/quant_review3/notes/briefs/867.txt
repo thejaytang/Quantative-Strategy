@@ -1,0 +1,26 @@
+##### 867_multi_periods_mean_dcvar_optimization_a
+strategy: 867_multi_periods_mean_dcvar_optimization_a
+universe: [SPY, QQQ, TLT, GLD]
+regime_ticker: SPY
+benchmark_ticker: SPY
+risk_free_ticker: BIL
+data_start: '2007-06-01'
+backtest_start: '2010-01-04'
+oos_start: '2020-01-01'
+backtest_end: '2025-12-31'
+signal_lag_sessions: 1
+horizon_sessions: 21
+lookback_sessions: 500
+confidence: 0.95
+dcvar_limit: 0.07
+max_asset_weight: 0.65
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  dcvar_limits: [0.055, 0.085]
+  friction_multiplier: 2.0
+
+D:  - 无独立非作者审查 - 资产池按回看时已知持续存续的 ETF 固定选取，存在幸存者及资产选择偏差。SPY 与 QQQ 的成分重叠，股票风险可能集中。样本外切点属于回顾性划分，整段历史先于论文发表。 - 仅模拟开盘全额成交，允许碎股并以固定费率近似滑点。没有队列、冲击、税费、结算、成交量限制和提款约束。除息日开盘再投资忽略实际支付日和应收期间。零现金收益会改变现金与 ETF 的配置取舍。 - Yahoo 快照可能修订日线、分派或历史复权，且分派记录不含原始公告发布时间。回测依赖日期及金额准确、分派在除息开盘前已公告的假设，整套日历共同缺失的交易日也无法只靠同源数据识别。 - 重叠历史路径高度相关，尾部独立样本量明显更小。均值估计、分支决策和极端情景都易受窗口及市场状态变化影响。DCVaR 约束仅适用于当次历史情景中的中心化终值损失，对未来亏损、波动率和回撤无保障。 - 两阶段仅用 SPY 涨跌分支，在每个状态中采用固定金额调整。未来阶段的预测忽略交易成本，且 65% 单标的上限仅施加于本次实际目标。滚动求解会改写原先计划的第二阶段配置，无法复现论文的全期限预承诺、递归学习、完全市场校准、再保险负债或模拟参照组合。 [论文](https://arxiv.org/abs/2604.14439) ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: PARAM_COMBOS_TRIED: 4
+SELFREV: # REVIEW（Codex 自审）— 867_multi_periods_mean_dcvar_optimization_a - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写此策略。 - 审查时间：2026-11-28 04:42:46 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器已回测。本会话复用官方复跑日志，未再次运行策略。编排器提供的命令为 `cd /workspace/codex_runs/quant_burn/review_runs/867_multi_periods_mean_dcvar_optimization_a_self && /workspace/investm
+

@@ -1,0 +1,17 @@
+##### 1020_portfolio_time_consistency_and_utility_w
+CFG: {"strategy": "1020_portfolio_time_consistency_and_utility_w", "universe": {"equity": "SPY", "sharpe_reference": "BIL", "cash_rate_series": "TB3MS"}, "dates": {"warmup_start": "2007-06-01", "start": "2008-01-01", "oos_start": "2018-01-01", "end": "2025-12-31"}, "execution": {"signal_lag_sessions": 1, "publication_lag_days_after_month_end": 20, "costs_bps": 2.0, "slippage_bps": 3.0, "sessions_per_year": 252}, "model": {"volatility_lookback": 60, "utility_exponent": -5.0, "equity_risk_premium": 0.08331, "volatility_elasticity": -0.4, "volatility_floor": 0.15, "volatility_cap": 0.45, "horizon_years": 10.0, "hyperbolic_a": 1.0, "hyperbolic_b": 0.02, "exponential_rate": 0.02, "time_steps": 60, "state_points": 101, "log_price_limit": 3.0, "fixed_point_tolerance": 1e-11, "fixed_point_steps": 30}, "robustness": {"lookbacks": [45, 75], "refined_time_steps": 100, "refined_state_points": 161}}
+EXEC:  - 交易资产为 SPY，余下资金持现金。Yahoo Finance 经 yfinance 提供 SPY、BIL 日线与公司行动。FRED 的 `TB3MS` 是按银行贴现率报价的三个月国库券月度序列，按 91 天期限换成连续复利年率，作为模型和现金收益的近似。BIL 的日总回报仅用于计算超额夏普。  ·  ·  ·  - 数据起点为 2007-06-01，用于指标预热。回测区间为 2008-01-01 至 2025-12-31，按实际交易日计。样本内截至 2017-12-31，样本外从 2018-01-01 起。样本外沿用样本内最后一日的仓位和现金。全样本基准在首个交易日开盘买入 SPY，按相同摩擦计费后持有至样本结束。 - 每月首个交易日收盘生成信号，下一交易日开盘调仓。成交数量按该次开盘报价、开盘估值及手头现金计算。买卖均按 SPY 成交名义金额扣 2 bps 费用及 3 bps 滑点，买入量受扣费后的可用现金约束。按开盘前一交易日已知的利率及跨越的日历天数计提现金收益。 - Yahoo 的 OHLC 使用其拆股统一口径。读取 `auto_adjust=False` 的 `Open`、`Close` 和现金分配数据。信号和 BIL 日回报用当日收盘加当日现金分配与前收盘的比值。SPY 除息日权益按除息前持有的份额计算，在除息日收盘计入现金。开盘成交使用 Yahoo 开盘价，股份允许按比例成交。 - 在本目录运行 `python3 strategy.py`。默认读取本地 `co
+DEF:  - 无独立非作者审查 - SPY 与 BIL 是事后固定的存续 ETF。无需使用现有成分股倒推指数历史，仍存在标的存续、市场选择和样本选择偏差。样本切分为事后确定的回顾性分割，且大部分历史早于论文公开。 - FRED 普通 CSV 提供当前修订版本。20 日滞后是针对发布时点的保守代理，无法逐月追溯首次发布和历史修订。Yahoo 可能回补或更正行情、拆股和分配记录。缓存保留具体下载版本。 - 回测用月度开盘、任意小数份额、固定摩擦和零市场冲击近似执行。现金收益按估计利率计提，未计税费、资金门槛及其与实际货币市场工具之间的利差。分配在除息日收盘作为现金入账，简化了真实支付及资金可用时点。 - 论文中的模拟是连续时间、固定终点和联合投资消费问题。本策略每月重启固定期限，只执行截断后的权益配置。网格边界截断、离散步长、数值微分、固定风险溢价和用历史波动率设定的单因子 CEV 均会影响配置。原文预承诺策略、蒙特卡洛图表及消费路径未复刻。 [论文](https://arxiv.org/abs/2402.05113) - 权重会受波动率下界和长期固定权益溢价主导。局部波动率近似忽略跳跃、状态依赖
+L: default: mean absolute target difference 0.0000 bp SR=0.706 SRx=0.666 CAGR=0.048 vol=0.070 MDD=-0.102 TO=5.455
+L: lookback_45: mean absolute target difference 152.6 SR=0.696 SRx=0.655 CAGR=0.046 vol=0.068 MDD=-0.098 TO=5.948
+L: lookback_75: mean absolute target difference 173.8 SR=0.710 SRx=0.669 CAGR=0.048 vol=0.069 MDD=-0.102 TO=4.682
+L: exponential_discount: mean absolute target differe SR=0.706 SRx=0.666 CAGR=0.048 vol=0.070 MDD=-0.102 TO=5.455
+L: refined_grid: mean absolute target difference 1.02 SR=0.706 SRx=0.666 CAGR=0.048 vol=0.070 MDD=-0.102 TO=5.452
+L: IS 2008-01-02 to 2017-12-29 SR=0.706 SRx=0.666 CAGR=0.048 vol=0.070 MDD=-0.102 TO=5.455
+L: OOS 2018-01-02 to 2025-12-31 SR=0.900 SRx=0.589 CAGR=0.070 vol=0.078 MDD=-0.138 TO=5.331
+L: FULL 2008-01-02 to 2025-12-31 SR=0.797 SRx=0.629 CAGR=0.058 vol=0.074 MDD=-0.138 TO=10.786
+L: BENCHMARK SPY buy and hold SR=0.600 SRx=0.532 CAGR=0.097 vol=0.183 MDD=-0.517 TO=1.000
+L: LOOK_AHEAD_CHECK: IS signals and daily results match the run on the IS-only prefix
+L: PARAM_COMBOS_TRIED: 5
+SELF: none
+

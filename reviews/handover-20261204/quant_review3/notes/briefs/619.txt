@@ -1,0 +1,48 @@
+##### 619_mixing_law_uncertainty_in_multivariate_n
+strategy: 619_mixing_law_uncertainty_in_multivariate_n
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+reserve: BIL
+benchmark: SPY
+data_start: 2008-01-02
+start: 2010-01-04
+is_end: 2020-12-31
+end: 2026-06-01
+execution_lag_sessions: 1
+commission_bps: 2
+slippage_bps: 3
+lookback_sessions: 252
+validation_fraction: 0.20
+covariance_diagonal_shrinkage: 0.10
+max_risky_weight: 1.0
+annual_model_cash_rate: 0.0125
+annual_reference_return: 0.05
+cpt:
+  gain_curvature: 0.88
+  loss_curvature: 0.88
+  loss_aversion: 2.25
+  gain_distortion: 0.61
+  loss_distortion: 0.69
+estimation:
+  mixing_grid_min: 0.015
+  mixing_grid_max: 64.0
+  mixing_grid_size: 161
+  em_max_iterations: 40
+  em_score_tolerance: 0.0005
+  bootstrap_block_sessions: 5
+  bootstrap_replicates: 1000
+  bootstrap_confidence: 0.95
+  sobol_power: 13
+  projection_quantiles: 1024
+  seed: 619
+robustness:
+  lookback_sessions: [210, 294]
+  annua
+R:  共六组策略参数。一组使用 `config.yaml` 的正式设定，五组样本内对照分别使用 210 日、294 日窗口，4%、6% 年化参考收益，或双倍费用及滑点。每组只改一个设定，正式结果固定使用默认配置。SPY 基准另计。 单个共同尺度难以表示各行业独立的冲击，有限候选集也可能遗漏尾部风险。较短的预测评分窗口会降低区块自助法区分混合族的能力。EM 有迭代上限，尾部求积、情景压缩和标量搜索均有近似误差。均值估计可能导致行业配置集中，参考收益可能使组合长期以 BIL 为主。实际开盘冲击、税费、最小成交单位，以及除权到实际收款之间的时差均可能使结果偏离模拟。 
+L: LOOK_AHEAD_CHECK: close signal and trailing model validation; later open fills; ex-date actions and split-normalized ratios; IS-only variants, continuous frozen-spec OOS
+L: IS SR=1.483 SRx=0.451 CAGR=0.005 vol=0.004 MDD=-0.004 TO=0.218
+L: OOS SR=9.785 SRx=0.581 CAGR=0.033 vol=0.003 MDD=-0.002 TO=0.099
+L: FULL SR=3.948 SRx=0.484 CAGR=0.014 vol=0.004 MDD=-0.004 TO=0.179
+L: BENCHMARK SR=0.870 SRx=0.794 CAGR=0.144 vol=0.171 MDD=-0.337 TO=0.061
+L: PARAM_COMBOS_TRIED: 6
+SELFREV: # REVIEW（Codex 自审）— 619_mixing_law_uncertainty_in_multivariate_n - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本审查会话与编写会话分开。 - 审查时间：2026-11-27 18:36:15 CET（Europe/Oslo） - 结论：PASS - 复跑：沿用编排器提供的正式复跑。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/619_mixing_law_uncertainty_in_multivariate_n_self && <LOCAL_DIR>/stra
+

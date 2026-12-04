@@ -1,0 +1,20 @@
+##### 1145_caesar_conditional_autoregressive_expect
+CFG: {"strategy": "1145_caesar_conditional_autoregressive_expect", "universe": {"risk_asset": "SPY", "cash_proxy": "BIL"}, "dates": {"download_start": "2007-06-01", "backtest_start": "2015-01-02", "is_end": "2019-12-31", "download_end_exclusive": "2026-01-01"}, "model": {"alpha": 0.05, "fit_sessions": 1512, "seed_fraction": 0.1, "max_persistence": 0.98, "loss_floor_pct": 0.005, "optimizer_max_iterations": 160}, "signal": {"threshold_sessions": 252, "threshold_quantile": 0.9, "lag_sessions": 1}, "execution": {"commission_bps": 1.0, "slippage_bps": 2.0}, "robustness": {"alpha": [0.04, 0.06], "threshold_quantile": [0.85, 0.95], "cost_multiplier": 2.0}}
+EXEC:  - 通过 yfinance 下载 Yahoo Finance 的 SPY 与 BIL 免费日线。SPY 是风险资产及买入持有基准。BIL 仅用于计算日超额收益的 Sharpe，现金仓位按零利息处理。  ·  - 原始表覆盖 2007-06-01 至 2025-12-31。回测从 2015-01-02 起，IS 截至 2019-12-31，OOS 为 2020-01-02 至 2025-12-31。IS 对最新 1,512 个收盘收益进行初次拟合，此后在各年首个交易日及 IS 最后一个交易日收盘重估。进入 OOS 后冻结系数，只根据当时已收盘的数据更新递推状态和阈值。两个回测区间共享连续的仓位路径。 - `auto_adjust=False` 保留 Yahoo 的拆分调整 OHLC 和逐日公司行动。价格由首个收盘向前归一化，每个除息日以昨收扣除当日分配作为开盘和收盘调整的共同分母。已按拆分归一化的价格不二次应用拆分系数。成交使用合成总回报价格单位。BIL 比较序列在回测首日按开盘至收盘计，其余交易日按收盘至收盘计。 - 单边佣金 1 bp，单边滑点 2 bps。回测首日按已生效的周信号决定是否建仓。买入用开盘价加滑点和佣金计算现金可买数量。卖出用开盘价减滑点和佣金回收现金，数量来自此前持有的份额。收盘用于估值和更新信号。禁止卖空与借款，买入持有基准也计入首日买入成本。换手率为成交参考名义金额与开盘成交前组合价值的日均比例，按每年 252 个交易日年化。成交次数按单边计数。 - 下载区将 yfinance 返回表原样序列化为 CSV，首行记录 `# fetched_at=<ISO
+DEF:  - 无独立非作者审查 - SPY 与 BIL 是事后固定的存续 ETF。SPY 反映指数按当时规则纳入和移出的成分，研究仍有资产选择及市场代表性偏差。仅覆盖美国大盘股择时，未评估倒闭基金、其他区域或多资产联合尾部风险。 - 样本切分是回溯设定，论文亦已公开。OOS 衡量固定规则及系数的历史样本外表现，无法代替前瞻检验。系数冻结可能降低对结构变化的适应性。极端尾部的观测较少，周频信号可能错过跳跃并在急速反弹时保持低敞口。 - 纸面成交假设可按日线开盘附近用分数份额全量成交，并以固定费率近似成本。未模拟价差波动、成交量限制、市场冲击或税项。分配以除息日开盘起计入合成总回报单位，实际支付日、再投资及闲置现金利息可能不同。 - Yahoo 日线和公司行动为下载时的历史快照，可能包含供应商后续更正，无法还原历史每个时点的行情版本。两个 ETF 的交易日期必须一致，共同缺失的交易日仍可能遗漏。 - 系数非负、持久性有界及单起点属于额外限制，可能排除论文允许的动态或收敛到局部解。未复现作者的软惩罚、随机多起点搜索、国际股指与银行股样本、完整区块验证、模拟实验和 ES 校准及模型比较检验。风险预测的
+L: ROBUSTNESS_BASELINE SR=0.777 SRx=0.697 CAGR=0.082 vol=0.110 MDD=-0.146 TO=6.209
+L: ROBUSTNESS_ALPHA_0.04 SR=0.685 SRx=0.606 CAGR=0.073 vol=0.113 MDD=-0.176 TO=6.609
+L: ROBUSTNESS_ALPHA_0.06 SR=0.772 SRx=0.693 CAGR=0.084 vol=0.112 MDD=-0.161 TO=6.609
+L: ROBUSTNESS_THRESHOLD_0.85 SR=0.846 SRx=0.761 CAGR=0.087 vol=0.105 MDD=-0.142 TO=7.010
+L: ROBUSTNESS_THRESHOLD_0.95 SR=0.841 SRx=0.769 CAGR=0.101 vol=0.124 MDD=-0.176 TO=2.604
+L: ROBUSTNESS_COST_2X SR=0.761 SRx=0.680 CAGR=0.080 vol=0.110 MDD=-0.148 TO=6.208
+L: LOOKAHEAD_CHECK: close signals lagged to the open; open-only sizing; ex-date adjustments; no release-lag inputs; IS fitted coefficients frozen for OOS; IS path identical with OOS data removed
+L: PARAM_COMBOS_TRIED: 6
+L: IS SR=0.777 SRx=0.697 CAGR=0.082 vol=0.110 MDD=-0.146 TO=6.209
+L: OOS SR=0.998 SRx=0.819 CAGR=0.145 vol=0.146 MDD=-0.276 TO=5.681
+L: FULL SR=0.904 SRx=0.764 CAGR=0.116 vol=0.131 MDD=-0.276 TO=5.921
+L: BENCHMARK SR=0.796 SRx=0.694 CAGR=0.134 vol=0.178 MDD=-0.337 TO=0.091
+L: BENCHMARK_IS SR=0.877 SRx=0.811 CAGR=0.115 vol=0.134 MDD=-0.193 TO=0.200
+L: BENCHMARK_OOS SR=0.779 SRx=0.653 CAGR=0.150 vol=0.207 MDD=-0.337 TO=0.000
+SELF: none
+

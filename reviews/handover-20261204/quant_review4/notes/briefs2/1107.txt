@@ -1,0 +1,21 @@
+##### 1107_optimal_probabilistic_forecasts_for_risk
+CFG: {"strategy": "1107_optimal_probabilistic_forecasts_for_risk", "universe": {"equity": "SPY", "defensive": "SHY", "volatility_index": "^VIX", "risk_free_proxy": "BIL"}, "dates": {"fetch_start": "2004-01-01", "evaluation_start": "2008-09-24", "oos_start": "2023-03-07", "end": "2025-12-31"}, "execution": {"lag_sessions": 1, "cost_bps": 2.0, "slippage_bps": 3.0}, "model": {"lookback_sessions": 1000, "refit_every_sessions": 21, "equity_tail_probability": 0.05, "vix_percentile": 0.8, "equity_expected_shortfall_limit_pct": 3.0, "vix_limit_points": 40.0, "equity_weights": [1.0, 0.7, 0.4]}, "robustness": {"lookback_sessions": [900, 1100], "stressed_slippage_bps": 10.0}}
+EXEC:  | 项目 | 口径 | | --- | --- | | 数据 | Yahoo Finance 日线，经 yfinance 下载 SPY、SHY、VIX 现货（`^VIX`）和 BIL。每只标的保留 yfinance 原始日线表的完整 CSV 序列化，首行记录 UTC 下载时间，缓存在 `data_cache/`。 | | 预热与评价 | 价格请求从 2004-01-01 开始。评价区间为 2008-09-24 至 2025-12-31。样本内截至 2023-03-06，样本外从 2023-03-07 开始。样本外继承已有仓位。 | | 信号与报价时点 | 等待当日 ETF 和 VIX 日线收盘数据。默认移后一个 SPY 交易日执行。周内首次开盘是常规调仓时点，节假日顺延至当周首个交易日。成交数量按开盘价、开盘前已有仓位的价值与可用资金计算。 | | 价格与分配 | yfinance 使用 `auto_adjust=False`。采用 Yahoo 已做拆分调整的开收盘价，分红和资本利得分配按除息日开盘再投资模拟总收益。VIX 采用指数点位。 | | 成本与订单模型 | 每笔单边名义金额计 2 基点成本及 3 基点滑点。卖出和买入同按开盘报价加计摩擦，调仓规模预留费用，现金余额保持非负。允许小数份额和同一开盘成交，只做多。 | | 基准与指标 | SPY 首日开盘买入并持有，计入首笔成本和滑点。超额夏普用 BIL 同期日总收益作代理。年化按 252 个交易日，换手率年化并累计买卖双边名义金额，成交笔数按实际调整的标的腿计数。 |  
+DEF:  - 无独立非作者审查 - SPY、SHY 和 BIL 是事后固定且存续的 ETF。回测未覆盖停售、清盘或更换标的，也没有历史候选宇宙可衡量幸存者偏差。 - 样本切点和模型规格为回溯研究设定。样本外区间并非事前登记的盲测，且可覆盖的市场状态有限。 - Yahoo 数据是当前下载的历史快照，缺少逐时点数据版本。历史价格、分配及 VIX 可能事后更正。除息日开盘即时无成本再投资属于简化，实际收到现金的日期与成交规模可能不同。 - 开盘成交假设有充足的流动性，使用固定成本、滑点和小数份额。未建模开盘价差变化、滑点随规模和压力变化、部分成交、市场冲击、结算等待和税负。 - SHY 承受短端利率风险，权益与短债可能一起下跌。周度调仓和隔夜间隔会带来响应延迟，防御性减仓可能错过快速反弹。BIL 是有费用和价格波动的短票据 ETF 代理。 - 未复现论文的专有行业指数样本、近月 VIX 期货对冲、概率触发分支、模拟实验和正式的覆盖率或 ES 优势显著性检验。对数正态 VIX 与正态收益模型仍可能低估跳跃、偏态及极端厚尾。窗口内的尾部观测较少，数值优化可能停于局部解。 
+L: official_is SR=0.760 SRx=0.728 CAGR=0.108 vol=0.150 MDD=-0.225 TO=3.600
+L: lookback_900 SR=0.754 SRx=0.722 CAGR=0.108 vol=0.151 MDD=-0.229 TO=3.680
+L: lookback_1100 SR=0.765 SRx=0.732 CAGR=0.109 vol=0.151 MDD=-0.224 TO=3.598
+L: gaussian_log_score SR=0.787 SRx=0.755 CAGR=0.114 vol=0.152 MDD=-0.225 TO=3.106
+L: slippage_10_bps SR=0.744 SRx=0.711 CAGR=0.106 vol=0.150 MDD=-0.229 TO=3.599
+L: official_is forecast diagnostics SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+L: gaussian_log_score forecast diagnostics SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+L: PARAM_COMBOS_TRIED: 5
+L: IS SR=0.760 SRx=0.728 CAGR=0.108 vol=0.150 MDD=-0.225 TO=3.600
+L: BENCHMARK SPY IS SR=0.608 SRx=0.584 CAGR=0.109 vol=0.206 MDD=-0.432 TO=0.069
+L: OOS SR=1.298 SRx=0.951 CAGR=0.182 vol=0.136 MDD=-0.201 TO=2.156
+L: BENCHMARK SPY OOS SR=1.381 SRx=1.073 CAGR=0.221 vol=0.153 MDD=-0.188 TO=0.000
+L: FULL SR=0.841 SRx=0.761 CAGR=0.120 vol=0.148 MDD=-0.225 TO=3.364
+L: BENCHMARK SPY FULL SR=0.702 SRx=0.642 CAGR=0.127 vol=0.198 MDD=-0.432 TO=0.058
+L: FORECAST DIAGNOSTICS OOS SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+SELF: none
+

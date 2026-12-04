@@ -1,0 +1,57 @@
+##### 790_goal_based_portfolio_selection_with_ment
+strategy: 790_goal_based_portfolio_selection_with_ment
+universe:
+  safety: AGG
+  growth: SPY
+  reserve: BIL
+dates:
+  data_start: 2007-06-01
+  backtest_start: 2009-01-01
+  oos_start: 2019-01-01
+  end: 2024-12-31
+goals:
+  initial_budget: 8500.0
+  safety_target: 5000.0
+  growth_target: 4000.0
+  safety_initial_weight: 0.5555555555555556
+  safety_months: 12
+  growth_months: 24
+  safety_priority: 1.0
+  growth_to_safety_penalty: 0.30
+  safety_to_growth_penalty: 0.10
+model:
+  lookback_sessions: 252
+  annual_log_drift_prior:
+    safety: 0.02
+    growth: 0.05
+  drift_prior_weight: 0.75
+  grid_points: 61
+  grid_max_budget_multiple: 2.0
+  transfer_fractions: [0.10, 0.25, 0.50, 0.75, 1.00]
+execution:
+  lag_sessions: 1
+  commission_bps: 1.0
+  slippage_bps: 2.0
+benchmark:
+  growth_weight: 0.60
+robustness:
+  growth_to_safety_penalties: [0.20, 0.40]
+  higher_cost_multiplier: 2.0
+
+R:  `PARAM_COMBOS_TRIED: 5`。以默认设定跑完整样本。样本内另测增长转安全惩罚 0.20 和 0.40、手续费和滑点均加倍、以及禁止心理目标间划转。所有设定在执行前固定，不按指标筛选。 - **信号时滞**。回看窗口终点与来源组合估值均为信号收盘，数量只依赖已确定的划转比例和成交开盘。成交日收盘只用于当日估值及未来信号。扰动首个安全目标到期日的收盘价，开盘成交数量保持一致。 - **发布时间**。信号输入为交易结束后可见的日线与已除息的分配记录，无宏观或财报数据。当天开盘仅采用该开盘价格及在开盘已生效的除息信息。历史行情供应商可能事后修订数据，缓存保留本次抓取时间。 - **拆分与调整**。读取 Yahoo 已做拆分基准调整的历史价格与公司行动，分红调整从 2007-06-01 起依交易日累计。用截尾数据重建总回报单位，得到相同的历史序列。 - **样本划分**。默认参数在回测前确定，样本外每天只沿用当时可观测的历史输入。四组替代设定只向样本内数据运行。默认设定单独运行样本内数据和运行全样本时，样本内路径完全一致。 期限与目标均为固定示例，心理惩罚缺少投资者层面估计。
+L: SOURCE_FETCH_TIMES SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+L: SPLIT_EVENTS SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+L: growth_to_safety_penalty=0.20 SR=0.935 SRx=0.900 CAGR=0.068 vol=0.073 MDD=-0.143 TO=1.089
+L: growth_to_safety_penalty=0.40 SR=0.935 SRx=0.900 CAGR=0.068 vol=0.073 MDD=-0.143 TO=1.089
+L: commission_and_slippage_x2 SR=0.931 SRx=0.896 CAGR=0.068 vol=0.073 MDD=-0.143 TO=1.089
+L: no_goal_transfers SR=0.936 SRx=0.901 CAGR=0.069 vol=0.074 MDD=-0.143 TO=1.073
+L: PARAM_COMBOS_TRIED: 5
+L: GOAL_DIAGNOSTICS SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+L: STRATEGY IS SR=0.935 SRx=0.900 CAGR=0.068 vol=0.073 MDD=-0.143 TO=1.089
+L: BENCHMARK 60% SPY / 40% AGG monthly IS SR=0.969 SRx=0.942 CAGR=0.092 vol=0.096 MDD=-0.183 TO=0.284
+L: STRATEGY OOS SR=1.037 SRx=0.795 CAGR=0.097 vol=0.094 MDD=-0.170 TO=1.078
+L: BENCHMARK 60% SPY / 40% AGG monthly OOS SR=0.888 SRx=0.706 CAGR=0.108 vol=0.124 MDD=-0.216 TO=0.231
+L: STRATEGY FULL SR=0.973 SRx=0.849 CAGR=0.079 vol=0.081 MDD=-0.170 TO=1.085
+L: BENCHMARK 60% SPY / 40% AGG monthly FULL SR=0.926 SRx=0.832 CAGR=0.098 vol=0.108 MDD=-0.216 TO=0.264
+SELFREV: # REVIEW（Codex 自审）— 790_goal_based_portfolio_selection_with_ment - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。 - 审查时间：2026-11-27 20:01:48 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器于 2026-11-27 19:57:59 CET 在字节副本执行 `cd /workspace/codex_runs/quant_burn/review_runs/790_goal_based_portfolio_selection_with_ment_self && /workspace/investment-syst
+

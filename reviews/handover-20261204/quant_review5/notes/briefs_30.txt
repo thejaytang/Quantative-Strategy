@@ -1,0 +1,549 @@
+##### 811 811_deep_declarative_risk_budgeting_portfoli.py PENDING | sx=0.906 bsx=0.721 lead=+0.185 raw=0.989 | IS sx 0.8780094195555753 OOS sx 0.9643814332849688 | bench benchmark | bIS None bOOS None
+
+> † 标签说明（同步包版）：原仓库表中标为已收录的条目，本包一律按 PENDING 处理（仅作者自审、无独立审查）；本文件不使用任何其他状态标签。
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: The data request starts on 2009-01-01 for warm-up and runs through 2021-12-31. The official backtest covers trading sessions from 2011-01-03 through 2021-12-31, inclusive.   data_range (from output): {'start': '2011-01-03', 'end': '2021-12-31'}
+SPLIT: IS is 2011-01-03 through 2016-12-30 and OOS is 2017-01-03 through 2021-12-31. The configured cutoff is 2016-12-31, inclusive for IS. The fixed base specification carries positions across the boundary in one continuous simulation and uses a trailing window at each signal. All five sensitivity variants run on the IS prefix only.
+COST: The default models 5 bps of cost and 5 bps of slippage per side on each simulated buy or sell's opening notional. The sizing solver budgets for both and deducts the combined 10 bps in cash on the sum of absolute trade notionals. The IS double-friction variant charges 10 bps of each.
+LAG: A signal computed using returns through the last session close of the month fills at the next trading session's open. Trade notionals are sized using that session's opening portfolio valuation and cash.
+SURV: The fixed retrospective seven-ETF universe comes from the paper and requires complete bars for every symbol on each modeled exchange session. Historical universe membership and delisted funds are omitted, so the sample is subject to selection and survivorship bias.
+PARAMS_TXT: 
+DEFECTS: 
+DEFECTS2: 1) 无独立非作者审查（仅作者 Codex 自审，未经 Gatekeeper 或其他非作者审查） ; 2) 中：ETF 池事后固定（自审 REVIEW_codex_self.md） ; 3) 中：开盘成交及分派假设（自审 REVIEW_codex_self.md） ; 4) META lag_ok=True（作者自评，不是 PASS；快照/下载数据无法证明各报价的首次发布时间或后续修订）
+BENCH: benchmark {'sharpe': 0.774, 'sharpe_excess': 0.721, 'cagr': 0.06, 'ann_vol': 0.079}
+CFG2: none
+ sharpe_def(1): [(253, '"sharpe": sharpe(returns),')]
+ rf(13): [(244, 'def metrics(daily_results, risk_free):'), (254, '"sharpe_excess": sharpe(returns - risk_free.loc[returns.index]),'), (262, 'def period_metrics(daily_results, risk_free, is_end):'), (265, '"is": metrics(daily_results.loc[in_sample], risk_free),'), (266, '"oos": metrics(daily_results.loc[~in_sample], risk_free),')]
+ defs: _open exchange_sessions validate_bars market_data price_relatives rebalance_dates solve_risk_budget target_weights fill_at_open simulate sharpe metrics period_metrics main stop_at_deadline
+
+##### 587 587_bayesian_portfolio_optimization_by_predi.py PENDING | sx=0.902 bsx=0.614 lead=+0.288 raw=1.063 | IS sx 0.9381666367582662 OOS sx 0.9113688250014528 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: The reported backtest runs from 2013-01-02 through 2025-12-31, inclusive, with the first fill on 2013-01-02. The data request starts on 2007-12-01 for warm-up, and the first complete return month is January 2008.   data_range (from output): 2013-01-02 to 2025-12-31
+SPLIT: IS runs from 2013-01-02 through 2018-12-31. OOS runs from 2019-01-02 through 2025-12-31. The default configuration continues through OOS with sequential monthly updates. Robustness variants use only data through the IS cutoff, and the independently truncated default IS run is checked against the full run's IS prefix.
+COST: The default simulation models 5 bps commission and 5 bps slippage on every buy and sell. Slippage raises the buy price and lowers the sell price relative to the fill-day open. Commission is applied to the resulting slipped trade notional. The same execution settings apply to the equal-weight benchmark. The IS higher-friction case uses 20 bps commission and 15 bps slippage per side.
+LAG: Target weights are set using data through the close of the month's last trading session. The configured lag is one trading session, with simulated execution at the next session's open.
+SURV: The four ETF symbols are fixed. The README says the basket was chosen from funds still in existence at research time and identifies potential survivorship and hindsight selection bias.
+PARAMS_TXT: 4
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.763, 'sharpe_excess': 0.614, 'cagr': 0.076, 'ann_vol': 0.103}
+CFG2: none
+ today(2): [(191, 'stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")'), (521, 'if sample_end >= pd.Timestamp.now(tz="America/New_York").normalize().tz_localize(None):')]
+ select(1): [(487, 'symbol = universe[int(np.argmax(full_targets[first_fill]))]')]
+ sharpe_def(1): [(432, '"sharpe": float(returns.mean() / volatility * annualizer) if volatility > 0 else None,')]
+ rf(6): [(511, 'cash_proxy = config["risk_free_proxy"]'), (512, 'if (cash_proxy != "BIL" or len(universe) < 2 or len(set(universe)) != len(universe)'), (514, 'raise ValueError("Use distinct US ETF symbols and a separate BIL risk-free proxy")'), (520, 'raise ValueError("Dates must be increasing and within BIL\'s history")'), (544, '"signals and BIL; simulation accrues distributions separately")')]
+ shift(2): [(211, 'events = (splits > 0) & (splits != 1) & closes.shift().notna()'), (212, 'gross = (closes + distributions) / closes.shift()')]
+ defs: _open expected_sessions validate_quotes read_snapshot load_quotes split_adjusted_panels expert_forecasts tail_weights scheduled_signals model_targets open_rebalance simulate metrics summarize evaluate causal_checks print_metrics main
+
+##### 701 701_dependency_network_based_portfolio_desig.py PENDING | sx=0.859 bsx=0.698 lead=+0.161 raw=1.057 | IS sx 0.9179301977059411 OOS sx 0.6235590105012794 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 预热行情请求起点为 2019-09-03。记录中的回测交易日范围为 2021-01-04 至 2026-10-30，含首末日。   data_range (from output): ['2021-01-04', '2026-10-30']
+SPLIT: 样本内（IS）为 2021-01-04 至 2025-07-31，样本外（OOS）为 2025-08-01 至 2026-10-30。默认组合连续模拟，OOS 延续 IS 期末仓位与现金，滚动信号可使用已发生的历史行情。稳健性变体仅在 IS 模拟。
+COST: 每笔买卖均模拟相对开盘价 5 bps 的不利滑点，并按滑点后的成交金额收取 5 bps 费用。以开盘名义金额计，买入扣款乘以 (1 + 0.0005) × (1 + 0.0005)，卖出收入乘以 (1 − 0.0005) × (1 − 0.0005)。这些系数计入可用资金和成交金额求解。IS 的双倍摩擦情景同时将费用与滑点各提高到 10 bps。
+LAG: 默认信号窗口为截至前一交易日 t 收盘的 252 个日总回报。若 t 的下一交易日为当月首个交易日，则使用该目标权重在下一交易日开盘模拟成交。
+SURV: 股票池固定为 SPY 于 2019-09-30 持仓中按列示市值排名最高的 20 家发行人，申报于 2019-11-27 公开。同一发行人保留列示市值最高的类别，FB 使用更名后的 META 连续历史。该做法减少使用现今成分股带来的幸存者偏差，仍受固定大盘股覆盖、公司行为及 Yahoo 历史数据覆盖限制。下载路径遇到无效开收盘价或股息数据时会报错。
+PARAMS_TXT: 5
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.888, 'sharpe_excess': 0.698, 'cagr': 0.143, 'ann_vol': 0.166}
+CFG: strategy: 701_dependency_network_based_portfolio_desig | # Largest 20 issuers by the SPY filing's 2019-09-30 position values. | # For duplicate classes, use the larger class. META is the former FB series. | universe: [MSFT, AAPL, AMZN, META, BRK-B, JPM, GOOG, JNJ, PG, XOM, V, T, HD, VZ, BAC, MA, DIS, INTC, CVX, MRK] | benchmark: SPY | risk_free: BIL |  | history_start: 2019-09-03 | start: 2021-01-04 | oos_start: 2025-08-01 | end: 2026-10-30 |  | lookback_sessions: 252 | var_lags: 1 | fevd_horizon: 10 | top_k: 5 | var_tail_probability: 0.05 | var_floor: 0.001 | rebalance: monthly | signal_lag_sessions: 1 | cost_bps: 5.0 | slippage_bps: 5.0 |  | robustness: |   is_lookback_sessions: [210, 294, 120] |   is_friction_multiplier: 2.0 | 
+ today(1): [(87, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(3): [(168, 'selected = ranked[:config["top_k"]]'), (169, 'simple_returns = np.expm1(values[:, selected])'), (173, 'weights[selected] = inverse_var / inverse_var.sum()')]
+ sharpe_def(1): [(250, '"sharpe": float(annualizer * returns.mean() / volatility) if volatility > 0 else None,')]
+ rf(14): [(240, 'def metrics(daily_results, risk_free):'), (242, 'excess = returns - risk_free.loc[daily_results.index].to_numpy()'), (259, 'def period_metrics(daily_results, risk_free, oos_start):'), (262, '"is": metrics(daily_results.loc[is_rows], risk_free),'), (263, '"oos": metrics(daily_results.loc[~is_rows], risk_free),')]
+ shift(1): [(134, 'overnight = (opens + distributions) / closes.shift(1)')]
+ fill(1): [(106, 'gains = quotes["Capital Gains"].reindex(index=dates, columns=tickers).fillna(0.0)')]
+ defs: _open load_prices price_relatives network_weights monthly_targets open_rebalance simulate metrics period_metrics main
+
+##### 589 589_conformal_kelly_when_marginal_coverage_t.py PENDING | sx=0.849 bsx=0.683 lead=+0.165 raw=0.960 | IS sx 1.023227714733401 OOS sx 0.4563013350262997 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 请求行情自 2006-05-01 至 2024-09-20，含末日。2015-12-31 及以前用于预热。日志记录的实际回测交易日为 2016-01-04 至 2024-09-20。   data_range (from output): {'start': '2016-01-04', 'end': '2024-09-20', 'history_start': '2006-05-01', 'is_end': '2021-12-31', 'oos_start': '2022-01-03'}
+SPLIT: 实际交易日 IS 为 2016-01-04 至 2021-12-31（含当日），OOS 为 2022-01-03 至 2024-09-20。OOS 承接 IS 末日持仓，并继续用固定超参数更新预测及校准。敏感性变体只在截断至 IS 末日的数据上运行。
+COST: 默认成本 5 bps，滑点按固定 2 bps 建模。开盘再平衡时，按各资产买卖名义金额的绝对值合计扣 7 bps，目标市值按扣费后的组合价值求解。滑点以费用计入，模拟成交价采用开盘价。IS 高成本变体为成本 20 bps 加滑点 2 bps，共 22 bps。
+LAG: 交易日 t 收盘后生成目标权重，向后移一条交易日记录，在下一交易日开盘模拟成交。
+SURV: 八只基金为论文选定且现有历史数据可得的事后固定池，存在存续偏差及资产范围选择偏差，缺少包含退市基金的历史可选池。Yahoo 历史行情可能修订，且缺少历史版本数据。
+PARAMS_TXT: 7
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.794, 'sharpe_excess': 0.683, 'cagr': 0.117, 'ann_vol': 0.154}
+CFG: strategy: 589_conformal_kelly_when_marginal_coverage_t | universe: [SPY, QQQ, DIA, MDY, GLD, SLV, USO, DBC] | risk_free_ticker: BIL | history_start: '2006-05-01' | is_start: '2016-01-01' | is_end: '2021-12-31' | end: '2024-09-20' | execution_lag: 1 | cost_bps: 5.0 | slippage_bps: 2.0 |  | model: |   horizons: [12, 16, 21, 27, 34] |   reference_horizon: 21 |   momentum_windows: [21, 63, 252] |   volatility_span: 20 |   ridge_penalty: 10.0 |   first_fit_after: 750 |   refit_sessions: 21 |   calibration_window: 500 |   alpha: 0.25 |   anchor_weight: 0.30 |   minimum_half_width: 0.000001 |   scale_mode: conformal |   kelly_fraction: 0.15 |   per_asset_cap: 0.75 |   gross_cap: 1.0 |   stagger_sessions: 5 |  | robustness: |   calibration_windows: [400, 600] |   alphas: [0.20, 0.30] |   higher_cost_bps: 20.0 |   alternative_scale: rolling_volatility | 
+ today(1): [(111, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ sharpe_def(1): [(260, '"sharpe": float(annualizer * returns.mean() / volatility) if volatility > 0 else None,')]
+ rf(12): [(53, '"""Align the strategy universe independently of the BIL inception date."""'), (55, 'risk_free = config["risk_free_ticker"]'), (83, "# Include the preceding close to measure the first IS session's BIL return."), (87, '_, bil = total_return_prices([risk_free], exchange_dates[first_session - 1:])'), (88, 'return opens, ends, bil[risk_free].pct_change().iloc[1:]')]
+ shift(6): [(165, 'scores = (landed_target - forecast.shift(model["reference_horizon"])).abs()'), (225, 'lagged = targets.shift(config["execution_lag"]).loc[opens.index]'), (276, 'origins = ensemble.index.to_series().shift(horizon)'), (278, 'error = (landed_target - ensemble.shift(horizon)).loc[matured].abs()'), (279, 'scales = width.shift(horizon).loc[matured]')]
+ fill(3): [(71, 'distributions = raw["Dividends"].loc[dates, columns].fillna(0.0)'), (73, 'gains = raw["Capital Gains"].reindex(index=dates, columns=columns).fillna(0.0)'), (170, 'anchor = anchors.reindex(scores.index).ffill()')]
+ defs: _open price_panels load_prices ridge_forecasts interval_half_width target_weights rebalance_open simulate metrics return_periods coverage emit main
+
+##### 590 590_deeparies_adaptive_rebalancing_interval.py PENDING | sx=0.832 bsx=0.791 lead=+0.042 raw=0.990 | IS sx 1.1579096604518724 OOS sx 0.3274389935757925 | bench benchmark SPY | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: Price history requested from 2008-01-01 through 2025-12-31 inclusive, with 2008 used for warm-up. The configured report start is 2009-01-01 and the realized report spans trading sessions from 2009-01-02 through 2025-12-31 inclusive.   data_range (from output): ['2009-01-02', '2025-12-31']
+SPLIT: Yes. The retrospective chronological split is IS 2009-01-02 through 2020-12-31 and OOS 2021-01-04 through 2025-12-31. Robustness variants run on the IS slice only. The full default simulation carries positions, cash and pending signal state across the split. Its IS rows must match a separate IS-only replay exactly.
+COST: 2 bps transaction cost plus 3 bps modeled slippage, for 5 bps per side on each dollar of gross buy and sell notional. The open rebalance deducts both as a proportional cash charge and sizes purchases within the post-friction budget. The benchmark pays the same combined rate on its first opening purchase.
+LAG: Targets and the rebalance decision use information through close t. A scheduled rebalance fills at the next trading session's open with the configured one-session lag. The initial entry uses the prior session's target.
+SURV: The asset universe is a fixed list of ETFs selected with knowledge of which funds survived, as disclosed in the README. This introduces asset-selection and survivorship bias. Historical fund returns reflect constituents through the ETF itself.
+PARAMS_TXT: 7
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark SPY {'sharpe': 0.857, 'sharpe_excess': 0.791, 'cagr': 0.147, 'ann_vol': 0.179}
+CFG: strategy: 590_deeparies_adaptive_rebalancing_interval | universe: [SPY, QQQ, IWM, EFA, EEM, IEF, GLD] | benchmark: SPY | risk_free_proxy: BIL |  | data_start: '2008-01-01' | start: '2009-01-01' | is_end: '2020-12-31' | end: '2025-12-31' | annualization_sessions: 252 |  | lag_sessions: 1 | cost_bps: 2.0 | slippage_bps: 3.0 |  | policy: |   intervals: [1, 5, 20] |   fast_vol_sessions: 20 |   slow_vol_sessions: 126 |   calm_vol_ratio: 0.85 |   shock_vol_ratio: 1.25 |   medium_weight_drift: 0.03 |   large_weight_drift: 0.06 |   covariance_sessions: 63 |   covariance_shrinkage: 0.25 |  | robustness: |   shock_vol_ratios: [1.15, 1.35] |   large_weight_drifts: [0.05, 0.07] |   fixed_interval: 5 |   friction_multiplier: 2.0 | 
+ today(1): [(103, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(3): [(228, 'def choose_interval(vol_ratio, drift, policy):'), (276, 'interval = fixed_interval or choose_interval(ratios[row], drift, config["policy"])'), (405, 'print("Scheduled fills by selected interval:",')]
+ sharpe_def(1): [(311, '"sharpe": sharpe(returns, ann_vol),')]
+ rf(4): [(71, 'config["risk_free_proxy"]]))'), (379, 'risk_free = config["risk_free_proxy"]'), (380, 'n_trials = report_robustness(is_market, config, is_signals, is_baseline, is_returns[risk_free])'), (385, 'reference = market.returns[risk_free]')]
+ shift(1): [(144, 'previous_close = closes.shift(1)')]
+ defs: _open validate_prices load_prices market_from_quotes risk_parity_weights build_signals friction_rate rebalance choose_interval simulate buy_and_hold metrics report_robustness main
+
+##### 579 579_are_three_matrices_all_you_need_to_beat.py PENDING | sx=0.832 bsx=0.747 lead=+0.085 raw=1.036 | IS sx 0.9815799099465281 OOS sx 0.2614059320303455 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: The daily price panel spans 2018-07-02 through 2026-07-31. Prices before evaluation provide warm-up history. Evaluation covers 2020-03-02 through 2026-07-31, with 2020-03-01 as the configured start cutoff.   data_range (from output): {'start': '2020-03-02', 'end': '2026-07-31'}
+SPLIT: IS runs from 2020-03-02 through 2024-12-31 inclusive. OOS runs from the first trading session of 2025 through 2026-07-31 inclusive. Both periods are slices of one continuous simulation, with holdings carried into OOS. The configuration is fixed across the split and transition estimates update on a rolling basis.
+COST: The official run applies 3 bps of trading cost and 2 bps of modeled slippage to absolute traded notional on each buy or sell. The combined 5 bps is included in the rebalance budget and charged to cash, with fills priced at the adjusted open. The SPY benchmark pays the same rate at its initial purchase.
+LAG: Targets use data through the close of the last trading session of the preceding month. The configured lag is one trading session, so the target is executed at the open of the first session of the following month. The model assumes the completed prior daily bar is available by that open.
+SURV: The backtest uses the fixed list of 11 sector ETFs that the README identifies as the 2018 Select Sector SPDR lineup. The loader requires valid historical prices for all configured tickers. The analysis uses fund-level histories from one issuer's sector lineup, with sector classification changes and vendor revisions identified as limitations.
+PARAMS_TXT: 4
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.882, 'sharpe_excess': 0.747, 'cagr': 0.171, 'ann_vol': 0.202}
+CFG: strategy: '579_ are_three_matrices_all_you_need_to_beat' | universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY] | benchmark: SPY | defensive_etf: BIL | dates: |   data_start: '2018-07-02' |   evaluation_start: '2020-03-01' |   is_end: '2024-12-31' |   end: '2026-07-31' | execution: |   lag_sessions: 1 |   cost_bps: 3.0 |   slippage_bps: 2.0 | model: |   momentum_sessions: 126 |   volatility_sessions: 21 |   slow_volatility_sessions: 63 |   distance_sessions: 126 |   regime_months: 3 |   rank_buckets: 5 |   covariate_buckets: 3 |   transition_months: 36 |   minimum_transition_months: 12 |   conditional_prior_count: 20.0 | allocation: |   sector_count: 4 |   switch_band: 0.08 |   distance_tilt: 0.50 |   down_volatility_weight: 0.75 |   down_equity_weight: 0.40 | robustness: |   momentum_sessions: [105, 147] |   higher_slippage_bps: 7.0 | 
+ today(1): [(153, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(6): [(201, 'def best_rank_probability(ranks, cells, rank_count, cell_count, prior_count):'), (213, 'def select_sectors(scores, distances, baskets, incumbents, allocation):'), (221, 'return baskets[np.argmax(objective)]'), (261, 'return_probability = best_rank_probability('), (266, 'calm_probability = best_rank_probability(')]
+ sharpe_def(1): [(357, '"sharpe": sharpe(returns),')]
+ defs: _open read_config check_prices load_prices rank_buckets angular_distances month_state best_rank_probability select_sectors make_targets rebalance simulate execution_rate strategy_results metrics audit_timing main stop_at_deadline
+
+##### 706 706_sparse_index_tracking_simultaneous_asset.py PENDING | sx=0.809 bsx=0.823 lead=-0.014 raw=0.894 | IS sx 0.9503533485386687 OOS sx 0.7486068425706528 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 实际回测为 2012-01-03 至 2025-12-31，请求的预热数据自 2010-01-01 起。   data_range (from output): ['2012-01-03', '2025-12-31']
+SPLIT: IS 为 2012-01-03 至 2018-12-31，OOS 为 2019-01-02 至 2025-12-31。敏感性测试仅用 IS 数据。正式路径使用默认参数跨界延续持仓，OOS 继续以当时可用数据滚动拟合。程序逐日精确比较独立 IS 结果与连续路径的 IS 前段。
+COST: 默认每笔买入或卖出按开盘成交金额扣除 2 bp 成本及 5 bp 固定滑点，含首笔建仓。滑点建模为现金扣减。两项费率均乘以买卖绝对金额之和，并纳入自融资预算求解。除息再投资按无摩擦处理。IS 双倍摩擦变体使用 4 bp 成本及 10 bp 滑点。
+LAG: 默认在 t 日收盘后，使用截至该收盘的 200 个交易日的日收益与当日收盘持仓计算信号，目标于下一交易日 t+1 开盘模拟成交。
+SURV: 据 README，资产池固定为 1998 年推出的九只初始 Select Sector SPDR ETF，名单在样本前可知。代码对固定名单取数，发现日线字段不完整时中止。范围局限于这一发行批次，发行家族的选择和已退市产品仍可能带来幸存者偏差。
+PARAMS_TXT: 12
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.909, 'sharpe_excess': 0.823, 'cagr': 0.147, 'ann_vol': 0.167}
+CFG: strategy: 706_sparse_index_tracking_simultaneous_asset | universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY] | benchmark: SPY | risk_free_proxy: BIL |  | dates: |   download_start: '2010-01-01' |   start: '2012-01-01' |   is_end: '2018-12-31' |   end: '2025-12-31' |  | parameters: |   lookback_sessions: 200 |   rebalance_sessions: 100 |   signal_lag_sessions: 1 |   initial_max_assets: 5 |   max_updates: 3 |   max_weight: 0.50 |   cost_bps: 2.0 |   slippage_bps: 5.0 |  | # Each entry overrides the default parameters for one IS-only run. | robustness: |   max_updates_2: {max_updates: 2} |   max_updates_4: {max_updates: 4} |   lookback_160: {lookback_sessions: 160} |   lookback_240: {lookback_sessions: 240} |   double_friction: {cost_bps: 4.0, slippage_bps: 10.0} |  | # Completed portfolio-sparse prototype trials before adopting turnover sparsity. | prior_research_combos: 6 | 
+ today(1): [(128, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(5): [(141, 'def choose_updates(asset_returns, index_returns, reference, max_changes, max_weight):'), (146, 'best_loss = np.inf'), (175, 'if error < best_loss:'), (176, 'best_loss = error'), (260, 'adjustable, weights = choose_updates(')]
+ sharpe_def(1): [(280, '"sharpe": annualized_sharpe(returns),')]
+ rf(10): [(274, 'def metrics(daily_results, risk_free):'), (281, '"sharpe_excess": annualized_sharpe(returns - risk_free.loc[returns.index]),'), (297, 'universe, benchmark, proxy = cfg["universe"], cfg["benchmark"], cfg["risk_free_proxy"]'), (318, 'risk_free = total_returns[proxy].iloc[first_row:].copy()'), (319, 'risk_free.iloc[0] = closes[proxy].iloc[first_row] / opens[proxy].iloc[first_row] - 1.0')]
+ shift(1): [(317, 'total_returns = (opens + distributions) / closes.shift(1) * (closes / opens) - 1.0')]
+ defs: _open prepare_bars load_bars choose_updates opening_rebalance simulate annualized_sharpe metrics tracking_error run
+
+##### 492 492_optimal_portfolio_construction_a_reinfor.py PENDING† | sx=0.808 bsx=0.746 lead=+0.062 raw=0.899 | IS sx 1.152603121228753 OOS sx 0.5564142701176488 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 2012-01-03 through 2025-08-13 inclusive, as recorded in the run. The configured sample start is 2012-01-01 and the warm-up price request starts on 2010-01-01.   data_range (from output): {'start': '2012-01-03', 'end': '2025-08-13'}
+SPLIT: One chronological split. In-sample runs from 2012-01-03 through 2019-12-31 and out-of-sample runs from 2020-01-02 through 2025-08-13. The main simulation uses fixed parameters and rolling monthly covariance estimates, and carries positions across the split. The three alternative settings are evaluated in-sample only.
+COST: The main strategy and benchmark model 5 bps commission plus 2 bps fixed slippage per side, for 7 bps on actual dollars bought or sold. At each rebalance, including initial entry, the simulation first marks existing holdings to close, then deducts friction on absolute position changes and allocates the remaining value to the targets. The higher-cost in-sample case uses 23 bps commission plus 2 bps slippage, for 25 bps per side.
+LAG: Targets use returns through the last trading session's close in each month. With the configured one-session lag, the strategy and benchmark fill at the next trading session's close. The old weights earn the fill day's close-to-close return and the new weights first earn price returns on the following session.
+SURV: The strategy uses a fixed, retrospectively selected basket of surviving sector ETFs and fixed groups, so survivorship and selection bias remain. Pre-inception prices are left missing. XLRE and XLC enter only after they have 150 consecutive daily returns at a signal date, as required for all eligible ETFs.
+PARAMS_TXT: 4
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.833, 'sharpe_excess': 0.746, 'cagr': 0.125, 'ann_vol': 0.156}
+CFG: strategy: 492_optimal_portfolio_construction_a_reinfor | universe: |   cyclical: [XLB, XLE, XLF, XLI, XLRE, XLY] |   defensive: [XLP, XLU, XLV] |   technology_and_communication: [XLK, XLC] | risk_free: BIL |  | download_start: '2010-01-01' | start: '2012-01-01' | is_end: '2019-12-31' | end: '2025-08-13' |  | covariance_sessions: 126 | eligibility_sessions: 150 | signal_lag_sessions: 1 | cost_bps: 5 | slippage_bps: 2 | cash_buffer_bps: 200  # Reserve 2% of the previous-close value when sizing. |  | robustness: |   covariance_sessions: [105, 147] |   higher_cost_bps: 23 | 
+ today(1): [(101, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ sharpe_def(1): [(246, '"sharpe": float(scale * daily.mean() / vol) if vol else None,')]
+ rf(5): [(128, 'raise ValueError("BIL prices must cover every session in the data.")'), (237, 'raise ValueError("Every simulated session requires a finite BIL return.")'), (275, 'cash_ticker = config["risk_free"]'), (278, 'if not tickers or len(tickers) != len(set(tickers)) or cash_ticker != "BIL" or cash_ticker in tickers:'), (279, 'raise ValueError("Configure unique sector ETFs and use BIL separately.")')]
+ fill(1): [(206, 'closes = prices.fillna(0).to_numpy()')]
+ defs: _open nyse_sessions adjusted_prices check_prices equal_risk_weights monthly_targets size_positions simulate metrics period_metrics main
+
+##### 668 668_dynamic_mean_variance_asset_allocation_i.py PENDING | sx=0.793 bsx=0.749 lead=+0.044 raw=0.947 | IS sx 1.2133738014787927 OOS sx 0.6321906315354915 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 行情自 2007-08-01 开始，用于回测前预热。日频回测从 2014-01-03 至 2025-12-31，包含首尾交易日。   data_range (from output): ['2014-01-03', '2025-12-31']
+SPLIT: 样本内 2014-01-03 至 2019-12-31。样本外首个交易日为 2020-01-02，至 2025-12-31。默认规格连续模拟全段，样本外继承样本内末的持仓与现金，模型继续按滚动窗口更新。四个替代规格仅在样本内运行。
+COST: 单边成本 2 bps，滑点按固定 3 bps 建模。成交使用开盘价，合计 5 bps 乘以买入与卖出名义金额绝对值之和，从开盘资金预算扣除，并纳入费后目标仓位求解。样本内的双倍摩擦情景为成本 4 bps、滑点 6 bps。
+LAG: 每月首个 ETF 交易日 t 收盘后，使用截至 t 收盘的 ETF 总回报生成目标权重，在下一交易日开盘模拟成交。^FVX 缺报最多用过去报价向前填充 3 个交易日，随后整体滞后 1 个交易日，故信号最晚使用 t−1 的 ^FVX 收盘观测。
+SURV: 采用事后选定的固定 ETF 池。README 记载各 ETF 在回测开始前已上市，且所选基金仍存续，样本未纳入清算或退市产品，存在事后选择和存续偏差。
+PARAMS_TXT: 5
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.915, 'sharpe_excess': 0.749, 'cagr': 0.091, 'ann_vol': 0.101}
+CFG: strategy: 668_dynamic_mean_variance_asset_allocation_i | universe: [SPY, IEF, TLT, GLD] | cash_etf: BIL | rate_ticker: '^FVX' | benchmark: {SPY: 0.60, IEF: 0.40} |  | dates: |   data_start: 2007-08-01 |   start: 2014-01-03 |   is_end: 2019-12-31 |   end: 2025-12-31 |  | execution: |   signal_to_open_sessions: 1 |   rate_publication_lag_sessions: 1 |   max_rate_forward_fill_sessions: 3 |   cost_bps: 2.0 |   slippage_bps: 3.0 |  | model: |   lookback_months: 60 |   horizon_months: 3 |   risk_aversion: 4.0 |   ckls_power: 0.5 |   rate_floor_pct: 0.01 |   risk_weight_cap: 0.65 |   mean_prior_months: 24 |   slope_prior_months: 24 |   covariance_shrinkage: 0.15 |   state_grid_size: 31 |   quadrature_nodes: 9 |  | robustness: |   lookback_months: [54, 66] |   myopic_horizon_months: 1 |   friction_multiplier: 2.0 | 
+ today(1): [(125, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(4): [(229, 'grid = np.linspace(max(floor, rates.min() - padding), rates.max() + padding, model["state_grid_size"])'), (230, 'continuation = np.zeros_like(grid)'), (233, 'states = grid if remaining < horizon else np.array([current_rate])'), (240, 'future = np.interp(np.maximum(next_states, floor), grid, continuation)')]
+ sharpe_def(1): [(345, '"sharpe": float(returns.mean() / volatility * scale) if volatility > 0 else None,')]
+ rf(1): [(159, '"""Solve the concave objective with a nonnegative BIL residual."""')]
+ shift(2): [(146, 'daily_gross = (closes + distributions).div(closes.shift()).fillna(1.0)'), (154, 'observed = observed.shift(lag).loc[signal_dates]')]
+ fill(4): [(109, 'dividends = downloaded["Dividends"].reindex(columns=tickers).fillna(0.0)'), (112, 'gains = downloaded["Capital Gains"].reindex(columns=tickers).fillna(0.0)'), (146, 'daily_gross = (closes + distributions).div(closes.shift()).fillna(1.0)'), (153, 'observed = observed.ffill(limit=max_carry)')]
+ defs: _open prepare_market load_market monthly_inputs long_weights feedback_weights build_targets rebalance simulate metrics validate_config main
+
+##### 584 584_asymmetric_nonlinear_return_extrapolatio.py PENDING | sx=0.791 bsx=0.647 lead=+0.144 raw=0.891 | IS sx 0.9576824583244605 OOS sx 0.5883981336672843 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: The recorded backtest covers trading sessions from 2008-01-02 through 2025-12-31 inclusive. The configured history request starts on 2006-01-01 for warmup, and the configured sample window is 2008-01-01 through 2025-12-31.   data_range (from output): {'start': '2008-01-02', 'end': '2025-12-31', 'is_end': '2017-12-29', 'oos_start': '2018-01-02'}
+SPLIT: IS is 2008-01-02 through 2017-12-29 and OOS is 2018-01-02 through 2025-12-31, with a configured cutoff of 2018-01-01. The default strategy runs continuously across the boundary, carrying positions and rolling history into OOS. Default parameters are fixed in config and the eight robustness variants run on IS only.
+COST: Slippage is modelled as a fixed 3 bps surcharge alongside 2 bps of costs. The simulator charges 5 bps of absolute traded notional on each buy or sell in the open rebalance's cash accounting and reserves the charge when solving target notionals. The IS stress variant doubles the combined charge to 10 bps. Market impact and taxes are omitted.
+LAG: Signals are computed from daily closes. At the default one-session lag, the signal from the final trading session of each month sets the rebalance at the first trading session's open of the following month. The simulator retains existing positions on other sessions.
+SURV: SPY and IEF form a fixed ETF universe and both had pre-sample prices. The README discloses hindsight selection of liquid ETFs that remained in existence, with residual instrument-selection and survivorship bias.
+PARAMS_TXT: 9
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.758, 'sharpe_excess': 0.647, 'cagr': 0.082, 'ann_vol': 0.112}
+CFG2: none
+ today(1): [(72, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(2): [(231, 'for key, grid in ('), (236, 'for value in settings[grid]:')]
+ sharpe_def(1): [(214, '"sharpe": float(scale * returns.mean() / daily_vol),')]
+ rf(1): [(315, 'print("LOOKAHEAD_CHECK data_availability: ETF closes and effective ex-date actions; BIL metrics only")')]
+ shift(3): [(118, 'prior_reference = close.shift(1) - ex_distribution'), (126, 'yahoo_close_growth = bars["Adj Close"] / bars["Adj Close"].shift(1)'), (284, 'delayed = equity_weight.shift(lag)')]
+ defs: _open load_bars save_bars market_factors equity_targets trade_at_open simulate metrics print_metrics run_robustness main
+
+##### 810 810_sequential_portfolio_selection_under_lat.py PENDING | sx=0.784 bsx=0.781 lead=+0.003 raw=0.892 | IS sx 0.8239133342008972 OOS sx 0.7626111537156718 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: Learning history begins 2008-01-02. The reported backtest covers 2010-01-04 through 2025-12-31 inclusive.   data_range (from output): 2010-01-04 to 2025-12-31
+SPLIT: IS is 2010-01-04 through 2018-12-31, inclusive. OOS begins with the next session on 2019-01-02 and runs through 2025-12-31. The default model updates online and portfolio state carries across the boundary. The four robustness variants use only the IS data prefix.
+COST: The base simulation models a 2 bps fee plus 3 bps of slippage as a flat 5 bps charge on the absolute notional of every buy and sell. The rebalance solves for affordable positions after friction and deducts the charge from cash. The IS doubled-friction variant applies 10 bps on the same basis.
+LAG: The signal uses the close of the last exchange session of the week. With a one-session lag, the target is executed at the next exchange session's open. Trade notionals are sized from that opening valuation, before the fill-day close is applied.
+SURV: The fixed, ex-post selection of surviving ETFs excludes delisted ETFs and can introduce survivorship and asset-selection bias. The strategy uses the configured tickers throughout.
+PARAMS_TXT: 
+DEFECTS: 
+DEFECTS2: 1) 无独立非作者审查（仅作者 Codex 自审，未经 Gatekeeper 或其他非作者审查） ; 2) 中：固定幸存标的（自审 REVIEW_codex_self.md） ; 3) 中：开盘成交及分配款假设（自审 REVIEW_codex_self.md） ; 4) META lag_ok=True（作者自评，不是 PASS；快照/下载数据无法证明各报价的首次发布时间或后续修订）
+BENCH: benchmark {'sharpe': 0.901, 'sharpe_excess': 0.781, 'cagr': 0.092, 'ann_vol': 0.103}
+CFG2: none
+ sharpe_def(1): [(339, '"sharpe": float(returns.mean() * scale / volatility) if volatility > 0 else None,')]
+ rf(2): [(105, 'symbols = [*config["universe"], config["risk_free_ticker"]]'), (159, 'symbols = [*config["universe"], config["risk_free_ticker"]]')]
+ defs: _open exchange_sessions read_config validate_bars load_symbol load_bars price_relatives rebalance_schedule normalize_relatives log_optimal learn_targets rebalance simulate metrics report_periods run
+
+##### 585 585_the_geometry_of_higher_order_modern_port.py PENDING | sx=0.779 bsx=0.615 lead=+0.164 raw=0.924 | IS sx 0.9467224953809281 OOS sx 0.6510531177208886 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 行情请求区间为 2007-06-01 至 2025-12-31，包含预热期。日志记录的实际回测区间为 2008-07-01 至 2025-12-31，含首末交易日。   data_range (from output): {'start': '2008-07-01', 'end': '2025-12-31', 'is_end': '2016-12-30', 'oos_start': '2017-01-03'}
+SPLIT: 按时间划分。IS 为 2008-07-01 至 2016-12-30，OOS 为 2017-01-03 至 2025-12-31。配置以 2016-12-31 为包含式 IS 截止日。四个稳健性变体只在 IS 运行，官方规格使用固定参数贯穿全期，跨边界延续原仓位和现金，OOS 仍用当时已有的行情滚动估计。
+COST: 默认每边 5 bps 成本加 5 bps 固定滑点，共 10 bps，按模拟开盘买卖名义金额分别计提，初始建仓同样计提。卖出按成交额扣减摩擦后入账，买入按成交额加计摩擦后扣款。滑点以比例扣费建模，模拟成交价取开盘价。IS 双倍摩擦变体为每边 20 bps。
+LAG: 季末交易日收盘 t 用截至该收盘的 252 个日收益估计目标权重，默认在下一交易日开盘成交。首次建仓也用成交前一交易日收盘的信号。
+SURV: 全期使用固定 ETF 池，选自仍存续且具备长历史的基金。README 明示生存者偏差与事后选池风险。
+PARAMS_TXT: 5
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.676, 'sharpe_excess': 0.615, 'cagr': 0.122, 'ann_vol': 0.199}
+CFG2: none
+ today(1): [(120, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(1): [(174, 'index = int(np.argmax(max_weight - target if residual >= 0 else target))')]
+ sharpe_def(1): [(259, '"sharpe": float(returns.mean() / daily_vol * np.sqrt(SESSIONS_PER_YEAR)) if daily_vol > 0 else None,')]
+ rf(3): [(90, 'tickers = sorted({*config["universe"], config["benchmark"], config["risk_free"]})'), (290, 'bill_returns = prices["Close"][config["risk_free"]].pct_change(fill_method=None)'), (325, 'print("LOOKAHEAD_CHECK availability: the model uses only published ETF closes; BIL is evaluation-only.")')]
+ defs: _open load_config validate_prices adjusted_prices optimize_weights signal_targets rebalance_at_open simulate metrics period_metrics main
+
+##### 718 718_an_analytic_solution_for_asset_allocatio.py PENDING | sx=0.769 bsx=0.667 lead=+0.102 raw=0.891 | IS sx 0.8800450229006901 OOS sx 0.6806865008483273 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 计入回测结果的交易日为 2010-01-04 至 2025-12-31，含首尾。预热行情的请求起点为 2008-01-01。   data_range (from output): {'start': '2010-01-04', 'end': '2025-12-31'}
+SPLIT: 样本内 2010-01-04 至 2017-12-29，样本外 2018-01-02 至 2025-12-31。单次连续模拟后按交易日切分，跨界延续持仓。默认策略参数固定，样本外仍按月滚动估计。六个稳健性变体仅使用截至样本内末日的行情。
+COST: 默认每笔买入和卖出均按未计摩擦的开盘成交额计 2 bps 费用和 3 bps 固定滑点。卖出回款扣减 5 bps，买入现金支出增加 5 bps。先卖后买，现金不足时按同一比例缩减买入量。样本内双倍摩擦变体为每边 4 bps 费用和 6 bps 滑点。
+LAG: 每月首个交易日开盘模拟调仓，目标权重根据截至上一交易日 t 收盘的滚动窗口计算。信号与成交相隔一个交易日索引。
+SURV: 使用事后选定且仍存续的固定 ETF 名单，存在标的选择和幸存者偏差。
+PARAMS_TXT: 7
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.774, 'sharpe_excess': 0.667, 'cagr': 0.087, 'ann_vol': 0.116}
+CFG: strategy: '718_ an_analytic_solution_for_asset_allocatio' | universe: [SPY, TLT, GLD, IWM, EEM] | reserve_symbol: BIL | price_start: 2008-01-01 | sample_start: 2010-01-04 | is_end: 2017-12-29 | sample_end: 2025-12-31 | signal_lag_sessions: 1 | horizon_sessions: 21 | annualization_sessions: 252 | lookback_sessions: 252 | risk_aversion: 15.0 | cost_bps: 2.0 | slippage_bps: 3.0 | robustness: |   - {name: lookback_210, lookback_sessions: 210} |   - {name: lookback_294, lookback_sessions: 294} |   - {name: risk_aversion_12, risk_aversion: 12.0} |   - {name: risk_aversion_18, risk_aversion: 18.0} |   - {name: gaussian_utility, distribution: gaussian} |   - {name: double_execution_cost, cost_bps: 4.0, slippage_bps: 6.0} | 
+ today(1): [(97, 'fetched_at = datetime.now(timezone.utc)')]
+ sharpe_def(1): [(258, '"sharpe": float(root_year * returns.mean() / volatility) if volatility > 0 else 0.0,')]
+ rf(1): [(138, '"""Solve the long-only CARA problem with residual exposure available in BIL."""')]
+ shift(1): [(129, 'ex_date_multiplier = 1.0 - divs / closes.shift(1)')]
+ defs: _open get_quotes validate_quotes total_return_prices risky_weights rebalance backtest metrics summarize main
+
+##### 609 609_regime_adaptive_continual_learning_for_p.py PENDING | sx=0.766 bsx=0.608 lead=+0.158 raw=0.901 | IS sx 0.7958717334808668 OOS sx 0.7420689389277382 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 行情请求自 2007-06-01 起用于预热，报告的回测区间为 2013-01-02 至 2025-04-29。   data_range (from output): {'start': '2013-01-02', 'end': '2025-04-29'}
+SPLIT: IS 为 2013-01-02 至 2020-04-30，OOS 为 2020-05-01 至 2025-04-29。默认规格全期连续模拟，跨界保留持仓并继续更新状态先验和收益矩。五个稳健性变体仅运行至 IS 末日。
+COST: 默认每笔买卖单边手续费 5 bps、滑点 5 bps，均按净买卖成交额计提，合计为成交额的 10 bps，含初次建仓。滑点以固定比例从资金扣减，成交金额以开盘价计算。调仓按调仓前开盘组合价值和总买卖额求解扣费后的目标敞口。higher_cost 变体将手续费和滑点各调至 10 bps。
+LAG: 月末最后一个有行情的交易日 t 收盘以当日特征生成目标权重，默认于下一个交易日开盘调仓。原持仓先承担前收盘至成交日开盘的变动，调仓后的持仓随后承担成交日开盘至收盘的变动。
+SURV: 固定使用现今存续的 SPY、TLT、GLD、BIL，存在事后资产选择和基金幸存者偏差。未用当前指数成分股名单回溯选股。
+PARAMS_TXT: 6
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.808, 'sharpe_excess': 0.608, 'cagr': 0.055, 'ann_vol': 0.07}
+CFG: strategy: 609_regime_adaptive_continual_learning_for_p | universe: [SPY, TLT, GLD, BIL] | cash_proxy: BIL | data_start: '2007-06-01' | start: '2013-01-02' | is_end: '2020-04-30' | end: '2025-04-29' | commission_bps: 5 | slippage_bps: 5 | signal_lag_sessions: 1 | macro_lag_calendar_days: 7 | model: |   n_regimes: 3 |   bootstrap_sessions: 1008 |   feature_sessions: 63 |   policy_half_life_sessions: 252 |   gate_half_life_sessions: 63 |   gate_baseline_share: 0.20 |   shrinkage_days: 63 |   covariance_diagonal_weight: 0.20 |   risk_aversion: 6.0 |   max_risky_weight: 0.65 |   seed: 609 | robustness: |   - {name: two_regimes, model: {n_regimes: 2}} |   - {name: four_regimes, model: {n_regimes: 4}} |   - {name: shorter_policy_memory, model: {policy_half_life_sessions: 189}} |   - {name: longer_policy_memory, model: {policy_half_life_sessions: 315}} |   - {name: higher_cost, commission_bps: 10, slippage_bps: 10} | 
+ seed(1): [(240, 'max_iter=250, reg_covar=1e-5, random_state=model["seed"],')]
+ sharpe_def(1): [(390, '"sharpe": float(daily.mean() / daily.std() * annualizer) if daily.std() else 0.0,')]
+ shift(2): [(289, 'realized = opens.div(opens.shift(1)).sub(1).to_numpy()'), (363, 'overnight = opens.div(closes.shift(1)).loc[start:]')]
+ fill(1): [(203, 'daily_macro = macro.reindex(closes.index, method="ffill")')]
+ defs: _open cached_csv download_prices fred_csv quarterly_macro load_inputs market_features policy_weights initialize_gate blend_policies monthly_targets rebalance simulate metrics period_metrics main
+
+##### 667 667_dynamic_factor_analysis_of_price_movemen.py PENDING | sx=0.762 bsx=0.772 lead=-0.010 raw=0.836 | IS sx 0.917511617323318 OOS sx 0.6068085023902632 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 数据区间为 2007-07-02 至 2025-12-31，回测起点前的数据用于预热。实际回测区间为 2010-01-05 至 2025-12-31，含两端。   data_range (from output): {'start': '2010-01-05', 'end': '2025-12-31'}
+SPLIT: 样本内 2010-01-05 至 2019-12-31，样本外 2020-01-02 至 2025-12-31。一次连续回测按日期切分统计，仓位跨界延续。样本外沿用默认配置并继续按尾随窗口拟合。该样本外区间是历史回溯切分。
+COST: 单边交易成本 5 bps，滑点按固定 5 bps 建模，合计 10 bps，均按当次开盘实际成交名义额计提。卖出所得乘以 0.999，买入支出乘以 1.001，现金不足时同比例缩减买入。SPY 基准采用相同费率。
+LAG: 每月首个交易日 t 收盘，以截至 t 的 252 个交易日行业 ETF 总回报拟合并生成目标权重，默认于下一交易日 t+1 开盘成交。拟合失败时，同一开盘时点执行等权目标。
+SURV: 固定使用九只 1998 年发行且在样本期内存续的 Select Sector SPDR ETF，样本始于基金上市后。固定选择这些存续基金存在基金存续及事后选池偏差，行业分类也可能随时间变化。
+PARAMS_TXT: 4
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.844, 'sharpe_excess': 0.772, 'cagr': 0.139, 'ann_vol': 0.172}
+CFG2: none
+ today(1): [(103, 'fetched_at = datetime.now(timezone.utc)')]
+ select(3): [(175, 'selected = np.argsort(-forecast, kind="stable")[:spec["selected_sectors"]]'), (177, 'weights[selected] += spec["tilt_weight"] / len(selected)'), (270, 'if (not 1 <= spec["selected_sectors"] <= len(assets) or')]
+ sharpe_def(1): [(229, '"sharpe": float(returns.mean() * scale / sigma) if sigma > 0.0 else None,')]
+ rf(13): [(219, 'def metrics(daily_results, risk_free):'), (221, 'excess = returns - risk_free.loc[returns.index]'), (239, 'risk_free, targets, config, start, is_end):'), (248, 'outcome = {**metrics(daily, risk_free), "fit_fallbacks": len(fallbacks)}'), (255, 'f"{json.dumps(metrics(daily, risk_free), allow_nan=False)}", flush=True)')]
+ shift(1): [(118, 'overnight = ((opening + distributions) / closing.shift(1)).iloc[1:]')]
+ defs: _open validate_prices load_prices price_relatives fit_forecast monthly_targets rebalance simulate metrics print_robustness main
+
+##### 578 578_are_three_matrices_all_you_need_to_beat.py PENDING | sx=0.761 bsx=0.808 lead=-0.048 raw=0.893 | IS sx 0.9071360770866078 OOS sx 0.43063161268333255 | bench benchmark SPY | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: The configured data request starts on 2008-01-01 for warm-up. The reported backtest runs from 2013-01-02 through 2026-07-31, inclusive.   data_range (from output): {'start': '2013-01-02', 'end': '2026-07-31'}
+SPLIT: IS is 2013-01-02 through 2021-12-31. OOS is 2022-01-03 through 2026-07-31. The official default simulation carries positions across the split, with transition estimates updated monthly using the trailing 36 completed transitions. The five sensitivity variants run only on IS. The script checks exact equality of the default IS-only run and the IS slice of the full default run.
+COST: The default models 3 bps commission and 2 bps flat slippage on the absolute opening notional of each buy and sell. Both charges are reserved during sizing and deducted from cash at the combined 5 bps rate. Fill prices use the quoted open. The IS cost sensitivity uses 6 bps commission and 4 bps slippage. The SPY opening purchase uses the default charge.
+LAG: The strategy forms its signal from data through month-end close t and fills at the next observed trading session’s open under the configured one-session lag. The session index identifies month boundaries. The SPY benchmark is a fixed buy-and-hold allocation entered at the first backtest open.
+SURV: The universe is a fixed set of nine Select Sector SPDR funds launched before the backtest. The design assumes continued availability of those funds, omits later sector funds, and uses a historical vendor snapshot subject to revision. The strategy does not construct a historical stock-constituent universe.
+PARAMS_TXT: 6
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark SPY {'sharpe': 0.905, 'sharpe_excess': 0.808, 'cagr': 0.148, 'ann_vol': 0.168}
+CFG2: none
+ today(1): [(99, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(20): [(160, 'def select_sectors(scores, momentum, distance, previous, model):'), (163, 'selected = list(previous)'), (166, 'while len(selected) < target_count:'), (167, 'remaining = [i for i in ranked if i not in selected]'), (168, 'if selected:')]
+ sharpe_def(1): [(315, '"sharpe": float(returns.mean() * root_year / vol) if vol > 0 else None,')]
+ shift(1): [(117, 'ex_reference = closing.shift(1) - distribution')]
+ defs: _open load_quotes price_factors rank_buckets transition_matrix angular_distances select_sectors target_schedule trade_at_open simulate metrics validate_model main time_limit
+
+##### 692 692_dynamic_cvar_portfolio_construction_with.py PENDING | sx=0.749 bsx=0.790 lead=-0.041 raw=0.835 | IS sx 1.0460344369213315 OOS sx 0.497379843307092 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: Data requested from 2007-10-01 through 2025-12-31 inclusive, with pre-backtest data used for warm-up. The configured backtest start is 2009-01-01. The logged backtest covers 2009-01-02 through 2025-12-31 on actual sessions.   data_range (from output): {'start': '2009-01-02', 'end': '2025-12-31'}
+SPLIT: IS is 2009-01-02 through 2017-12-29. OOS is 2018-01-02 through 2025-12-31. The code splits the continuous default and benchmark paths at the inclusive calendar cutoff of 2017-12-31 and carries positions across the boundary. Sensitivity variants run on data ending at the IS cutoff. The default OOS path uses the fixed configuration and refits PCA on rolling history available through each signal close.
+COST: The default charges 2 bps commission and 3 bps modeled slippage, totaling 5 bps on each simulated buy or sell notional. At the open, the rebalance reserves and deducts this cost on the sum of absolute position-value changes. Slippage is a fixed cash charge. The IS higher-cost variant charges 6 bps commission and 9 bps slippage. The SPY benchmark pays default friction on entry.
+LAG: The monthly signal uses data through the last session close of the previous month. With a one-session lag, its target is executed at the next session's open, which is the first session of the new month.
+SURV: The universe is fixed to the original nine 1998 Select Sector SPDR sector ETFs. The README identifies survivor and fund-family selection bias and explains that the strategy avoids backfilling today's stock constituent list.
+PARAMS_TXT: 12
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.857, 'sharpe_excess': 0.79, 'cagr': 0.147, 'ann_vol': 0.179}
+CFG2: none
+ seed(1): [(170, 'rng = np.random.default_rng([cfg["seed"], signal_date.toordinal()])')]
+ today(1): [(85, 'fetched_at = datetime.now(timezone.utc)')]
+ sharpe_def(1): [(274, '"sharpe": float(returns.mean() / vol * np.sqrt(SESSIONS_PER_YEAR)) if vol > 0 else None,')]
+ rf(11): [(265, 'def metrics(daily_results, risk_free):'), (267, 'excess = returns - risk_free.loc[returns.index]'), (283, 'def summarize(daily_results, risk_free, is_end):'), (286, '"is": metrics(daily_results.loc[in_sample], risk_free),'), (287, '"oos": metrics(daily_results.loc[~in_sample], risk_free),')]
+ shift(1): [(133, 'overnight = (opens + distributions) / closes.shift(1)')]
+ defs: _open price_panel check_prices session_moves forecast_scenarios minimum_cvar monthly_targets rebalance simulate_path metrics summarize trade_friction run_strategy main
+
+##### 546 546_generalizing_markowitz_portfolio_optimiz.py PENDING† | sx=0.749 bsx=0.760 lead=-0.011 raw=0.811 | IS sx 0.8300307223358215 OOS sx 0.7108464254136838 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: Warm-up data requested from 2008-01-01. The configured sample starts on 2010-01-01, and the scored sessions run from 2010-01-04 through 2025-12-31 inclusive. The first simulated fill was at the 2010-01-04 close. data_range (from output): 2010-01-04 to 2025-12-31
+SPLIT: IS sessions are 2010-01-04 through 2017-12-29 and OOS sessions are 2018-01-02 through 2025-12-31. The split uses a calendar cutoff of 2017-12-31 inclusive for IS. The default portfolio and rolling estimation carry through the cutoff with fixed hyperparameters. The seven robustness alternatives run only through the IS cutoff..
+COST: Default cost is 5 bps plus 2 bps of modeled slippage on each side, charged to cash at a combined 7 bps of gross simulated buy and sell notional at the fill-day close. The same rate applies to SPY fills and the XLRE disposal. The IS-only stress case uses 10 bps of cost plus 5 bps of slippage..
+LAG: The target is computed after the last session close of each month using daily returns through that close. With the configured one-session lag, share changes are fixed at that close and filled at the next session's close. For a larger configured lag, share changes are fixed at the close immediately preceding the scheduled fill..
+SURV: The fixed pool consists of four currently surviving sector ETFs. The README identifies survivorship and retrospective selection bias and states that historical candidate lists, ex-ante selection rules and delisting liquidation data are absent. OOS is a retrospective chronological holdout..
+PARAMS_TXT: 8
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.84, 'sharpe_excess': 0.76, 'cagr': 0.126, 'ann_vol': 0.155}
+CFG2: none
+ today(1): [(152, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(4): [(278, 'def simulate_positions(closes, distributions, first, model, fill_for_signal, choose_target, xlf_distribution=N'), (327, 'pending_targets[fill_for_signal[i]] = choose_target(i, position_values / value)'), (348, 'def choose_target(i, reference):'), (353, 'closes, distributions, first, model, fill_for_signal, choose_target, xlf_distribution,')]
+ sharpe_def(1): [(372, '"sharpe": float(returns.mean() / volatility * annualizer) if volatility > 0 else None,')]
+ rf(3): [(408, 'if benchmark != "SPY" or cash_proxy != "BIL":'), (409, 'raise ValueError("Use SPY as the benchmark and BIL as the cash proxy")'), (426, 'print("PRICE_ADJUSTMENT: Yahoo Adj Close for signals and BIL; split-adjusted Close for fills and marks, "')]
+ defs: _open expected_sessions prepare_quotes read_snapshot load_quotes load_price_panels execution_prices budget_solution target_weights size_at_close fill_at_close simulate_positions simulate metrics period_metrics print_metrics minimum_fill_cash_fraction main
+
+##### 818 818_generalized_exponentiated_gradient_algor.py PENDING | sx=0.744 bsx=0.696 lead=+0.048 raw=0.850 | IS sx 0.6998275782589456 OOS sx 0.8748136173740083 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 官方运行的首末交易日为 2019-01-02 至 2026-10-30，含首尾。行情额外保留样本开始前一个交易日，供首日计算隔夜相对价。出处。   data_range (from output): {'start': '2019-01-02', 'end': '2026-10-30'}
+SPLIT: 样本内为 2019-01-02 至 2024-12-31，样本外为 2025-01-02 至 2026-10-30。五组敏感性变体仅运行于样本内。默认规格连续运行全期，持仓、现金和信号队列跨分界延续，完成后按日期切分。出处。
+COST: 默认模拟每笔买入或卖出按成交金额收取 2 bps 手续费和 3 bps 固定滑点，每边合计 5 bps。滑点作为比例成本入账，买入金额乘以 1+费率，卖出回款乘以 1−费率，开盘目标规模按该现金约束求解。信号的换手惩罚也使用合计费率。样本内三倍成本变体为 6 bps 手续费和 9 bps 滑点。出处。
+LAG: 第 t 个交易日收盘后，使用当日收盘时已经形成的相对价和漂移权重计算目标权重。lag_sessions=1，目标在下一交易日开盘模拟成交，交易金额用当时的开盘持仓市值、现金、目标权重和费率求解。当日收盘用于成交后计价及生成后续信号。首日开盘以初始等权目标建仓。出处。
+SURV: 全期使用配置给定的固定 11 只行业 ETF。README 说明资产池和样本起点按现有行业及基金的共同历史选定，因此存在基金存续和行业分类回溯的选择偏差。出处。
+PARAMS_TXT: 
+DEFECTS: 
+DEFECTS2: 1) 无独立非作者审查（仅作者 Codex 自审，未经 Gatekeeper 或其他非作者审查） ; 2) META lag_ok=True（作者自评，不是 PASS；快照/下载数据无法证明各报价的首次发布时间或后续修订）
+BENCH: benchmark {'sharpe': 0.842, 'sharpe_excess': 0.696, 'cagr': 0.146, 'ann_vol': 0.181}
+CFG2: none
+ sharpe_def(1): [(254, '"sharpe": float(np.sqrt(TRADING_DAYS) * returns.mean() / daily_vol) if daily_vol > 0 else None,')]
+ rf(11): [(244, 'def metrics(daily_results, risk_free):'), (246, 'excess = returns - risk_free.loc[returns.index]'), (267, 'cash_proxy = config["risk_free_ticker"]'), (281, 'risk_free = overnight[cash_proxy] * intraday[cash_proxy] - 1'), (282, 'risk_free.iloc[0] = intraday[cash_proxy].iloc[0] - 1')]
+ shift(1): [(143, 'prior_base = (close_prices.shift(1) - distributions).iloc[1:]')]
+ defs: _open validate_parameters validate_prices load_prices price_relatives egab_target fill_at_open simulate metrics main
+
+##### 623 623_dynamic_causal_portfolio_choice_hedging.py PENDING | sx=0.740 bsx=0.564 lead=+0.176 raw=0.864 | IS sx 0.523525007622871 OOS sx 0.9440078451523798 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 2011-01-03 through 2025-12-31, inclusive, as reported for the simulated sessions. The requested warm-up begins 2009-01-01.   data_range (from output): {'start': '2011-01-03', 'end': '2025-12-31'}
+SPLIT: IS 2011-01-03 through 2018-12-31; OOS 2019-01-02 through 2025-12-31. This is a retrospective reporting split of one continuous default simulation. Positions carry over at the boundary and fixed hyperparameters are used with rolling estimates. The six robustness variants run on inputs truncated at the IS cutoff.
+COST: Default one-way commission is 3 bps and modelled slippage is 5 bps, for 8 bps on the absolute opening notional of each buy or sell. Both are deducted as cash costs in the opening budget, with fills priced at the open. One IS robustness variant uses 6 bps commission and 10 bps slippage.
+LAG: At each month-end signal close t, the target uses data through that close. The simulated fill is at the open of the next trading session, which is the first trading session of the new month. The default lag is one trading session.
+SURV: The six allocated ETFs are a fixed, retrospectively chosen universe of funds that still existed when documented. The README identifies survivorship bias and hindsight in universe selection.
+PARAMS_TXT: 7
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.692, 'sharpe_excess': 0.564, 'cagr': 0.068, 'ann_vol': 0.103}
+CFG2: none
+ today(1): [(71, 'fetched_at = datetime.now(timezone.utc)')]
+ select(1): [(353, 'print("ROBUSTNESS (IS only; no parameter selection)")')]
+ sharpe_def(1): [(299, '"sharpe": float(root_year * returns.mean() / return_std) if return_std else None,')]
+ shift(3): [(107, 'split_gap = (prices["Open"] / prices["Close"].shift(1) - 1)[split]'), (120, 'return (close + market["Distribution"]) / close.shift(1) - 1'), (129, 'prior_state = state.shift(1)')]
+ defs: _open read_prices load_market close_total_returns make_features estimate_geometry mean_variance allocate build_targets opening_fill simulate metrics period_metrics validate_trial main
+
+##### 547 547_generalizing_markowitz_portfolio_optimiz.py PENDING† | sx=0.740 bsx=0.679 lead=+0.061 raw=0.808 | IS sx 0.831382931691637 OOS sx 0.6895274921207587 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: Backtest sessions 2010-01-04 through 2025-12-31 inclusive. Price history is requested from 2008-01-01, with 2008-01-02 documented as the first price session and pre-backtest history used for estimation. data_range (from output): {'start': '2010-01-04', 'end': '2025-12-31'}
+SPLIT: IS 2010-01-04 through 2017-12-29, OOS 2018-01-02 through 2025-12-31, all endpoints inclusive. The retrospective time split slices a single continuous simulation, carrying portfolio state and rolling estimation into OOS. The README records no contemporaneous strategy freeze.
+COST: Base costs are 2 bps and slippage is modeled as a flat 3 bps. The simulation deducts 5 bps in cash on the sum of buy and sell notionals at the fill close, including initial entry. The same rate is used to estimate proceeds and purchase costs at sizing. The IS friction stress case uses 4 bps cost and 6 bps slippage.
+LAG: The first backtest session and subsequent first sessions of each month are signal dates. A target computed using data through close t is sized at close t and filled at close t+1 under the default one-session lag. With a larger lag L, quantities are fixed at close t+L-1 and filled at close t+L.
+SURV: The strategy retrospectively uses a fixed list of four surviving sector ETFs. The README documents missing historical candidate lists, exited funds and liquidation returns, and identifies survivorship and hindsight selection bias. The equal-weight benchmark uses the same universe.
+PARAMS_TXT: 6
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.75, 'sharpe_excess': 0.679, 'cagr': 0.123, 'ann_vol': 0.175}
+CFG2: none
+ today(1): [(114, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(1): [(362, 'print("ROBUSTNESS (IS only, no parameter selection)")')]
+ sharpe_def(1): [(277, '"sharpe": float(returns.mean() / volatility * annual_scale) if volatility > 0 else None,')]
+ rf(13): [(266, 'def metrics(daily_results, risk_free_returns):'), (268, 'excess = returns - risk_free_returns.loc[returns.index]'), (313, 'risk_free_ticker = settings["risk_free_ticker"]'), (314, 'tickers = [*universe, risk_free_ticker]'), (327, 'risk_free_returns = prices[risk_free_ticker].pct_change(fill_method=None)')]
+ defs: _open nyse_sessions validate_price_panel adjusted_closes optimal_weights size_rebalance fill_rebalance simulate metrics robustness_cases main time_limit_reached
+
+##### 719 719_an_analytic_solution_for_asset_allocatio.py PENDING | sx=0.731 bsx=0.768 lead=-0.037 raw=0.858 | IS sx 0.6153502331404792 OOS sx 0.8490829982151086 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 实际预热数据始于 2009-01-02，配置的取数起点为 2009-01-01。实际评估期为 2011-01-03 至 2025-12-31（含首尾）。   data_range (from output): {'start': '2011-01-03', 'end': '2025-12-31', 'warmup_start': '2009-01-02', 'is_end': '2018-12-31', 'oos_start': '2019-01-02'}
+SPLIT: IS 为 2011-01-03 至 2018-12-31，OOS 为 2019-01-02 至 2025-12-31，均含首尾。正式配置连续模拟后按日期切分，OOS 承接 IS 的仓位，继续使用截至各信号日的滚动窗口。敏感性变体只运行于 IS 行情切片，正式配置预先指定。
+COST: 每笔买卖按单边 5 bps 成本及 5 bps 固定滑点建模，合计 10 bps。按各标的开盘成交名义金额的绝对值计费并汇总，在开盘资金方程中扣除，仓位用扣费后资金计算，成交价格仍取开盘价。SPY 基准首次买入按同一费率。IS 三倍费率变体将两项各提高至 15 bps。
+LAG: 在月末最后一个交易日 t 的收盘后，以截至 t（含）的收盘总收益估计目标权重，按配置滞后 1 个交易日，于 t+1 开盘按开盘价模拟成交。首笔信号为 2010-12-31 收盘，成交为 2011-01-03 开盘。
+SURV: 使用固定名单。README 说明名单事后选自仍有完整历史的基金，存在存续偏差和选择偏差。
+PARAMS_TXT: 7
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.845, 'sharpe_excess': 0.768, 'cagr': 0.139, 'ann_vol': 0.172}
+CFG2: none
+ today(1): [(93, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ sharpe_def(1): [(269, '"sharpe": float(returns.mean() / volatility * np.sqrt(annualization)) if volatility else None,')]
+ defs: _open load_prices total_return_prices risky_weights fill_at_open simulate metrics robustness_cases main
+
+##### 807 807_rethinking_portfolio_risk_forecasting_vo.py PENDING | sx=0.727 bsx=0.801 lead=-0.074 raw=0.826 | IS sx 0.8900958452507691 OOS sx 0.6569720538656607 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 行情请求从 2007-06-01 开始用于预热，回测交易日为 2013-01-02 至 2025-12-31。   data_range (from output): 2013-01-02 to 2025-12-31
+SPLIT: IS 为 2013-01-02 至 2018-12-31，OOS 为 2019-01-02 至 2025-12-31。默认配置沿用同一条模拟持仓路径，在 OOS 继续按月滚动重拟合。五个替代方案仅运行 IS。
+COST: 每边收取 2 bps 交易成本和 3 bps 固定滑点，两者合计按每笔买入或卖出的成交金额扣除 5 bps。卖出所得扣费后入账，买入从现金支付成交金额和费用，现金不足时按比例缩减买入。滑点通过费用建模，模拟成交价沿用当日开盘价。SPY 基准使用同一费率。
+LAG: 每月第一个交易日调仓。用前一交易日 t 收盘后可得的数据生成目标权重，在下一交易日 t+1 开盘成交并以该开盘价确定数量。
+SURV: 固定使用 README 所述在样本开始前已上市的九只行业 ETF。行业指数成分随时间变化。固定基金名单仍存在事后选取该基金系列和基金存续偏差。
+PARAMS_TXT: 
+DEFECTS: 
+DEFECTS2: 1) 无独立非作者审查（仅作者 Codex 自审，未经 Gatekeeper 或其他非作者审查） ; 2) 中：固定协整秩缺乏样本支持（自审 REVIEW_codex_self.md） ; 3) 中：样本外属于回溯划分（自审 REVIEW_codex_self.md） ; 4) 中：除权回报依赖数据商口径（自审 REVIEW_codex_self.md） ; 5) META lag_ok=True（作者自评，不是 PASS；快照/下载数据无法证明各报价的首次发布时间或后续修订）
+BENCH: benchmark {'sharpe': 0.892, 'sharpe_excess': 0.801, 'cagr': 0.146, 'ann_vol': 0.169}
+CFG2: none
+ sharpe_def(1): [(217, '"sharpe": float(returns.mean() * annualize / stdev) if stdev > 0 else None,')]
+ rf(11): [(204, 'def metrics(daily, risk_free):'), (208, 'excess = returns - risk_free.loc[returns.index]'), (227, 'def run_robustness(log_returns, opens, closes, references, risk_free, start, config, fee_rate):'), (242, 'print(f"  {parameter}={value} " + json.dumps(metrics(daily, risk_free), allow_nan=False))'), (262, 'market, risk_free_symbol = config["market_proxy"], config["risk_free_symbol"]')]
+ shift(1): [(288, 'references = closes.shift(1) - distributions')]
+ defs: _open load_prices trace_rank forecast_volatility monthly_targets rebalance_at_open simulate metrics run_robustness print_diagnostics main
+
+##### 716 716_behavioral_probability_weighting_and_por.py PENDING | sx=0.718 bsx=0.721 lead=-0.003 raw=0.821 | IS sx 1.3009199350230785 OOS sx 0.45924349847232443 | bench benchmark DIA | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: Backtest: 2012-01-03 through 2025-12-31, inclusive. The daily data request starts on 2007-06-01 for warm-up. Each signal uses a 1,008-session rolling window.   data_range (from output): ['2012-01-03', '2025-12-31']
+SPLIT: IS: 2012-01-03 through 2017-12-29. OOS: 2018-01-02 through 2025-12-31. This is a retrospective chronological holdout. The default strategy carries its portfolio across the split and keeps updating its monthly targets from trailing data under the same settings. All six current robustness variants run only on IS.
+COST: Default per-side charges are 2 bps of fees plus 3 bps of modeled fixed slippage, totaling 5 bps on the sum of absolute buy and sell notionals at each opening rebalance, including initial entry. The simulator deducts the charge from cash and sizes the target to fit the opening budget. Slippage is implemented as a cash charge at the quoted open. DIA pays the same rate on its initial buy. The IS cost stress test triples the combined rate to 15 bps per side.
+LAG: For the initial entry and each later first trading session of the month, the configured one-session lag takes the signal window through session t's close and fills at the next trading session's open, t+1. The code requires at least one session of lag.
+SURV: The README identifies the universe as the nine original Select Sector SPDR ETFs, launched before warm-up and held fixed across the study. This avoids retrospectively applying today's DJIA membership. Issuer and US large-cap selection bias remain. Later-launched and liquidated funds fall outside the universe, and sector reclassifications can change exposures.
+PARAMS_TXT: 14
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark DIA {'sharpe': 0.809, 'sharpe_excess': 0.721, 'cagr': 0.125, 'ann_vol': 0.162}
+CFG: strategy: 716_behavioral_probability_weighting_and_por | universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY] | benchmark: DIA | risk_free: BIL |  | data_start: '2007-06-01' | start: '2012-01-03' | is_end: '2017-12-29' | end: '2025-12-31' | lag_sessions: 1 | cost_bps: 2.0 | slippage_bps: 3.0 |  | model: |   lookback_sessions: 1008 |   confidence: 0.99 |   distortion_blend: 0.50 |   tail_penalty: 0.25 |   max_weight: 0.35 |  | # Seven fixed-Prelec trials preceded discovery of the overlapping strategy 713. | prior_trials: 7 | robustness: |   - {name: distortion_blend_0.35, distortion_blend: 0.35} |   - {name: distortion_blend_0.65, distortion_blend: 0.65} |   - {name: tail_penalty_0.20, tail_penalty: 0.20} |   - {name: tail_penalty_0.30, tail_penalty: 0.30} |   - {name: uniform_scenario_probabilities, distortion_blend: 0.0} |   - {name: triple_execution_costs, execution_cost_multiplier: 3.0} | 
+ today(1): [(90, 'fetched_at = datetime.now(timezone.utc)')]
+ select(5): [(170, '# Exponential tail rates give finite integration bounds. The grid is denser near the center.'), (175, 'grid = center + spread * np.sinh(np.linspace('), (180, 'cdf = cumulative_trapezoid(norminvgauss.pdf(grid, *params), grid, initial=0.0)'), (188, 'quantiles = np.interp(empirical_levels, anchor_cdf, grid)'), (189, 'distorted_levels = np.interp(quantiles, grid, pilot_cdf)')]
+ sharpe_def(1): [(310, '"sharpe": float(returns.mean() * annual_scale / volatility) if volatility > 0.0 else None,')]
+ rf(12): [(299, 'def metrics(daily_results, risk_free):'), (302, 'excess = returns - risk_free.loc[returns.index]'), (320, 'def period_metrics(daily_results, risk_free, is_end):'), (322, '"is": metrics(daily_results.loc[:is_end], risk_free),'), (323, '"oos": metrics(daily_results.loc[daily_results.index > is_end], risk_free),')]
+ shift(1): [(131, 'previous_closes = closes.shift(1)')]
+ defs: _open load_prices load_market nig_parameters fit_nig implied_probabilities solve_weights strategy_targets fill_at_open simulate metrics period_metrics validate_model main
+
+##### 656 656_risk_budgeting_portfolios_from_simulatio.py PENDING | sx=0.706 bsx=0.630 lead=+0.076 raw=0.847 | IS sx 0.7454790352761943 OOS sx 0.6894814854563328 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: Market data including warm-up spans 2007-06-01 through 2025-12-31. The reported backtest spans 2010-01-04 through 2025-12-31. Dates are inclusive.   data_range (from output): {'start': '2010-01-04', 'end': '2025-12-31'}
+SPLIT: IS 2010-01-04 through 2018-12-31; OOS 2019-01-02 through 2025-12-31. The main backtest runs continuously across the split, carrying positions and cash forward. The main specification is fixed in config.yaml, and the five robustness variants run on the IS prefix only. OOS is a historical holdout.
+COST: The main model applies 2 bps fees plus 3 bps modeled slippage per buy or sell leg, including initial entry. Both are charged on the opening trade notional as a combined cash-flow adjustment: buys consume 1.0005 times notional and sells realize 0.9995 times notional. The IS higher-friction variant uses 6 bps fees plus 9 bps slippage per leg.
+LAG: The signal uses returns through the last trading session's close each month. Configured lag is one trading session, so the target is sized and filled at the next session's open.
+SURV: The fixed ETF universe was selected retrospectively. It excludes liquidated funds and historical alternatives, so the sample is subject to survivorship and selection bias.
+PARAMS_TXT: 6
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.743, 'sharpe_excess': 0.63, 'cagr': 0.078, 'ann_vol': 0.109}
+CFG: strategy: 656_risk_budgeting_portfolios_from_simulatio | universe: [SPY, IWM, EFA, TLT, DBC, GLD] | risk_free: BIL | data_start: '2007-06-01' | start: '2010-01-04' | is_end: '2018-12-31' | end: '2025-12-31' | signal_lag_sessions: 1 | seed: 656234 |  | model: |   lookback_sessions: 500 |   horizon_sessions: 5 |   confidence: 0.95 |   scenarios: 1000 |   cost_bps: 2 |   slippage_bps: 3 |  | robustness: |   shorter_window: {lookback_sessions: 400} |   longer_window: {lookback_sessions: 600} |   lower_confidence: {confidence: 0.925} |   higher_confidence: {confidence: 0.975} |   higher_friction: {cost_bps: 6, slippage_bps: 9} | 
+ seed(2): [(174, 'rng = np.random.default_rng(np.random.SeedSequence([seed, close_date.toordinal()]))'), (333, 'lag, seed = config["signal_lag_sessions"], config["seed"]')]
+ today(1): [(129, 'fetched_at = datetime.now(UTC).isoformat(timespec="seconds")')]
+ sharpe_def(1): [(310, '"sharpe": sharpe(returns),')]
+ rf(13): [(302, 'def metrics(daily_results, risk_free):'), (311, '"sharpe_excess": sharpe(returns - risk_free.loc[returns.index]),'), (319, 'def period_metrics(daily_results, risk_free, is_end):'), (322, '"is": metrics(daily_results.loc[in_sample], risk_free),'), (323, '"oos": metrics(daily_results.loc[~in_sample], risk_free),')]
+ defs: _open exchange_sessions fetch_prices market_data validate_prices price_factors schedule_rebalances bootstrap_losses tail_cut risk_weights target_weights fill_at_open simulate sharpe metrics period_metrics main stop_at_deadline
+
+##### 544 544_special_markowitz_thermodynamic_formalis.py PENDING† | sx=0.694 bsx=0.730 lead=-0.037 raw=0.764 | IS sx 0.7882445812875665 OOS sx 0.6028455376299575 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: Price panel from 2007-08-01 through 2025-12-31, with the initial history used for warm-up. Reported backtest sessions run from 2009-01-02 through 2025-12-31 inclusive. data_range (from output): {'start': '2009-01-02', 'end': '2025-12-31'}
+SPLIT: Chronological split at 2017-12-31 inclusive for IS. Realized sessions are 2009-01-02 to 2017-12-29 for IS and 2018-01-02 to 2025-12-31 for OOS. The official simulation runs continuously across the boundary and carries shares and cash into OOS. Five robustness variants run only on IS and do not select the official model. This is a retrospective historical split. The date on which parameters were locked relative to first OOS inspection is undocumented.
+COST: Cost of 2 bps plus modeled slippage of 3 bps. At each fill, 5 bps of the sum of absolute buy and sell notionals at that session's adjusted close is debited from cash. The same rates apply to the strategy and equal-weight benchmark.
+LAG: The default signal uses returns through the last trading close of the month, t. Share changes are fixed at t and filled at the next trading session's close, t+1. With a longer configured lag, the signal still uses the month-end close and share changes are fixed at the close immediately before the fill.
+SURV: Fixed basket of nine surviving Select Sector SPDR funds, attributed in the README to a January 2007 exchange filing. Later launches such as XLRE and XLC are outside the basket. Missing quotes stop the run. A point-in-time fund universe and delisting liquidation data are unavailable, so fund-level survivorship bias is unquantified.
+PARAMS_TXT: 6
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.803, 'sharpe_excess': 0.73, 'cagr': 0.126, 'ann_vol': 0.165}
+CFG: strategy: 544_special_markowitz_thermodynamic_formalis | # Nine Select Sector SPDR ETFs in the Philadelphia Stock Exchange's January 2007 filing. | universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY] | risk_free: BIL | data_start: '2007-08-01' | backtest_start: '2009-01-01' | is_end: '2017-12-31' | end: '2025-12-31' |  | # Month-end close signal. A one-session lag fills at the next close. | # The strategy and benchmark lock share changes using the close before each fill. | execution_lag_sessions: 1 | # Both portfolios reserve 5% of prior-close value when sizing shares. | # At the fill close, settle fixed quantities and fees together. Stop on a cash shortfall. | # The residual can differ from 5% at execution and earns zero interest. | cash_buffer_fraction: 0.05 | # Both rates apply to the gross buy and sell amounts. | cost_bps: 2.0 | slippage_bps: 3.0 |  | model: |   lookback_sessions: 252 |   reference_diagonal_weight: 0.75 |   bulk_persistence: 0.25 |   risk_aversion: 4.0 |   max_weight: 0.35 |  | # These overrides run through is_end only and do not select the main model. | robustness: |   shorter_lookback: {lookback_sessions: 210} |   longer_lookback: {lookback_sessions: 294} |   lower_bulk_persistence: {bulk_persistence: 0.15} |   higher_bulk_persistence: {bulk_persistence: 0.35} |   empirical_moments: {bulk_persistence: 1.0} | 
+ today(1): [(146, 'fetched_at = datetime.now(UTC).isoformat(timespec="seconds")')]
+ sharpe_def(1): [(320, '"sharpe": sharpe(daily),')]
+ rf(14): [(299, 'def metrics(daily_results, risk_free):'), (305, 'excess = daily - risk_free.loc[daily_results.index].to_numpy()'), (307, 'raise ValueError("Every observation needs finite strategy and BIL returns")'), (329, 'def period_metrics(daily_results, risk_free, is_end):'), (331, '"is": metrics(daily_results.loc[daily_results.index <= is_end], risk_free),')]
+ defs: _open nyse_sessions validate_prices load_prices regularized_moments target_weights execution_schedule size_position_changes settle_position_changes simulate metrics period_metrics main stop_on_timeout
+
+##### 673 673_a_new_behavioral_model_for_portfolio_sel.py PENDING | sx=0.683 bsx=0.718 lead=-0.035 raw=0.739 | IS sx 0.7827328813893402 OOS sx 0.6498297399551629 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 请求行情区间为 2008-01-01 至 2025-12-31，前段用于热身。日志所载实际回测区间为 2010-01-04 至 2025-12-31。   data_range (from output): ['2010-01-04', '2025-12-31']
+SPLIT: 配置分界为 2018-01-01。IS 为 2010-01-04 至 2017-12-29，OOS 为 2018-01-02 至 2025-12-31。正式规格连续模拟，OOS 承接仓位、现金及调仓节奏；五个备选规格只使用 IS 数据。
+COST: 正式策略和等权基准均对每笔买入及卖出名义额计单边手续费 3 bps、滑点 2 bps。两项合计 5 bps，在开盘调仓预算中按买卖绝对名义额之和扣减现金。滑点以固定扣费建模，模拟成交价格保持开盘价。另有一项仅限 IS 的 9 bps 手续费加 6 bps 滑点压力测试。
+LAG: 每 20 个交易日调仓，目标权重使用截至 t 日收盘的 500 个日收益情景，默认在下一交易日开盘成交。日志首个信号为 2009-12-31 收盘，首个成交为 2010-01-04 开盘。
+SURV: 固定池为九只在热身期前已上市的美国行业 ETF，仍有事后选池及幸存者偏差，样本范围不覆盖已清盘基金。行业成分及定义可变化，ETF 行情反映基金当时的组合。
+PARAMS_TXT: 6
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.793, 'sharpe_excess': 0.718, 'cagr': 0.125, 'ann_vol': 0.166}
+CFG2: none
+ today(1): [(111, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(3): [(196, 'best_value = objective(best)[0]'), (211, 'if candidate_value < best_value - 1e-12:'), (212, 'best, best_value = candidate, candidate_value')]
+ sharpe_def(1): [(285, '"sharpe": float(annualizer * returns.mean() / volatility) if volatility > 0 else None,')]
+ rf(4): [(309, 'proxy_symbol = cfg["risk_free_proxy"]'), (312, 'raise ValueError("Expected distinct assets and one separate BIL return proxy")'), (313, 'if cfg["benchmark"] != "equal_weight_sectors" or proxy_symbol != "BIL":'), (314, 'raise ValueError("This experiment supports an equal-weight benchmark and BIL proxy")')]
+ shift(1): [(154, 'return (opens + distributions) / closes.shift(), closes / opens')]
+ defs: _open load_bars price_factors hfhe_score_and_gradient optimize_weights scheduled_weights execute_at_open simulate summarize period_metrics main abort_on_timeout
+
+##### 588 588_signed_network_models_for_portfolio_opti.py PENDING | sx=0.683 bsx=0.790 lead=-0.107 raw=0.755 | IS sx 0.8882801451284964 OOS sx 0.5181620726273266 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 实际回测区间为 2009-01-02 至 2025-12-31（含首尾）。行情请求从 2007-07-01 开始，回测前行情用于信号窗口预热。   data_range (from output): {'start': '2009-01-02', 'end': '2025-12-31'}
+SPLIT: 按 2017-01-01 做历史时间切分。IS 为 2009–2016 年，OOS 为 2017–2025 年。正式策略跨分界日延续同一组合路径，年度窗口可向前引用分界日前数据。六组预设稳健性情景只使用 IS 行情。
+COST: 基准设定每边成本 5 bps、滑点 5 bps，合计按每笔买卖成交额计 10 bps。滑点按固定基点计入摩擦，卖出净收入乘 1−摩擦，买入总支出乘 1+摩擦，并按扣费后可用现金同比缩减买入。样本内双倍摩擦情景为每边合计 20 bps。
+LAG: 在每年最后一个交易日收盘后，以截至该收盘（含当日）的收益窗口计算目标权重。配置滞后 1 个交易日，按次年首个交易日开盘成交。
+SURV: 固定使用文档所述的 1998 年首批九只 Select Sector SPDR，名单早于回测起点。行业 ETF 的成分和分类曾调整，后续成立的行业 ETF 未纳入，样本依赖 Yahoo 的历史覆盖。
+PARAMS_TXT: 7
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.857, 'sharpe_excess': 0.79, 'cagr': 0.147, 'ann_vol': 0.179}
+CFG2: none
+ today(1): [(81, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(2): [(135, 'def selection_scores(window):'), (175, 'subset = np.argsort(-selection_scores(window), kind="stable")[:parameters.subset_size]')]
+ sharpe_def(1): [(233, '"sharpe": float(annualizer * returns.mean() / volatility) if volatility > 0 else None,')]
+ rf(14): [(221, 'def summarize(daily_results, risk_free):'), (225, 'excess = returns - risk_free.loc[returns.index]'), (242, 'def periods(daily_results, risk_free, oos_start):'), (244, '"is": summarize(daily_results.loc[daily_results.index < oos_start], risk_free),'), (245, '"oos": summarize(daily_results.loc[daily_results.index >= oos_start], risk_free),')]
+ shift(1): [(120, 'ex_date_base = prices["Close"].shift(1) - prices["Distribution"]')]
+ fill(1): [(87, 'distributions = distributions + raw["Capital Gains"].reindex(columns=tickers).fillna(0.0)')]
+ defs: _open load_prices validate_prices gross_price_moves year_end_signals selection_scores minimum_variance build_targets rebalance simulate summarize periods main
+
+##### 339 339_dancing_dynamic_rebalancing_mechanism.py PENDING† | sx=0.673 bsx=0.667 lead=+0.006 raw=0.854 | IS sx None OOS sx None | bench benchmark monthly_equal_weight | bIS None bOOS None
+AUTHOR: Codex; non-author review: PASS; publication gate: Codex.
+SAMPLE: 价格请求从 2008-10-01 开始，供波动率预热。配置的初始训练期为 2010-01-01 至 2014-12-31。评估原定截至 2026-11-25，程序按纽约时间 16:00 截断价格请求上限。本次日志记录的实际评估区间为 2015-01-02 至 2026-11-24。 data_range (from output): 2015-01-02 to 2026-11-25
+SPLIT: 配置的 IS 为 2015-01-01 至 2019-12-31，OOS 为 2020-01-01 至 2026-11-25。日志中的实际交易日区间分别为 2015-01-02 至 2019-12-31、2020-01-02 至 2026-11-24。每年首次开盘前用截至上一交易日收盘的扩展窗口重新拟合，较早的 OOS 数据可进入后续年份的训练，持仓跨年及跨 IS/OOS 边界连续。
+COST: 每笔买入和卖出各按成交金额收取 5 bps，从组合净值扣除。首次建仓投入开盘现金的 1/(1+0.0005)，其余用于买入费用。再平衡按买卖金额绝对值之和计费，迭代求解扣费后恰好达到目标权重的持仓。开盘滑点未建模，成交采用调整后开盘价。
+LAG: 交易日 t 收盘形成 Q 策略及漂移阈值信号，最早在下一交易日开盘成交。隔夜收益归原持仓，开盘至收盘收益归开盘操作后的持仓。月度基准按日历在月首交易日开盘调整。评估首日统一按预设等权目标从现金开盘建仓。
+SURV: 使用固定的六只美国上市 ETF，缺失或无效的开收盘价会触发报错。未构建逐时点基金池，事后选择存续基金仍可能产生选择和存续偏差。
+PARAMS_TXT: 1
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark monthly_equal_weight {'sharpe': 0.847, 'cagr': 0.096, 'ann_vol': 0.116}
+BENCH: benchmark drift_threshold {'sharpe': 0.863, 'cagr': 0.099, 'ann_vol': 0.117}
+CFG2: none
+ seed(1): [(173, 'rng = np.random.default_rng(settings["seed"])')]
+ today(1): [(308, 'now = datetime.now(ZoneInfo("America/New_York"))')]
+ select(2): [(182, 'action = q_values[state].argmax()'), (217, 'q_values[state].argmax(),')]
+ sharpe_def(2): [(241, '"sharpe": returns.mean() * annualizer / volatility if volatility > 0 else np.nan,'), (272, '"cagr": "CAGR", "ann_vol": "Ann. vol.", "sharpe": "Sharpe",')]
+ shift(2): [(110, 'prior_median = volatility.shift(1).rolling(median_window).median()'), (114, '(opens / closes.shift(1)).to_numpy(),')]
+ defs: _open load_prices fund_portfolio trade_to_target advance fit_policy evaluate metrics report main
+
+##### 480 480_topological_risk_parity.py PENDING† | sx=0.673 bsx=0.678 lead=-0.004 raw=0.810 | IS sx 0.6282114916788882 OOS sx 0.8408979888400333 | bench benchmark | bIS None bOOS None
+AUTHOR: Codex; review before entry: Codex self-review (not an independent review); publication gate: Codex.
+SAMPLE: 回测为 2019-01-02 至 2025-12-31，含首尾交易日。行情自 2018-06-20 起用于预热。 data_range (from output): {'start': '2019-01-02', 'end': '2025-12-31'}
+SPLIT: IS 为 2019-01-02 至 2022-12-30（配置分界日为 2022-12-31，代码归入 IS 的是分界日及以前的交易日）。OOS 为 2023-01-03 至 2025-12-31，承接 IS 期末份额和现金。回看窗口按扣除成本和滑点后的 IS 相对 BIL 超额夏普选定，同分取短窗口。日志选中 63 个交易日，完整样本回放和 OOS 均使用该窗口。OOS 是回顾性留出。
+COST: 每笔模拟买卖收取 5 bps 成本和 3 bps 固定滑点，合计 8 bps，含首次建仓。结算以各标的成交份额变动绝对值乘以成交日复权收盘价，再将合计成交额乘以费率从现金扣除。
+LAG: 每月首个交易日 t 收盘，用截至该收盘的 ETF 日收益生成目标权重。配置延后一交易日，于 t+1 收盘按该日复权收盘价模拟成交。原仓承担截至 t+1 收盘的价格变动，新仓承担此后的收盘到收盘收益。
+SURV: 事后固定 11 只现存 ETF，并要求整个数据区间报价完整有效。README 记载这 11 只基金已列于 2018 年信托报告，最晚上市的 XLC 于 2018-06-19 挂牌。结果以固定清单为条件，未建模挂牌、清盘、退出或替换，也未重建历史行业成分。
+PARAMS_TXT: 2
+DEFECTS: 
+DEFECTS2: 
+BENCH: benchmark {'sharpe': 0.82, 'sharpe_excess': 0.678, 'cagr': 0.138, 'ann_vol': 0.177}
+CFG: strategy: 480_topological_risk_parity | universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY] | risk_free_ticker: BIL |  | data_start: 2018-06-20 | start: 2019-01-02 | is_end: 2022-12-31 | end: 2025-12-31 |  | correlation_lookback_candidates: [63, 126] | propagation_rho: 1.0 | # Signal on the first session's close each month. Fill one session later at the close. | execution_lag_sessions: 1 | # Use 95% of prior-close value to fix quantities. Reserve 5% before fees and price moves. | # The fill uses these same quantities. A cash shortfall stops the simulation. | cash_buffer_fraction: 0.05 | cost_bps: 5.0 | slippage_bps: 3.0 | 
+ today(1): [(112, 'fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")')]
+ select(2): [(139, 'root = int(adjacency.getnnz(axis=1).argmax())'), (299, 'chosen = max(windows, key=lambda days: (scores[days] if scores[days] is not None else -np.inf, -days))')]
+ sharpe_def(1): [(242, '"sharpe": float(annualizer * returns.mean() / daily_vol) if daily_vol > 0 else None,')]
+ rf(14): [(232, 'def metrics(daily_results, risk_free):'), (234, 'excess = returns - risk_free.loc[daily_results.index].to_numpy()'), (251, 'def period_metrics(daily_results, risk_free, is_end):'), (254, '"is": metrics(daily_results.loc[in_sample], risk_free),'), (255, '"oos": metrics(daily_results.loc[~in_sample], risk_free),')]
+ defs: _open exchange_sessions check_prices load_prices trp_weights rebalance_dates strategy_targets rebalance_values plan_rebalance settle_rebalance simulate metrics period_metrics main
+

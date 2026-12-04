@@ -1,0 +1,20 @@
+##### 1130_comparing_deep_learning_models_for_the_t
+strategy: "1130_ comparing_deep_learning_models_for_the_t"
+universe: [SPY, QQQ, GLD, SLV, USO]
+risk_free: BIL
+data_start: "2008-01-01"
+start: "2012-01-03"
+is_end: "2018-12-31"
+end: "2025-12-31"
+signal_lag_sessions: 1
+transaction_cost_bps: 2.0
+slippage_bps: 3.0
+feature_windows: [1, 5, 22]
+forecast_horizon: 22
+train_sessions: 756
+ridge_alpha: 10.0
+robustness_alphas: [3.0, 30.0]
+
+D:  - 无独立非作者审查 - 五只基金事后固定且均存续，存在产品选择和幸存者偏差。SPY 与 QQQ 成分重叠，黄金与白银可能同向波动。倒波动率权重未使用资产间相关性，不能保证等风险贡献。 - ETF 信号和收益包含基金管理费、跟踪误差和市场交易时段差异。USO 有期货展期与合约配置风险，2020 年的基金结构变化和反向拆分使其与现货 WTI 的差异尤其明显。 - OOS 为回顾性留出期，部分时期早于论文发表。训练标签重叠，预测误差并非相互独立，未做显著性检验。冻结模型可能在后续市场结构变化时失效。 - 以可得日线估算波动率，Parkinson 区间方差看不到隔夜跳空，累计收益和目标则包含隔夜变化。简化模型未复现原论文的隐含波动率任务、宏观变量、GARCH 与深度网络比较、调参和重复训练。原文的预测精度结论不能外推为本配置的收益结论。[论文](https://arxiv.org/abs/2306.12446) - Yahoo 历史 OHLC 和公司行动可能事后修订，快照不是逐日留档。模拟按除息日收盘计入分派，简化了实际支付延迟与税务。模拟使用分数份额及固定费率，忽略集合竞价的成交容量、部分成交和随市场状态变化的滑点，现金无收益。 
+L: PARAM_COMBOS_TRIED: 4
+

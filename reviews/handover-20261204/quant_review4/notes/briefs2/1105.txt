@@ -1,0 +1,20 @@
+##### 1105_an_adaptive_volatility_method_for_probab
+CFG: {"strategy": "1105_an_adaptive_volatility_method_for_probab", "universe": {"sectors": ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "...(+3)"], "calendar": "SPY", "cash_proxy": "BIL"}, "dates": {"download_start": "1998-12-01", "start": "2008-01-02", "is_end": "2017-12-31", "end": "2025-12-31"}, "model": {"seed_sessions": 21, "alpha_initial": 0.06, "beta_initial": 0.9, "persistence_cap": 0.995, "adagrad_epsilon": 1e-08, "variance_floor": 1e-08, "learning_rate": 0.1, "forecast_sessions": 20, "correlation_sessions": 63, "correlation_shrinkage": 0.2}, "execution": {"signal_lag_sessions": 1, "initial_cash": 100000.0, "commission_bps": 2.0, "slippage_bps": 3.0}, "robustness": [{"name": "learning_rate_0.05", "model": {"learning_rate": 0.05}}, {"name": "learning_rate_0.15", "model": {"learning_rate": 0.15}}, {"name": "correlation_42_sessions", "model": {"correlation_sessions": 42}}, {"name": "corre
+EXEC:  - 资产池固定为 1998 年开始交易的九只 SPDR 行业基金 XLB、XLE、XLF、XLI、XLK、XLP、XLU、XLV、XLY。SPY 的日历用于检查行情覆盖，BIL 作为超额夏普的短债代理。等权基准使用相同行业池、再平衡日和成本。 - 行情来自 Yahoo Finance 公开日线接口，正式回测通过 yfinance 下载和解析全套行情。缓存位于 `./data_cache/`，CSV 首行保存抓取的 UTC 时间，后续字段保留每只 ETF 的原始响应。 ·  - 下载请求区间为 1998-12-01 至 2025-12-31，共同行情从 1998-12-22 开始，用于模型预热。回测区间为 2008-01-02 至 2025-12-31，样本内最后一个交易日为 2017-12-29，样本外自 2018-01-02 开始。样本外沿用已有模型状态、现金和仓位，并按同一规则更新。 - 每月第一个交易日开盘再平衡。默认信号取前一个交易日收盘，至少相隔一个交易日。按开盘价和可用现金确定份额及费用，先减仓再增仓。每笔买卖各扣名义金额的 2 个基点佣金和 3 个基点滑点。闲置现金按零利率计，按份额模拟，可持有小数份额。 - 使用 Yahoo 按拆股调整、未按分红调整的开收盘价。模型收益按相邻收盘价和当日现金分配计算。撮合中按除息前持仓认领现金分配，除息日收盘计入现金。BIL 按相同的收益口径计算，总样本首日从开盘起算。复合年化收益率、年化波动率、夏普和年化换手按每年 252 个交易日折算。换手以买卖总名义金额除以开盘调仓前组合价值，ETF 实际发生买卖的方向各计一笔。 - 默
+DEF:  - 无独立非作者审查 - 固定的行业基金池是回顾性选择，所用基金均存续至样本末，存在幸存者偏差和基金分类代表性变化。样本内外分界也是回顾性设定，样本外为按时间留出的历史区间。 - 开盘成交、同时获得开盘价以计算和成交小数份额、在开盘调仓中即时使用卖出资金、除息日提前计入分配现金均为近似。模型忽略市场冲击、买卖点差随时段的变化、结算、税费、分配支付日及基金容量约束。 - Yahoo 为当前版本的历史快照，价格、拆股和现金分配可能事后修订。模型要求回测期目标资产和 SPY 日历均有完整报价。源端共同缺失、行业重分类、分拆和特殊分配仍可能改变结果。 - 在线方差目标和 AdaGrad 累计历史可能使模型对长期结构变化反应迟缓。短滚动相关性、对角收缩及方差目标外推都可能低估集中抛售的相关性和尾部风险。行业基金高度共享股票市场风险，风险预算无法保证经济敞口分散。 - 原论文的分类均值、100 资产赛制、VXX 经验分布、系数加权平均、逐期四周排名和蒙特卡洛 ADAM 评分均未完整复现。这里的风险预算和主动权重结果属于独立的行业配置实验。[论文](https://arxiv.org/abs/23
+L: default SR=0.543 SRx=0.528 CAGR=0.085 vol=0.179 MDD=-0.487 TO=1.504
+L: learning_rate_0.05 SR=0.551 SRx=0.535 CAGR=0.086 vol=0.179 MDD=-0.487 TO=1.396
+L: learning_rate_0.15 SR=0.543 SRx=0.528 CAGR=0.085 vol=0.179 MDD=-0.485 TO=1.513
+L: correlation_42_sessions SR=0.548 SRx=0.532 CAGR=0.085 vol=0.179 MDD=-0.487 TO=1.585
+L: correlation_84_sessions SR=0.546 SRx=0.531 CAGR=0.085 vol=0.179 MDD=-0.486 TO=1.464
+L: fixed_garch_coefficients SR=0.540 SRx=0.525 CAGR=0.085 vol=0.181 MDD=-0.493 TO=0.768
+L: doubled_friction SR=0.539 SRx=0.524 CAGR=0.084 vol=0.179 MDD=-0.488 TO=1.503
+L: STRATEGY IS SR=0.543 SRx=0.528 CAGR=0.085 vol=0.179 MDD=-0.487 TO=1.504
+L: STRATEGY OOS SR=0.699 SRx=0.560 CAGR=0.113 vol=0.175 MDD=-0.355 TO=1.152
+L: STRATEGY FULL SR=0.611 SRx=0.542 CAGR=0.097 vol=0.177 MDD=-0.487 TO=1.348
+L: BENCHMARK (equal weight) IS SR=0.514 SRx=0.501 CAGR=0.085 vol=0.196 MDD=-0.518 TO=0.373
+L: BENCHMARK (equal weight) OOS SR=0.693 SRx=0.561 CAGR=0.117 vol=0.184 MDD=-0.366 TO=0.322
+L: BENCHMARK (equal weight) FULL SR=0.591 SRx=0.526 CAGR=0.099 vol=0.191 MDD=-0.518 TO=0.351
+L: PARAM_COMBOS_TRIED: 7
+SELF: none
+

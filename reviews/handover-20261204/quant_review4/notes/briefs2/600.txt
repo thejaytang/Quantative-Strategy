@@ -1,0 +1,18 @@
+##### 600_market_based_variance_of_market_portfoli
+CFG: {"strategy": "600_ market_based_variance_of_market_portfoli", "universe": {"equity": "SPY", "defensive": "BIL", "sectors": ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "...(+3)"]}, "data_start": "2007-06-01", "backtest_start": "2008-01-02", "is_end": "2016-12-30", "backtest_end": "2026-10-30", "execution_lag_sessions": 1, "model": {"lookback_sessions": 45, "target_vol": 0.12, "fees_bps": 2, "slippage_bps": 3, "use_volume": true}, "robustness": {"lookback_30": {"lookback_sessions": 30}, "lookback_60": {"lookback_sessions": 60}, "target_10pct": {"target_vol": 0.1}, "target_14pct": {"target_vol": 0.14}, "constant_volume": {"use_volume": false}, "triple_friction": {"fees_bps": 6, "slippage_bps": 9}}}
+EXEC:  - 数据全部来自 yfinance 的公开 Yahoo Finance 日线。SPY、BIL 和 XLB、XLE、XLF、XLI、XLK、XLP、XLU、XLV、XLY 数据从 2007-06-01 请求并缓存于 `data_cache/`。样本内为 2008-01-02 至 2016-12-30，样本外为 2017-01-03 至 2026-10-30。样本外是固定分割下的历史评估，且包含论文发表前的历史。 - 回测使用 Yahoo 已按拆股统一口径的开收盘价和成交量，设置 `auto_adjust=False`。对除息日前已有份额，按除息日开盘价模拟无摩擦再投资现金分配。分配事件在除息日生效，模拟忽略实际支付日。以拆股后的连续价格序列估值，避免对同一事件重复调整。 - 信号使用月末交易日收盘后的完整日线。默认滞后一个交易日，于下月首个交易日开盘以当日开盘价计算份额并模拟成交。旧份额承担隔夜变动，调仓后的份额承担开盘至收盘变动。卖出后按可用现金并计入成本缩减买入，允许碎股。按 SPY 和 BIL 实际成交金额的每一边扣除 2 bps 费用和 3 bps 滑点。无杠杆、无做空，期末按收盘价估值。 - 基准为同期首日开盘建仓并持有 SPY，使用相同初始成本。超额夏普以同期 BIL 日总收益为参照。波动、收益和换手按每年 252 个交易日年化，换手按实际买卖金额之和除以成交前组合价值，成交笔数按各 ETF 的非零买卖计数。 
+L: ROBUSTNESS lookback_30 SR=0.567 SRx=0.548 CAGR=0.060 vol=0.115 MDD=-0.234 TO=3.719
+L: ROBUSTNESS lookback_60 SR=0.584 SRx=0.565 CAGR=0.059 vol=0.108 MDD=-0.198 TO=2.313
+L: ROBUSTNESS target_10pct SR=0.566 SRx=0.544 CAGR=0.049 vol=0.093 MDD=-0.181 TO=2.662
+L: ROBUSTNESS target_14pct SR=0.555 SRx=0.538 CAGR=0.063 vol=0.125 MDD=-0.251 TO=2.425
+L: ROBUSTNESS constant_volume SR=0.554 SRx=0.538 CAGR=0.065 vol=0.128 MDD=-0.250 TO=1.996
+L: ROBUSTNESS triple_friction SR=0.542 SRx=0.523 CAGR=0.055 vol=0.110 MDD=-0.219 TO=2.762
+L: PARAM_COMBOS_TRIED: 7
+L: IS SR=0.567 SRx=0.548 CAGR=0.058 vol=0.110 MDD=-0.216 TO=2.765
+L: BENCHMARK_IS SR=0.425 SRx=0.415 CAGR=0.070 vol=0.213 MDD=-0.524 TO=0.111
+L: OOS SR=0.889 SRx=0.686 CAGR=0.101 vol=0.116 MDD=-0.209 TO=2.574
+L: BENCHMARK_OOS SR=0.864 SRx=0.734 CAGR=0.150 vol=0.181 MDD=-0.337 TO=0.000
+L: FULL SR=0.739 SRx=0.621 CAGR=0.080 vol=0.113 MDD=-0.216 TO=2.665
+L: BENCHMARK_FULL SR=0.634 SRx=0.566 CAGR=0.111 vol=0.197 MDD=-0.524 TO=0.053
+SELF: ['PASS']  1. **中｜除息日开盘提前再投资。** `strategy.py:186,191–199` 在调仓前直接按当天开盘价把旧仓应得分配转成份额，新增份额计入开盘估值，也会影响调仓金额。缓存中 BIL 在 2026-10-01 调仓日有分配，发行人日程列示该次除息日为 10 月 1 日、支付日为 10 月 6 日。模型提前赋予尚未到账分配的再投资能力，该笔再投资也不计费用。README 已披露此假设（`README.md:25,33`）。[发行人分配日程](https://www.ssga.com/library-content/products/fund-data/etfs/us/distribution/SPDR_Dividend_Distribution_Schedule.pdf) 2. **中｜固定 ETF 的存续与覆盖偏差。** `config.yaml:2–5` 写死样本期间持续有历史数据的基金，`strategy.py:59–69,247–263` 要求固定名单数据齐全，缺少退市、清算或替换规则。原始九只行业 ETF 在样本起点即可识别。结果适用于这组固定代理，向其他基金或
+

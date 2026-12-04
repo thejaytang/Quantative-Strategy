@@ -1,0 +1,42 @@
+504 {
+"strategy_cost3": {
+"n": 5283,
+"years": 20.96,
+"sharpe": 0.7421,
+"cagr": 0.0565,
+"vol": 0.0782,
+"mdd": -0.134,
+"sharpe_ex": 0.5213,
+"t_ex": 2.3868
+},
+"same_pool_EW3_cost3": {
+"n": 5283,
+"years": 20.96,
+"sharpe": 0.9554,
+"cagr": 0.0564,
+"vol": 0.0593,
+"mdd": -0.1642,
+"sharpe_ex": 0.6642,
+"t_ex": 3.0412
+},
+"SPY_bh_cost3": {
+"n": 5283,
+"years": 20.96,
+"sharpe": 0.6268,
+"cagr": 0.1066,
+"vol": 0.1905,
+"mdd": -0.5519,
+"sharpe_ex": 0.5362,
+"t_ex": 2.455
+},
+"60SPY_40IEF_monthly_cost3": {
+"n": 5283,
+"years": 20.96,
+"sharpe": 0.7841,
+"cagr": 0.0812,
+"vol": 0.1069,
+"mdd": -0.3218,
+"sharpe_ex": 0.6225,
+"t_ex": 2.8503
+}
+}

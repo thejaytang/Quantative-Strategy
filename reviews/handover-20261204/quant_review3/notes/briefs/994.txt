@@ -1,0 +1,40 @@
+##### 994_dynamically_optimal_portfolios_for_monot
+strategy: 994_ dynamically_optimal_portfolios_for_monot
+universe: [SPY, QQQ, IWM, TLT, GLD]
+benchmark: SPY
+risk_free: BIL
+data_start: 2007-06-01
+start: 2009-01-05
+is_end: 2018-12-31
+end: 2025-12-31
+signal_lag_sessions: 1
+lookback_sessions: 252
+scenario_horizon_sessions: 5
+local_exposure_limit: 20.0
+quarter_target_gain: 0.05
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  lookback_sessions: [189, 315]
+  quarter_target_gain: [0.04, 0.06]
+  friction_multiplier: 2.0
+
+R:  `PARAM_COMBOS_TRIED: 8`，含正式配置。样本内逐项检查 189 与 315 个交易日的窗口、4% 与 6% 的季度目标涨幅、双倍佣金与滑点、去掉效用截断，以及用固定初始差额配置风险资产。固定差额对照沿用截断效用，只去掉季度差额反馈。每组稳健性模拟的数据都截断于 IS 终点。正式 `RESULTS_JSON` 对应预设配置，SPY 买入持有是基准。 - **信号滞后和成交数量** 逐次确认局部情景与组合状态截至滞后收盘。扰动成交日收盘后，该次信号和成交数量保持一致，适用的当日收盘估值随之改变。 - **数据可用时点** 信号只使用已经收盘的行情和截至当日生效的公司行动。模拟在除息日开盘使用该日分配额，前提是分配已公布。数据中没有公告发布时间，故无法逐笔还原首次公开时点。BIL 只用于收盘后的指标，策略没有宏观或财报数据输入。 - **拆股与复权** 确认实际行情以同一单位计价，分配与日线同单位。对每个标的的历史价格与分配施加固定单位倍数后，收益因子、成交与表现保持一致。历史拆股调整的共同单位倍数在适用比值中抵消。 - **IS／OOS** 将 IS 数据单独截断重跑
+D:  - 无独立非作者审查 - 固定 ETF 池为事后选择且使用仍有行情的产品，存在幸存者偏差。美国股票敞口可能重复，SPY 基准与跨资产策略的风险构成也不同。 - IS／OOS 为回顾性时间切分，部分 OOS 日期早于论文发表。整个设计属于历史研究，无法排除事前研究构思受已知历史影响。 - 五日情景互相重叠，和周度实际持有期的长度也可能因假日而有差异。收益可有时变和序列相关，历史窗口无法代表未知冲击；局部最优权重可能随短期相对收益变化而集中。 - 论文的独立增量半鞅、连续时间随机指数、从零初始资金效用到全局 MMV 的缩放、分离测度及全局单调夏普比率均未复现。固定季度目标、每周观察、资金上限与现金锁定属于离散约束下的近似。模拟在距目标扩大时可能加仓，跳空和周内回撤仍可能造成损失。 - 成交按统一开盘报价模拟，滑点与佣金固定。结果未计入真实集合竞价成交、部分成交、成交量限制、市场冲击、税费及整数份额。现金按零收益处理，除息日即时再投资也忽略资金实际到账日。 - Yahoo 的历史行情、分配与拆股记录可能事后更正。快照没有历史版本与当时公告时间；共同缺失的市场交易日也可能无法从标的间的日历比对中识别。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: lookback_sessions=189 SR=0.842 SRx=0.809 CAGR=0.057 vol=0.068 MDD=-0.098 TO=9.940
+L: lookback_sessions=315 SR=0.720 SRx=0.688 CAGR=0.050 vol=0.071 MDD=-0.153 TO=8.532
+L: quarter_target_gain=0.04 SR=0.894 SRx=0.852 CAGR=0.048 vol=0.054 MDD=-0.108 TO=7.140
+L: quarter_target_gain=0.06 SR=0.943 SRx=0.914 CAGR=0.071 vol=0.075 MDD=-0.124 TO=8.874
+L: higher_friction SR=0.814 SRx=0.781 CAGR=0.053 vol=0.067 MDD=-0.126 TO=8.485
+L: untruncated_utility SR=0.935 SRx=0.901 CAGR=0.061 vol=0.065 MDD=-0.118 TO=8.416
+L: constant_gap SR=0.831 SRx=0.806 CAGR=0.073 vol=0.089 MDD=-0.108 TO=6.849
+L: LOOK_AHEAD_CHECK: IS prefix matches; windows end at lagged closes; ex-date actions; open-only sizing
+L: IS SR=0.935 SRx=0.901 CAGR=0.061 vol=0.065 MDD=-0.118 TO=8.421
+L: BENCHMARK SPY IS SR=0.811 SRx=0.797 CAGR=0.127 vol=0.164 MDD=-0.271 TO=0.100
+L: OOS SR=1.084 SRx=0.709 CAGR=0.073 vol=0.067 MDD=-0.168 TO=7.307
+L: BENCHMARK SPY OOS SR=0.903 SRx=0.775 CAGR=0.172 vol=0.198 MDD=-0.337 TO=0.000
+L: FULL SR=0.997 SRx=0.820 CAGR=0.066 vol=0.066 MDD=-0.168 TO=7.962
+L: BENCHMARK SPY FULL SR=0.849 SRx=0.784 CAGR=0.146 vol=0.179 MDD=-0.337 TO=0.059
+L: PARAM_COMBOS_TRIED: 8
+SELFREV: # REVIEW（Codex 自审）— 994_dynamically_optimal_portfolios_for_monot - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写这份策略副本。 - 审查时间：2026-11-28 20:45:20 CET（Europe/Oslo） - 结论：PASS - 复跑：复用编排器提供的官方已回测日志。本会话未再运行策略。编排器提供的命令为 `cd /workspace/codex_runs/quant_burn/review_runs/994_dynamically_optimal_portfolios_for_monot_self && /workspace/inv
+

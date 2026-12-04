@@ -1,0 +1,46 @@
+##### 739_optimal_portfolio_under_ratio_type_perio
+strategy: 739_optimal_portfolio_under_ratio_type_perio
+universe: [QQQ, VEA, TLT, GLD]
+cash_proxy: BIL
+factor: {equity: SPY, bonds: IEF}
+dates:
+  data_start: '2008-01-02'
+  start: '2013-01-02'
+  is_end: '2019-12-31'
+  end: '2025-12-31'
+model:
+  alpha: 0.50
+  gamma: 1.00
+  risky_cap: 0.60
+  factor_sessions: 63
+  scenario_sessions: 21
+  lookback_sessions: 1008
+  kernel_bandwidth: 0.80
+  kernel_mix: 0.75
+  use_factor: true
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  alpha_lower: {alpha: 0.40}
+  alpha_higher: {alpha: 0.60}
+  narrower_kernel: {kernel_bandwidth: 0.60}
+  wider_kernel: {kernel_bandwidth: 1.00}
+  no_factor: {use_factor: false}
+  double_friction: {cost_bps: 4.0, slippage_bps: 6.0}
+
+L: default SR=1.208 SRx=1.144 CAGR=0.117 vol=0.096 MDD=-0.137 TO=0.339
+L: alpha_lower SR=1.208 SRx=1.144 CAGR=0.117 vol=0.096 MDD=-0.137 TO=0.339
+L: alpha_higher SR=1.208 SRx=1.144 CAGR=0.117 vol=0.096 MDD=-0.137 TO=0.339
+L: narrower_kernel SR=1.208 SRx=1.144 CAGR=0.117 vol=0.096 MDD=-0.137 TO=0.339
+L: wider_kernel SR=1.208 SRx=1.144 CAGR=0.117 vol=0.096 MDD=-0.137 TO=0.339
+L: no_factor SR=1.208 SRx=1.144 CAGR=0.117 vol=0.096 MDD=-0.137 TO=0.339
+L: double_friction SR=1.206 SRx=1.142 CAGR=0.117 vol=0.096 MDD=-0.137 TO=0.339
+L: PARAM_COMBOS_TRIED: 7
+L: IS SR=1.208 SRx=1.144 CAGR=0.117 vol=0.096 MDD=-0.137 TO=0.339
+L: OOS SR=0.946 SRx=0.775 CAGR=0.142 vol=0.153 MDD=-0.220 TO=0.660
+L: FULL SR=1.029 SRx=0.907 CAGR=0.129 vol=0.125 MDD=-0.220 TO=0.487
+L: BENCHMARK SR=1.000 SRx=0.753 CAGR=0.062 vol=0.062 MDD=-0.166 TO=0.343
+SELFREV: # REVIEW（Codex 自审）— 739_optimal_portfolio_under_ratio_type_perio - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本审查会话未编写策略副本。 - 审查时间：2026-11-27 19:34:35 CET（Europe/Oslo） - 结论：PASS - 复跑：复用编排器提供的官方运行日志，本会话未再次运行策略。执行命令为 `cd /workspace/codex_runs/quant_burn/review_runs/739_optimal_portfolio_under_ratio_type_perio_self && /workspace/investm
+

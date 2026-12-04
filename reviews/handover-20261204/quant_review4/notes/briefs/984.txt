@@ -1,0 +1,52 @@
+##### 984_optimizing_portfolios_with_pakistan_expo
+strategy: "984_ optimizing_portfolios_with_pakistan_expo"
+universe: [VWO, IEMG, EEM, EEMV, EEMS, EWX, VXUS, VT]
+risk_free_proxy: BIL
+dates:
+  price_start: 2016-01-01
+  start: 2019-11-13
+  is_end: 2021-11-30
+  end: 2024-01-19
+execution:
+  lag_sessions: 1
+  cost_bps: 5
+  slippage_bps: 5
+  distribution_settlement_sessions: 30
+model:
+  lookback_sessions: 252
+  confidence: 0.95
+  ewma_decay: 0.94
+  mean_shrink: 0.75
+  max_weight: 0.35
+  filtered_scenarios: true
+robustness:
+  - name: lookback_189
+    model: {lookback_sessions: 189}
+  - name: lookback_315
+    model: {lookback_sessions: 315}
+  - name: confidence_925
+    model: {confidence: 0.925}
+  - name: confidence_975
+    model: {confidence: 0.975}
+  - name: double_cost_and_slippage
+    friction_multiplier: 2
+  - name: unfiltered_historical_scenarios
+    model: {filtered_scenarios: false}
+
+D:  - 无独立非作者审查 - 基金池由事后发表的表 3 和现有历史覆盖构成，存在幸存者偏差和资产池选择偏差。Yahoo 对已清算的 PAK、FM 的历史下载无有效记录。这里衡量的是存续基金池的整体分散风险，无法单独识别巴基斯坦敞口的贡献。MSCI 在 2021 年将巴基斯坦移至前沿市场，基金的国别权重可能微小、随时间改变或为零。FTSE 的调整时点也不同。[PAK 清算公告](https://www.sec.gov/Archives/edgar/data/1432353/000143235324000016/R2.htm) · [FM 清算公告](https://www.sec.gov/Archives/edgar/data/930667/000119312524286769/d917051d497.htm) · [MSCI 公告](https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=Q2cPHtWkFlk%3D) · [FTSE 公告](https://research.ftserussell.com/products/index-notices/home/getnotice/?id=2612934) - IS/OOS 分界是历史回顾性选取，OOS 包含市场制度变化。单次划分、少量极端样本及基金回报高度相关，都会影响模型比较。EWMA 与滚动经验冲击可能低估未出现过的共同尾部事件。 - 省略了原文的 ARMA-GARCH 参数拟合、Student t 与 copula 仿真、逐日再优化、做空、切点组合、全量基金池、PAK 和道指比较，以及 Hill 尾部估计和 Huber 回归。结果是方法变体，自用配置与论文规格的差异限制直接比较。[原文](https://arxiv.org/abs/2501.13901) - 报价和分配数据是下载时的修订后历史记录，未使用逐时点快照。开盘价为日线记录，以零碎份额模拟同步成交，采用固定费率，未计订单簿深度、冲击、税费、支付日差异、申赎限制及实
+L: IS SR=0.726 SRx=0.716 CAGR=0.145 vol=0.221 MDD=-0.319 TO=16.346
+L: BENCHMARK_IS (same-universe equal weight) SR=0.624 SRx=0.614 CAGR=0.126 vol=0.235 MDD=-0.345 TO=1.302
+L: OOS SR=-0.157 SRx=-0.369 CAGR=-0.033 vol=0.145 MDD=-0.266 TO=13.929
+L: BENCHMARK_OOS (same-universe equal weight) SR=-0.094 SRx=-0.283 CAGR=-0.028 vol=0.162 MDD=-0.272 TO=0.308
+L: FULL SR=0.360 SRx=0.270 CAGR=0.051 vol=0.186 MDD=-0.319 TO=30.276
+L: BENCHMARK_FULL (same-universe equal weight) SR=0.318 SRx=0.235 CAGR=0.045 vol=0.201 MDD=-0.345 TO=1.609
+L: lookback_189 SR=0.697 SRx=0.686 CAGR=0.137 vol=0.220 MDD=-0.319 TO=15.674
+L: lookback_315 SR=0.766 SRx=0.755 CAGR=0.155 vol=0.221 MDD=-0.319 TO=16.683
+L: confidence_925 SR=0.744 SRx=0.733 CAGR=0.149 vol=0.220 MDD=-0.319 TO=16.080
+L: confidence_975 SR=0.716 SRx=0.706 CAGR=0.144 vol=0.223 MDD=-0.319 TO=17.520
+L: double_cost_and_slippage SR=0.690 SRx=0.680 CAGR=0.136 vol=0.221 MDD=-0.320 TO=16.339
+L: unfiltered_historical_scenarios SR=0.596 SRx=0.586 CAGR=0.113 vol=0.221 MDD=-0.325 TO=9.226
+L: PARAM_COMBOS_TRIED: 7
+L: LOOK_AHEAD_SELF_CHECK: signal at close, lagged open quantities, ex-date distributions and split-adjusted prices, fixed default parameters and IS-only sensitivity
+SELFREV: # REVIEW（Codex 自审）— 984_optimizing_portfolios_with_pakistan_expo - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话与编写会话分开，审查的是编排器提供的副本。 - 审查时间：2026-11-28 19:11:16 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器正式复跑命令为 `cd /workspace/codex_runs/quant_burn/review_runs/984_optimizing_portfolios_with_pakistan_expo_self && <LOCAL_DIR>
+

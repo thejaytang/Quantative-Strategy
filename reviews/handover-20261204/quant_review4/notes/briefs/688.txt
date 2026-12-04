@@ -1,0 +1,40 @@
+##### 688_f_betas_and_portfolio_optimization_with
+strategy: "688_ f_betas_and_portfolio_optimization_with"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free_proxy: BIL
+dates:
+  warmup_start: 2006-07-01
+  start: 2008-01-02
+  is_end: 2023-07-31
+  oos_start: 2023-08-01
+  end: 2025-12-31
+model:
+  lookback_sessions: 252
+  hellinger_radius: 0.20
+  max_weight: 0.25
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+  initial_capital: 100000.0
+  distribution_cash_lag_days: 60
+robustness:
+  - {label: radius_0.15, hellinger_radius: 0.15}
+  - {label: radius_0.25, hellinger_radius: 0.25}
+  - {label: lookback_210, lookback_sessions: 210}
+  - {label: lookback_294, lookback_sessions: 294}
+  - {label: double_friction, cost_bps: 4.0, slippage_bps: 6.0}
+
+R:  `PARAM_COMBOS_TRIED: 6` 包括一组正式配置和五组样本内变体。逐项检查半径 0.15、0.25 和窗口 210、294 个交易日，并将成本与滑点同时翻倍做一次压力测试。变体回测止于样本内结束日。正式配置保留论文半径和预先设定的窗口、权重上限与执行参数。 - **信号滞后**。每个信号窗口只到决策日收盘。成交日开盘用于估值、定量、计算成本和模拟成交。成交日收盘只用于日末估值或产生之后才执行的信号。 - **数据可用时间**。信号使用已结束的日线以及当日生效的公司行动。分配款先确认为应收款，延迟后进入买入预算。BIL 只在日度绩效归因中使用。策略没有需要估计发布日期的宏观或财报变量。 - **拆股与复权**。同一标的始终以一致的拆股调整单位计算开盘成交和现金分配。报价、每单位分配及数量在同一尺度下换算，后续拆股导致的统一缩放在收益率和成交名义金额中抵消。策略未使用成交日收盘价生成开盘调整因子。 - **样本切分**。敏感性计算输入先截断至样本内。正式规格固定后逐月推进，样本外的滚动计算可使用执行时已经发生的数据，全样本指标只作汇总。 自查中改变成交日收盘价后，成交数量
+L: STRATEGY IS SR=0.636 SRx=0.594 CAGR=0.095 vol=0.164 MDD=-0.383 TO=1.918
+L: BENCHMARK IS SR=0.526 SRx=0.489 CAGR=0.085 vol=0.190 MDD=-0.517 TO=0.064
+L: STRATEGY OOS SR=0.872 SRx=0.475 CAGR=0.101 vol=0.118 MDD=-0.116 TO=1.864
+L: BENCHMARK OOS SR=1.212 SRx=0.870 CAGR=0.171 vol=0.138 MDD=-0.167 TO=0.000
+L: STRATEGY FULL SR=0.657 SRx=0.579 CAGR=0.096 vol=0.159 MDD=-0.383 TO=1.911
+L: BENCHMARK FULL SR=0.592 SRx=0.525 CAGR=0.096 vol=0.184 MDD=-0.517 TO=0.056
+L: EXECUTION_CHECK: 216 scheduled rebalances; minimum cash 0.0000658156
+L: LOOK_AHEAD_CHECK: trailing closes; lagged open sizing; ex-date actions; IS-only sensitivity
+L: PARAM_COMBOS_TRIED: 6
+SELFREV: # REVIEW（Codex 自审）— 688_f_betas_and_portfolio_optimization_with - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写这份策略。 - 审查时间：2026-11-27 19:18:09 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器在审查副本执行 `cd /workspace/codex_runs/quant_burn/review_runs/688_f_betas_and_portfolio_optimization_with_self && <LOCAL_STRATEGIES_DIR>/.ve
+

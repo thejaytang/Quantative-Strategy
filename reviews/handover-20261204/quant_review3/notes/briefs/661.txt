@@ -1,0 +1,30 @@
+##### 661_onflow_a_model_free_online_portfolio_all
+universe:
+  - SPY
+  - QQQ
+  - IWM
+  - TLT
+  - GLD
+risk_free: BIL
+history_start: 2009-12-01
+start: 2010-01-04
+is_end: 2019-12-31
+end: 2025-12-31
+lag_sessions: 1
+cost_bps: 5
+slippage_bps: 2
+tau: 0.05
+smoothing: 0.000001
+robustness:
+  tau_values: [0.025, 0.075, 0.10]
+  stress_cost_bps: 15
+  stress_slippage_bps: 6
+
+R:  共跑 **5 组** Onflow 参数。除正式配置外，样本内测试了 `tau` 为 `0.025`、`0.075` 和 `0.10` 的三组邻近参数，以及手续费和滑点提高至 15 bps 和 6 bps 的压力情景。正式配置在查看样本外结果之前固定。样本外承接样本内的期末仓位、待成交信号和在线学习状态，随后仍逐日更新。 - **信号与成交** 收盘信号记入下一交易日的待成交队列。成交量只依赖当时的开盘估值、已知目标、费用和可用资金。当日收盘进入成交后估值及后续模型更新。 - **发布时间** 行情信号只用到信号日已结束的交易时段。除息日分派按已公告事件在开盘应用。BIL 仅用于事后计算指标。策略没有宏观或财务报表信号。 - **公司行动** 使用收益率和开盘相对估值，避免以回溯调整后的绝对价格作为筛选或定量阈值。分派只作用于除息日开盘前的仓位。Yahoo 快照可能包含历史更正，亦不提供每条分派记录的历史公告时间戳。 - **样本隔离** 稳健性分支只读样本内切片，默认策略用固定参数向前推进，没有全样本拟合。 自检时修改成交日的收盘价，当日开盘定量和现金余额保持一致，后续信号随之变化
+L: PARAM_COMBOS_TRIED: 5
+L: IS SR=1.160 SRx=1.116 CAGR=0.112 vol=0.096 MDD=-0.131 TO=1.513
+L: OOS SR=0.856 SRx=0.680 CAGR=0.124 vol=0.149 MDD=-0.257 TO=1.684
+L: FULL SR=0.989 SRx=0.884 CAGR=0.116 vol=0.119 MDD=-0.257 TO=1.577
+L: BENCHMARK (equal-weight daily, full) SR=0.989 SRx=0.884 CAGR=0.116 vol=0.118 MDD=-0.256 TO=1.588
+SELFREV: # REVIEW（Codex 自审）— 661_onflow_a_model_free_online_portfolio_all - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话没有编写策略副本。 - 审查时间：2026-11-27 19:05:22 CET（Europe/Oslo） - 结论：PASS - 复跑：复用编排器已回测的日志，本会话未另跑回测。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/661_onflow_a_model_free_online_portfolio_all_self && /workspace/investment-syst
+

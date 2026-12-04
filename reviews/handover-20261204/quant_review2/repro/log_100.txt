@@ -1,0 +1,52 @@
+100 {
+"strategy_cost5": {
+"n": 4630,
+"years": 18.37,
+"sharpe": 0.5851,
+"cagr": 0.0715,
+"vol": 0.1332,
+"mdd": -0.2836,
+"sharpe_ex": 0.4801,
+"t_ex": 2.0578
+},
+"strategy_noshort_cost5": {
+"n": 4630,
+"years": 18.37,
+"sharpe": 0.5819,
+"cagr": 0.0715,
+"vol": 0.1342,
+"mdd": -0.3254,
+"sharpe_ex": 0.4777,
+"t_ex": 2.0475
+},
+"same_pool_EW13_cost5": {
+"n": 4630,
+"years": 18.37,
+"sharpe": 0.4709,
+"cagr": 0.0533,
+"vol": 0.1275,
+"mdd": -0.3928,
+"sharpe_ex": 0.3612,
+"t_ex": 1.5483
+},
+"SPY_bh_cost5": {
+"n": 4630,
+"years": 18.37,
+"sharpe": 0.665,
+"cagr": 0.1183,
+"vol": 0.1975,
+"mdd": -0.4717,
+"sharpe_ex": 0.5942,
+"t_ex": 2.5468
+},
+"borrow300_strategy_cost5": {
+"n": 4630,
+"years": 18.37,
+"sharpe": 0.5645,
+"cagr": 0.0686,
+"vol": 0.1332,
+"mdd": -0.2839,
+"sharpe_ex": 0.4595,
+"t_ex": 1.9695
+}
+}

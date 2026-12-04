@@ -1,0 +1,29 @@
+##### 990_sizing_the_bets_in_a_focused_portfolio
+strategy: '990_ sizing_the_bets_in_a_focused_portfolio'
+universe: [AAPL, MSFT, JNJ, PG, XOM, JPM, WMT, CAT]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: '2008-01-02'
+backtest_start: '2012-01-01'
+oos_start: '2020-01-01'
+end_date: '2025-12-31'
+lookback_sessions: 756
+scenario_horizon_sessions: 63
+single_stock_loss_probability: 0.01
+max_position_weight: 0.30
+loss_budget_probability: 0.05
+loss_budget_severity: 0.50
+signal_lag_sessions: 1
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  loss_budget_probabilities: [0.04, 0.06]
+  include_no_loss_limit: true
+  higher_cost_bps: 15.0
+  higher_slippage_bps: 15.0
+
+D:  - 无独立非作者审查 - 蓝筹池是事后选定的固定名单，全部股票存续至数据截面。历史可选股票及退市公司未覆盖，存在存续偏差和事后选池偏差。SPY 的分散程度、行业权重和现金暴露与策略有差异，策略与基准的差额同时反映股票样本、市场敞口和定仓。 - IS/OOS 为事后划分的历史时段。固定超参数且隔离敏感性试验仍无法消除样本选择或制度变化的影响。 - 历史市场收益替代了论文中的主观基本面估值，63 日并非内在价值实现期限。历史样本使用重叠区间，有效样本量较低，相关性和风险分布会变化。两类历史情景压缩了亏损的严重程度分布；单股压力概率是人为设定。同时发生多家公司价值归零的专门压力情景未加入。 - 论文假设长期反复配置和可信的概率输入，并展示给定情景的静态结果。本研究用短得多的固定调仓周期和经验代理，未复做纸面算例的估值过程、联合概率列举、主动集穷举或论文的极端概率统计。损失预算只适用于该模型的目标权重，实际亏损可超出预算。权重随价格漂移，实际持有期间可能超过单股目标上限。 - Yahoo 日线与公司行动历史可能修订，快照缺少逐时版本及独立交易日历对账。全市场同时缺失的交易日未必能从该面板识别。 - 开盘全额成交、可买卖零碎份额、固定滑点及同一开盘批次的资金净额结算均为简化。略去了容量、成交量限制、市场冲击、税务、真实分派到账时间和再投资费用。季度收盘情景与开盘成交的收益区间也有偏差。现金以零息模拟；BIL 包含基金费用和价格波动。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: PARAM_COMBOS_TRIED: 5
+L: LOOK_AHEAD_CHECK: close-only trailing signals, later open sizing and fills, ex-date distributions and split-adjusted units, fixed defaults, exact IS prefix match
+SELFREV: # REVIEW（Codex 自审）— 990_sizing_the_bets_in_a_focused_portfolio - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。策略由另一 Codex 会话编写。 - 审查时间：2026-11-28 19:11:16 CET（Europe/Oslo） - 结论：PASS - 复跑：`cd /workspace/codex_runs/quant_burn/review_runs/990_sizing_the_bets_in_a_focused_portfolio_self && <LOCAL_STRATEGIES_DIR>/.venv/bin/
+

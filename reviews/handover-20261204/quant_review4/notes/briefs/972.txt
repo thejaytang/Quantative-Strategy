@@ -1,0 +1,57 @@
+##### 972_optimal_covariance_cleaning_for_heavy_ta
+strategy: 972_optimal_covariance_cleaning_for_heavy_ta
+universe: [SPY, IWM, EFA, EEM, IEF, TLT, TIP, LQD, HYG, GLD, DBC, VNQ]
+bond_tickers: [IEF, TLT, TIP, LQD, HYG]
+risk_free_ticker: BIL
+dates:
+  download_start: '2007-07-02'
+  backtest_start: '2010-01-05'
+  is_end: '2019-12-31'
+  end: '2025-12-31'
+execution:
+  lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 5.0
+  max_weight: 0.20
+  max_bond_weight: 0.50
+model:
+  estimator: student_t
+  lookback: 252
+  calibration_fraction: 0.3333333333333333
+  degrees_of_freedom: 6.0
+  log_spectrum_penalty: 0.25
+  eigenvalue_ratio_limit: 8.0
+robustness:
+  - name: shorter_window
+    lookback: 210
+  - name: longer_window
+    lookback: 294
+  - name: heavier_tails
+    degrees_of_freedom: 5.0
+  - name: lighter_tails
+    degrees_of_freedom: 8.0
+  - name: gaussian_likelihood
+    estimator: gaussian
+  - name: mp_clipping_only
+    estimator: mp
+
+E: - 下载期为 2007-07-02 至 2025-12-31。统计期为 2010-01-05 至 2025-12-31，IS 截至 2019-12-31，OOS 自 2020-01-02 起。默认组合在分界处延续实际仓位与现金。`data_cache/` 保留 yfinance 返回的未变换表格的 CSV 序列化，首行记录 UTC 抓取时间。报价或必需事件列缺失时退出。
+E: - 每月第一个交易日收盘后用截至当日的收益形成目标。默认滞后一个交易日，下一交易日以开盘价计量现有仓位并确定成交数量。按每笔买卖名义金额扣除佣金 2 bps 和滑点 5 bps。先扣销售费用，再用当时的现金和净卖出收入支付买入及费用。允许可拆分单位，现金不计息。
+E: - 使用 `auto_adjust=False`、`repair=False` 的 Yahoo 拆股复权开收盘价，并读取现金分红和资本利得分配，避免把 `Adj Close` 当成开盘成交价。日总收益按当日收盘价加每单位分配再除以前收盘价计算。执行模拟在除息日收盘把分配计给上一收盘持有的单位，当日开盘无法使用这笔现金。所有报价和分配均采用美元单位。
+E: - 以每年 252 个交易日年化。Sharpe 使用日收益，超额 Sharpe 使用组合日收益减 BIL 日总收益所得序列。最大回撤纳入各期起始价值。换手为逐次开盘双边成交金额除以该次交易前组合价值之和，再按期年化。交易次数按发生实质成交的标的逐笔计数，阈值为当次开盘组合价值的 `1e-10`。
+D:  - 无独立非作者审查 - ETF 池按今天已知的存续基金事后固定，存在选择与幸存者偏差，忽略退市产品和逐日可选范围。该配置仅评估这组美国上市跨资产 ETF，无法代表候选建议的标普 500 流动性个股池。基金组合结构和交易活跃度也可能变化。 - 历史分段为回顾性设定，OOS 结果缺少前瞻观察。对照基准能控制资产池和执行口径，无法分离长期资产暴露及风险因子的贡献。 - 论文的已知总体矩阵、有限维 oracle、迹约束、合成数据和渐近实验均未复现。有限历史窗口的后段既短又可能跨越市场状态，Student-t 假定对称、共享厚尾尺度，固定方向可滞后于相关性变化。用作先验的理论噪声边界假定独立噪声，遇到波动聚集和相关性突变可能失真。拟合边界、对数谱惩罚和组合权重上限都会影响结果。权重上限只在调仓时生效。 [论文](https://arxiv.org/abs/2304.14098) - 可拆分单位、开盘一次性成交及固定基点费用忽略可用深度、容量、冲击、部分成交、盘初价差和税费，组合也未模拟真实支付及结算周期。除息日收盘计入现金早于可能的实际到账时刻，实际再投资时点可能更晚。 - Yahoo 历史报价与公司行动可修订，缺少历史版本。若数据商漏报整天且所有标的同步缺失，仅依靠日线索引无法识别。跨市场 ETF 受交易时区、汇率和折溢价影响。BIL 有费用、流动性和分配时点影响，只是无风险收益近似。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: shorter_window SR=0.919 SRx=0.845 CAGR=0.052 vol=0.057 MDD=-0.132 TO=1.902
+L: longer_window SR=0.935 SRx=0.860 CAGR=0.053 vol=0.057 MDD=-0.141 TO=1.584
+L: heavier_tails SR=0.924 SRx=0.850 CAGR=0.053 vol=0.057 MDD=-0.134 TO=1.755
+L: lighter_tails SR=0.924 SRx=0.849 CAGR=0.053 vol=0.057 MDD=-0.134 TO=1.748
+L: gaussian_likelihood SR=0.936 SRx=0.861 CAGR=0.053 vol=0.057 MDD=-0.135 TO=1.778
+L: mp_clipping_only SR=0.747 SRx=0.676 CAGR=0.044 vol=0.060 MDD=-0.158 TO=1.762
+L: STRATEGY IS SR=0.924 SRx=0.849 CAGR=0.053 vol=0.057 MDD=-0.134 TO=1.752
+L: BENCHMARK IS SR=0.826 SRx=0.772 CAGR=0.064 vol=0.078 MDD=-0.130 TO=0.392
+L: STRATEGY OOS SR=0.672 SRx=0.365 CAGR=0.055 vol=0.085 MDD=-0.166 TO=1.661
+L: BENCHMARK OOS SR=0.624 SRx=0.387 CAGR=0.065 vol=0.110 MDD=-0.206 TO=0.304
+L: STRATEGY FULL SR=0.789 SRx=0.609 CAGR=0.054 vol=0.069 MDD=-0.166 TO=1.718
+L: BENCHMARK FULL SR=0.723 SRx=0.587 CAGR=0.064 vol=0.092 MDD=-0.206 TO=0.359
+L: PARAM_COMBOS_TRIED: 7
+SELFREV: # REVIEW（Codex 自审）— 972_optimal_covariance_cleaning_for_heavy_ta - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。 - 审查时间：2026-11-28 16:46:28 CET（Europe/Oslo） - 结论：PASS - 复跑：沿用编排器提供的官方复跑，本会话未再次运行策略。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/972_optimal_covariance_cleaning_for_heavy_ta_self && <LOCAL_DIR>/strate
+

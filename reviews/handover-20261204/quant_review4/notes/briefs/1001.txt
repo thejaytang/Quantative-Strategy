@@ -1,0 +1,45 @@
+##### 1001_value_at_risk_based_portfolio_insurance
+strategy: 1001_value_at_risk_based_portfolio_insurance
+universe:
+  equity: SPY
+  excess_reference: BIL
+  cash_rate: DGS3MO
+data_start: '2006-01-01'
+backtest_start: '2008-01-01'
+is_end: '2018-12-31'
+end: '2025-12-31'
+initial_capital: 100.0
+floor_fraction: 1.0
+max_equity_weight: 1.0
+lookback_sessions: 252
+var_horizon_sessions: 21
+tail_probability: 0.05
+signal_lag_sessions: 1
+rate_publication_lag_sessions: 2
+max_rate_age_calendar_days: 10
+fee_bps: 2.0
+slippage_bps: 3.0
+robustness:
+  - label: lower_tail_probability
+    tail_probability: 0.035
+  - label: higher_tail_probability
+    tail_probability: 0.065
+  - label: higher_execution_cost
+    fee_bps: 5.0
+    slippage_bps: 10.0
+
+R:  `PARAM_COMBOS_TRIED: 4`，包括一个正式规格和三个只运行 IS 的对照。对照分别将左尾概率改为 3.5%、6.5%，或将每边费用和滑点合计提高到 15 bps。论文的 95% 置信水平和月度调仓是默认选择，稳健性结果不参与选择。CPPI 是固定基准，不参与参数搜索。 - 信号时序用信号索引和成交索引的差值约束，VaR 窗口截止信号日收盘。份额求解只接收开盘价、冻结的目标权重、可用资金和费率。当日收盘及分配现金流在成交之后才用于估值。 - 利率可用日期按观测日和配置滞后检查。BIL 当日回报仅用于当日业绩比较。 - 历史数据按拆股口径统一份额，现金分配通过除息日事件处理；模型只读取信号日前及当日的收益。处理不依赖未来分配调整因子。 - 所有稳健性路径在估计和回放之前截取 IS。正式规格在 OOS 固定，过去已实现的 OOS 观察可进入后续滚动窗口。IS/OOS 分界只有统计意义。 - 自检时扰动成交日的收盘价和分配额，两条路径的当日开盘成交规模保持一致；追加经扰动的未来收益后，历史区间的信号和回放结果保持一致。检查了实际样本中的 BIL 反向拆股日，并确认整列 `A
+D:  - 无独立非作者审查 - SPY 与 BIL 为事后固定、仍存续的美国 ETF，存在市场和产品选择偏差。回溯式 OOS 分界与单一美国市场样本无法替代前瞻检验。 - 日线开盘成交、分数份额、线性成本和除息日收盘入账均为简化。实盘的成交量、价差、冲击、税费、分配到账延迟及现金工具的费用和跟踪误差均未建模。 - Yahoo 行情与 FRED 利率来自当前公开历史快照，历史修订或供应商差错仍可能影响结果。两交易日滞后代理发布时间，无法覆盖补发或更正。恒定期限三个月收益率是现金与一年以内底线折现的近似，无法锁定整个年度的贴现收益。 - 原文连续时间模型、FFT 反演、固定利率、蒙特卡洛路径、日周调仓及 Omega、Kappa 和模拟终值短缺分布均未复现。月度 VaR 使用固定交易日跨度，未随假日和执行延迟修正。两状态正态模型可能在转折期估计不稳，退化后使用单状态回退，尾部、跳跃及危机相关性可能被低估。 - 底线是风险预算目标。月中缺口、低利率下的低股票敞口、利率重定价、交易成本与跌破底线后转入现金都可能削弱保护或错过随后上涨。CPPI 乘数按年度起点匹配，若当时安全垫或匹配权重为零，该年度 CPPI 乘数固定为零。 
+L: DATA_SNAPSHOTS SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+L: lower_tail_probability SR=0.365 SRx=0.262 CAGR=0.013 vol=0.036 MDD=-0.097 TO=0.593
+L: higher_tail_probability SR=0.388 SRx=0.293 CAGR=0.015 vol=0.039 MDD=-0.101 TO=0.656
+L: higher_execution_cost SR=0.373 SRx=0.274 CAGR=0.013 vol=0.037 MDD=-0.099 TO=0.606
+L: PARAM_COMBOS_TRIED: 4
+L: IS SR=0.397 SRx=0.298 CAGR=0.014 vol=0.038 MDD=-0.099 TO=0.621
+L: CPPI_IS SR=0.451 SRx=0.339 CAGR=0.015 vol=0.033 MDD=-0.099 TO=0.421
+L: OOS SR=0.924 SRx=0.580 CAGR=0.067 vol=0.073 MDD=-0.100 TO=1.135
+L: CPPI_OOS SR=0.865 SRx=0.486 CAGR=0.057 vol=0.067 MDD=-0.100 TO=0.828
+L: FULL SR=0.652 SRx=0.430 CAGR=0.035 vol=0.054 MDD=-0.100 TO=0.821
+L: CPPI_FULL SR=0.644 SRx=0.398 CAGR=0.031 vol=0.049 MDD=-0.100 TO=0.579
+L: INSURANCE_DIAGNOSTICS SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+

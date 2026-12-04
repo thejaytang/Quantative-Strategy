@@ -1,0 +1,12 @@
+# 暂缓说明：prereg 文件因署名问题暂缓，tracker/相关测试需放回后运行；文中引用的 prereg 文件暂未随包。
+# run from /workspace/handover/quant_forward
+# Q = python3 -c "import sys; sys.path.insert(0, '.'); import qfwd; from qredo.cli import main; main(sys.argv[1:])"
+# snapshot sha (qredo combined): dcb5ca7e912dd7205bf312f81358f78f5dc604b6ac723f5f4533364edd54ac77; data through 2026-12-03
+#
+# Annual look (no lockbox): the decision is the qfwd report (python3 -m qfwd report --panel data/snapshots/panel_2026-12-03.csv.gz), not qredo.
+#
+# FINAL decision only (efficacy crossing, futility/catastrophe stop, or 2036-12-31). ONCE per family, S only:
+$Q open-lockbox --prereg prereg_587_1016.md --ledger trials.csv --trial LB-H-2026-587-1016-S --snapshot results/final_dryrun_20261203/snapshot
+$Q evaluate --prereg prereg_587_1016.md --ledger trials.csv --trial LB-H-2026-587-1016-S --lockbox \
+   --returns results/final_dryrun_20261203/series_S.csv --weights results/final_dryrun_20261203/weights_S.csv --snapshot results/final_dryrun_20261203/snapshot --out results/final_dryrun_20261203/qredo_final
+# F is reported by the qfwd report (H2, fixed sequence); do NOT open a second lockbox for it (that would mark the family contaminated).

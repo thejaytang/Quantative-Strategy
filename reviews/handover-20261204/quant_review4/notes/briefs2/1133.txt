@@ -1,0 +1,18 @@
+##### 1133_signal_inference_in_financial_stock_retu
+CFG: {"strategy": "1133_signal_inference_in_financial_stock_retu", "universe": {"stocks": ["AFL", "AIG", "ALL", "AXP", "BAC", "BLK", "...(+17)"], "benchmark": "XLF", "risk_free_proxy": "BIL"}, "dates": {"data_start": "2016-01-04", "backtest_start": "2017-01-03", "is_end": "2021-12-31", "backtest_end": "2025-12-31"}, "model": {"lookback_sessions": 120, "max_weight": 0.12, "edge_modes": 2, "potential_minimum": 2.0, "temperature_fraction": 0.1, "temperature_horizon": 10.0, "null_draws": 127, "curvature_quantile": 0.9, "null_seed": 593}, "execution": {"signal_lag_sessions": 1, "commission_bps": 2.0, "slippage_bps": 5.0, "distribution_delay_sessions": 30}, "robustness": {"lookback_sessions": [100, 140], "friction_multiplier": 2.0}}
+EXEC:  - 数据源仅为 Yahoo Finance，经 `yfinance` 获取美股和 ETF 日线及公司行动。固定样本覆盖银行、券商、保险、交易所和金融信息服务企业。`BNY` 是 Yahoo 为原 `BK` 提供同一证券历史行情所用的代码。 - 行情从 2016-01-04 起缓存至 `data_cache/`，包含预热期。IS 为 2017-01-03 至 2021-12-31，OOS 为 2022-01-03 至 2025-12-31。OOS 继承 IS 期末组合状态，窗口只随时间前滚。XLF 行业 ETF 用相同周度开盘和摩擦规则建立单一资产基准，并在周度调仓时再投资已结算的分派。BIL 的同期含分派日收益只用于超额 Sharpe。 - 每周首个交易日开盘成交，目标使用此前一个交易日收盘及截至该日的除息数据。成交数量按当日开盘价和当时可用现金计算，先卖后买。每边佣金 2 bps、滑点 5 bps，按开盘成交名义金额扣减。允许份额小数，现金不计息，买入金额受可用现金约束。收盘价仅用于收盘估值及之后的信号。 - `auto_adjust=False` 保留 Yahoo 已按拆股调整的日开盘价及收盘价。窗口收益用 `(当日收盘 + 当日每份现金分派) / 前收盘 - 1`，取对数进入相关矩阵，避免在成交开盘价中隐含当日收盘价。除息日开盘前已有的份额获得分派，收盘确认应收，30 个交易日后才转成可用现金。拆股归一化在价格、分派和小数份额中采用一致单位，无额外拆股乘数。 - `n_trades` 按实际模拟买卖的标的方向计数。换手率以双边开盘成交名义额除以成交前组合价值，再按 25
+DEF:  - 无独立非作者审查 - 固定资产池由研究时回看选定，偏向存续、规模较大且具备完整行情的公司。未重建各时点的 XLF 成分、成分异动、退市及合并收益。OOS 分割为事后设定的历史留出期，涵盖论文取样期的一部分。 - 估计器使用有限的金融股截面和短窗口。论文的自平均理论面向大维数，实际收益的共波动、厚尾、时序依赖与结构变化都会破坏匹配 Wishart 谱的假设。曲率也取决于较小的主体特征值，对近奇异谱敏感。分位数门槛是工程设定，未校正连续多周与多个模式比较产生的误识别。 - 未复现论文的整段标普 500 实证、几何布朗混合、随机轨迹、温区比较或指数拟合。将论文的相关结构诊断用于配重是额外假设，最低方差也可能偏向少数金融子行业，在相关性跃迁或行业上涨时落后于 XLF。[原论文](https://arxiv.org/abs/2409.19711) - 回测以日线开盘价和固定摩擦近似撮合，允许份额小数，未模拟开盘成交容量、冲击、成交失败、证券交割约束、借贷或税收。30 个交易日是统一的分派入账近似，与真实支付时间可能不同。单股权重上限约束的是调仓目标，日内及调仓间权重会漂移。 - Yahoo
+L: ROBUSTNESS default SR=0.650 SRx=0.608 CAGR=0.128 vol=0.224 MDD=-0.435 TO=4.833
+L: ROBUSTNESS lookback_100 SR=0.651 SRx=0.609 CAGR=0.128 vol=0.224 MDD=-0.429 TO=5.819
+L: ROBUSTNESS lookback_140 SR=0.643 SRx=0.600 CAGR=0.125 vol=0.223 MDD=-0.431 TO=4.219
+L: ROBUSTNESS plain_mp_clipping SR=0.650 SRx=0.608 CAGR=0.128 vol=0.224 MDD=-0.436 TO=4.926
+L: ROBUSTNESS higher_friction SR=0.635 SRx=0.592 CAGR=0.124 vol=0.224 MDD=-0.436 TO=4.833
+L: LOOK_AHEAD_CHECK: lagged close and ex-date inputs, open-only sizing, split-adjusted units, matched IS prefix replay
+L: SPECTRAL_DIAGNOSTICS SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+L: PARAM_COMBOS_TRIED: 5
+L: IS SR=0.650 SRx=0.608 CAGR=0.128 vol=0.224 MDD=-0.435 TO=4.833
+L: OOS SR=0.772 SRx=0.537 CAGR=0.120 vol=0.164 MDD=-0.227 TO=5.586
+L: FULL SR=0.687 SRx=0.575 CAGR=0.124 vol=0.200 MDD=-0.435 TO=5.167
+L: BENCHMARK SR=0.607 SRx=0.508 CAGR=0.118 vol=0.226 MDD=-0.428 TO=0.129
+SELF: none
+

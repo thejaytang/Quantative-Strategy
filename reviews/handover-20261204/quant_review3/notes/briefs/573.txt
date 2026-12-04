@@ -1,0 +1,37 @@
+##### 573_certified_high_dimensional_wasserstein_r
+strategy: 573_certified_high_dimensional_wasserstein_r
+universe: [AAPL, MSFT, AMZN, GOOG, GOOGL, UNH, JNJ, XOM, BRK-B, JPM, BIL]
+benchmark: SPY
+risk_free_proxy: BIL
+dates:
+  price_start: '2021-09-01'
+  start: '2023-01-01'
+  is_end: '2025-12-31'
+  end: '2026-10-31'
+model:
+  lookback_sessions: 252
+  wasserstein_radius: 0.01
+  utility_tolerance: 0.001
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+robustness:
+  wasserstein_radii: [0.005, 0.02]
+  lookback_sessions: [189, 315]
+  high_cost_bps: 15.0
+
+L: ROBUSTNESS_IS radius_0.005 SR=1.395 SRx=1.079 CAGR=0.216 vol=0.148 MDD=-0.186 TO=9.190
+L: ROBUSTNESS_IS radius_0.02 SR=1.705 SRx=1.353 CAGR=0.243 vol=0.133 MDD=-0.139 TO=2.721
+L: ROBUSTNESS_IS lookback_189 SR=1.595 SRx=1.245 CAGR=0.226 vol=0.133 MDD=-0.143 TO=6.375
+L: ROBUSTNESS_IS lookback_315 SR=1.658 SRx=1.301 CAGR=0.232 vol=0.131 MDD=-0.144 TO=4.424
+L: ROBUSTNESS_IS higher_cost SR=1.586 SRx=1.233 CAGR=0.223 vol=0.132 MDD=-0.139 TO=5.274
+L: PARAM_COMBOS_TRIED: 6
+L: IS SR=1.600 SRx=1.246 CAGR=0.225 vol=0.132 MDD=-0.139 TO=5.275
+L: BENCHMARK SPY IS SR=1.433 SRx=1.128 CAGR=0.231 vol=0.153 MDD=-0.188 TO=0.999
+L: OOS SR=1.335 SRx=1.038 CAGR=0.167 vol=0.121 MDD=-0.072 TO=1.598
+L: BENCHMARK SPY OOS SR=1.092 SRx=0.814 CAGR=0.143 vol=0.130 MDD=-0.089 TO=0.000
+L: FULL SR=1.546 SRx=1.204 CAGR=0.212 vol=0.130 MDD=-0.139 TO=6.873
+L: BENCHMARK SPY FULL SR=1.366 SRx=1.066 CAGR=0.211 vol=0.149 MDD=-0.188 TO=0.999
+SELFREV: # REVIEW（Codex 自审）— 573_certified_high_dimensional_wasserstein_r - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写此策略副本。 - 审查时间：2026-11-27 17:23:09 CET（Europe/Oslo） - 结论：FAIL - 复跑：复用编排器提供的副本运行日志，本会话未再次运行策略。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/573_certified_high_dimensional_wasserstein_r_self && /workspace/investment
+

@@ -1,0 +1,83 @@
+##### 571_robust_and_sparse_portfolio_selection_qu
+strategy: 571_robust_and_sparse_portfolio_selection_qu
+universe:
+  - AAPL
+  - ABT
+  - ADBE
+  - AMGN
+  - AMZN
+  - BAC
+  - CAT
+  - CL
+  - CMCSA
+  - COP
+  - COST
+  - CSCO
+  - CVS
+  - CVX
+  - DE
+  - DIS
+  - DUK
+  - EMR
+  - FDX
+  - GILD
+  - GS
+  - HD
+  - HON
+  - IBM
+  - INTC
+  - JNJ
+  - JPM
+  - KO
+  - LLY
+  - LMT
+  - LOW
+  - MCD
+  - MDT
+  - MRK
+  - MS
+  - MSFT
+  - NEE
+  - NKE
+  - NVDA
+  - PEP
+  - PFE
+  - PG
+  - QCOM
+  - UNH
+  - UNP
+  - V
+  - VZ
+  - WFC
+  - WMT
+  - XOM
+benchmark: SPY
+risk_free: BIL
+dates:
+  price_start: '2011-07-01'
+  start: '2013-01-01'
+  is_end: '2019-12-31'
+  end: '2025-12-31'
+parameters:
+  lookback_sessions: 252
+  execution_lag_sessions: 1
+  risk_aversion: 1.0
+  uncertainty_radius: 1.0
+  position_penalty_bps: 50.0
+  penalty_cap_weight: 0.02
+  max_weight: 0.25
+  cost_bps: 5.0
+  slippage_bps: 5.0
+robustness:
+  lower_uncertainty: {uncertainty_radius: 0.75}
+  higher_uncertaint
+R:  - 默认配置和 5 个稳健性情景共 6 组参数。样本内分别把椭球半径设为 0.75、1.25，把单标的封顶惩罚设为 25 bp、75 bp，并单独检验成本和滑点各提高至 10 bp 的情景。各情景只报告样本内结果，正式结果采用配置中的默认参数。 - 滚动均值和协方差受极端行情、相关性变化和估计窗口影响。稀疏组合会集中暴露于少数个股和行业，局部求解可能得到不同的成分。复权历史可能受数据修订和企业行动处理影响。固定费率简化了价差、冲击、成交容量和税收，收盘成交也是模拟假设。 在本目录运行： ```bash python3 strategy.py ``` 
+L: IS SR=1.237 SRx=1.203 CAGR=0.232 vol=0.182 MDD=-0.208 TO=7.613
+L: BENCHMARK SPY IS SR=1.102 SRx=1.054 CAGR=0.142 vol=0.128 MDD=-0.193 TO=0.143
+L: OOS SR=0.783 SRx=0.683 CAGR=0.185 vol=0.262 MDD=-0.308 TO=7.413
+L: BENCHMARK SPY OOS SR=0.779 SRx=0.653 CAGR=0.150 vol=0.207 MDD=-0.337 TO=0.000
+L: FULL SR=0.971 SRx=0.902 CAGR=0.210 vol=0.222 MDD=-0.308 TO=7.521
+L: BENCHMARK SPY FULL SR=0.889 SRx=0.798 CAGR=0.145 vol=0.169 MDD=-0.337 TO=0.077
+L: PARAM_COMBOS_TRIED: 6
+SELFREV: # REVIEW（Codex 自审）— 571_robust_and_sparse_portfolio_selection_qu - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本审查会话未编写这份策略。 - 审查时间：2026-11-27 12:08:59 CET（Europe/Oslo） - 结论：FAIL - 复跑：`cd /workspace/codex_runs/quant_burn/review_runs/571_robust_and_sparse_portfolio_selection_qu_self && <LOCAL_STRATEGIES_DIR>/.venv/bin/
+

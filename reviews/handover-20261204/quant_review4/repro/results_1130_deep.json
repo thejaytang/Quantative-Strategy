@@ -1,0 +1,244 @@
+{
+ "variants_excess_sharpe_author_BIL": {
+  "model_alpha10 (official)": {
+   "full": 0.7543,
+   "IS": 0.3015,
+   "OOS": 1.0975
+  },
+  "model_alpha3": {
+   "full": 0.7514,
+   "IS": 0.2967,
+   "OOS": 1.0957
+  },
+  "model_alpha30": {
+   "full": 0.7575,
+   "IS": 0.3061,
+   "OOS": 1.0998
+  },
+  "trailing_vol_22d (no model)": {
+   "full": 0.7438,
+   "IS": 0.3203,
+   "OOS": 1.0642
+  },
+  "equal_weight (author bench)": {
+   "full": 0.5391,
+   "IS": 0.0448,
+   "OOS": 0.9142
+  }
+ },
+ "headline_check": {
+  "official_full": 0.7543,
+  "claimed": 0.7543104784125922,
+  "bench_full": 0.5391,
+  "bench_claimed": 0.5391036839310818
+ },
+ "boot_model_vs_trailing": {
+  "diff": 0.0106,
+  "ci95": [
+   -0.069,
+   0.093
+  ],
+  "p_one_sided": 0.407,
+  "n": 3520
+ },
+ "boot_model_vs_EW": {
+  "diff": 0.2152,
+  "ci95": [
+   0.059,
+   0.38
+  ],
+  "p_one_sided": 0.0043,
+  "n": 3520
+ },
+ "boot_trailing_vs_EW": {
+  "diff": 0.2047,
+  "ci95": [
+   0.072,
+   0.34
+  ],
+  "p_one_sided": 0.0008,
+  "n": 3520
+ },
+ "boot_OOS_model_vs_EW": {
+  "diff": 0.1833,
+  "ci95": [
+   -0.064,
+   0.433
+  ],
+  "p_one_sided": 0.0795,
+  "n": 1760
+ },
+ "boot_IS_model_vs_EW": {
+  "diff": 0.2567,
+  "ci95": [
+   0.056,
+   0.466
+  ],
+  "p_one_sided": 0.0065,
+  "n": 1760
+ },
+ "avg_weights": {
+  "IS_model": {
+   "SPY": 0.276,
+   "QQQ": 0.224,
+   "GLD": 0.237,
+   "SLV": 0.141,
+   "USO": 0.123
+  },
+  "OOS_model": {
+   "SPY": 0.275,
+   "QQQ": 0.225,
+   "GLD": 0.249,
+   "SLV": 0.152,
+   "USO": 0.099
+  },
+  "OOS_trailing": {
+   "SPY": 0.26,
+   "QQQ": 0.195,
+   "GLD": 0.273,
+   "SLV": 0.149,
+   "USO": 0.123
+  }
+ },
+ "weight_corr_model_vs_trailing": 0.8694,
+ "mean_abs_weight_diff_model_vs_trailing": 0.0726,
+ "asset_excess_sharpe": {
+  "SPY": {
+   "IS": 0.9648,
+   "OOS": 0.7754
+  },
+  "QQQ": {
+   "IS": 1.0415,
+   "OOS": 0.8601
+  },
+  "GLD": {
+   "IS": -0.1618,
+   "OOS": 0.9957
+  },
+  "SLV": {
+   "IS": -0.2653,
+   "OOS": 0.7697
+  },
+  "USO": {
+   "IS": -0.4996,
+   "OOS": 0.1062
+  }
+ },
+ "per_year": {
+  "2012": {
+   "model": 0.6309,
+   "EW": 0.4222,
+   "trailing": 0.6118
+  },
+  "2013": {
+   "model": 0.4831,
+   "EW": -0.043,
+   "trailing": 0.5245
+  },
+  "2014": {
+   "model": -0.2852,
+   "EW": -0.7652,
+   "trailing": -0.5007
+  },
+  "2015": {
+   "model": -0.4293,
+   "EW": -0.7941,
+   "trailing": -0.5701
+  },
+  "2016": {
+   "model": 0.6906,
+   "EW": 0.8773,
+   "trailing": 1.0401
+  },
+  "2017": {
+   "model": 2.2677,
+   "EW": 1.75,
+   "trailing": 2.5499
+  },
+  "2018": {
+   "model": -0.4851,
+   "EW": -0.5635,
+   "trailing": -0.4575
+  },
+  "2019": {
+   "model": 2.3699,
+   "EW": 2.2269,
+   "trailing": 2.2491
+  },
+  "2020": {
+   "model": 1.0005,
+   "EW": 0.4232,
+   "trailing": 0.6979
+  },
+  "2021": {
+   "model": 1.3113,
+   "EW": 1.3342,
+   "trailing": 1.4645
+  },
+  "2022": {
+   "model": -0.44,
+   "EW": -0.1766,
+   "trailing": -0.2413
+  },
+  "2023": {
+   "model": 1.3801,
+   "EW": 0.9699,
+   "trailing": 1.3253
+  },
+  "2024": {
+   "model": 1.532,
+   "EW": 1.2147,
+   "trailing": 1.4572
+  },
+  "2025": {
+   "model": 2.0812,
+   "EW": 1.9464,
+   "trailing": 1.9983
+  }
+ },
+ "drop_one_asset": {
+  "drop_SPY": {
+   "model_full": 0.6386,
+   "EW_full": 0.419,
+   "lead_full": 0.2196,
+   "lead_IS": 0.1749,
+   "lead_OOS": 0.251
+  },
+  "drop_QQQ": {
+   "model_full": 0.562,
+   "EW_full": 0.3523,
+   "lead_full": 0.2097,
+   "lead_IS": 0.1795,
+   "lead_OOS": 0.2346
+  },
+  "drop_GLD": {
+   "model_full": 0.7147,
+   "EW_full": 0.5022,
+   "lead_full": 0.2125,
+   "lead_IS": 0.3229,
+   "lead_OOS": 0.1352
+  },
+  "drop_SLV": {
+   "model_full": 0.8276,
+   "EW_full": 0.5436,
+   "lead_full": 0.284,
+   "lead_IS": 0.2791,
+   "lead_OOS": 0.2932
+  },
+  "drop_USO": {
+   "model_full": 0.8772,
+   "EW_full": 0.7993,
+   "lead_full": 0.0779,
+   "lead_IS": 0.164,
+   "lead_OOS": 0.0171
+  }
+ },
+ "rmse_IS": {
+  "model": 0.4132,
+  "persistence": 0.3821
+ },
+ "rmse_OOS": {
+  "model": 0.5247,
+  "persistence": 0.4169
+ }
+}

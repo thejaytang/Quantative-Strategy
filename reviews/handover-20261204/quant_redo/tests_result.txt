@@ -1,0 +1,66 @@
+Fri Dec  4 19:00:00 CET 2026
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/handover/quant_redo/.venv/bin/python
+rootdir: /workspace/handover/quant_redo
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 47 items
+
+tests/test_bootstrap_pbo.py::test_identical_series_zero_diff PASSED      [  2%]
+tests/test_bootstrap_pbo.py::test_paired_bootstrap_ci_coverage_under_null PASSED [  4%]
+tests/test_bootstrap_pbo.py::test_block_bootstrap_widens_ci_under_autocorrelation PASSED [  6%]
+tests/test_bootstrap_pbo.py::test_stationary_index_valid PASSED          [  8%]
+tests/test_bootstrap_pbo.py::test_reality_check_and_spa PASSED           [ 10%]
+tests/test_bootstrap_pbo.py::test_pbo_noise_vs_skill PASSED              [ 12%]
+tests/test_cli.py::test_power_cli_matches_plan PASSED                    [ 14%]
+tests/test_cli.py::test_register_log_check_cli PASSED                    [ 17%]
+tests/test_cli.py::test_snapshot_hash_is_enforced PASSED                 [ 19%]
+tests/test_engine_ledger_prereg.py::test_rebalance_mask_monthly PASSED   [ 21%]
+tests/test_engine_ledger_prereg.py::test_engine_no_lookahead_provider_sees_only_past PASSED [ 23%]
+tests/test_engine_ledger_prereg.py::test_engine_cash_accrues_rf_and_costs_scale_with_turnover PASSED [ 25%]
+tests/test_engine_ledger_prereg.py::test_template_prereg_is_valid PASSED [ 27%]
+tests/test_engine_ledger_prereg.py::test_prereg_rejects_bad_specs[<lambda>-fixed scalar] PASSED [ 29%]
+tests/test_engine_ledger_prereg.py::test_prereg_rejects_bad_specs[<lambda>-point_in_time] PASSED [ 31%]
+tests/test_engine_ledger_prereg.py::test_prereg_rejects_bad_specs[<lambda>-gating] PASSED [ 34%]
+tests/test_engine_ledger_prereg.py::test_prereg_rejects_bad_specs[<lambda>-start < design_end] PASSED [ 36%]
+tests/test_engine_ledger_prereg.py::test_prereg_rejects_bad_specs[<lambda>-stress] PASSED [ 38%]
+tests/test_engine_ledger_prereg.py::test_prereg_rejects_bad_specs[<lambda>-n_placebo] PASSED [ 40%]
+tests/test_engine_ledger_prereg.py::test_ledger_counts_hash_chain_and_lockbox PASSED [ 42%]
+tests/test_engine_ledger_prereg.py::test_register_refuses_double_registration PASSED [ 44%]
+tests/test_evaluate.py::test_skilled_strategy_passes_all_gates PASSED    [ 46%]
+tests/test_evaluate.py::test_same_skill_but_low_target_is_not_evaluable PASSED [ 48%]
+tests/test_evaluate.py::test_zero_skill_strategy_fails PASSED            [ 51%]
+tests/test_evaluate.py::test_zero_skill_monte_carlo_never_passes PASSED  [ 53%]
+tests/test_evaluate.py::test_ledger_N_drives_bonferroni_and_dsr PASSED   [ 55%]
+tests/test_evaluate.py::test_modified_prereg_voids_evaluation PASSED     [ 57%]
+tests/test_evaluate.py::test_sealed_lockbox_gives_interim_and_hides_lockbox PASSED [ 59%]
+tests/test_evaluate.py::test_second_lockbox_opening_cannot_give_evidence PASSED [ 61%]
+tests/test_evaluate.py::test_retro_replay_is_capped PASSED               [ 63%]
+tests/test_evaluate.py::test_missing_turnover_fails_cost_gate PASSED     [ 65%]
+tests/test_evaluate.py::test_cost_tiers_monotone_and_shuffled_weight_placebo PASSED [ 68%]
+tests/test_evaluate.py::test_pbo_gate_with_overfit_grid PASSED           [ 70%]
+tests/test_stats.py::test_norm_ppf_known_values_and_roundtrip PASSED     [ 72%]
+tests/test_stats.py::test_sharpe_annualisation_and_excess PASSED         [ 74%]
+tests/test_stats.py::test_required_years_reproduces_redo_plan_table[0.4-1-17] PASSED [ 76%]
+tests/test_stats.py::test_required_years_reproduces_redo_plan_table[0.6-68-28] PASSED [ 78%]
+tests/test_stats.py::test_required_years_reproduces_redo_plan_table[0.8-540-22] PASSED [ 80%]
+tests/test_stats.py::test_required_years_reproduces_redo_plan_table[1.0-540-14] PASSED [ 82%]
+tests/test_stats.py::test_required_years_reproduces_redo_plan_table[1.0-68-10] PASSED [ 85%]
+tests/test_stats.py::test_required_years_power_80_is_longer PASSED       [ 87%]
+tests/test_stats.py::test_expected_max_sharpe_matches_monte_carlo PASSED [ 89%]
+tests/test_stats.py::test_sharpe_se_matches_monte_carlo_fat_tails PASSED [ 91%]
+tests/test_stats.py::test_dsr_properties PASSED                          [ 93%]
+tests/test_stats.py::test_dsr_false_positive_rate_for_best_of_N_zero_skill_is_below_5pct PASSED [ 95%]
+tests/test_stats.py::test_bh_and_holm_on_benjamini_hochberg_1995_example PASSED [ 97%]
+tests/test_stats.py::test_min_track_record PASSED                        [100%]
+
+============================= slowest 8 durations ==============================
+52.52s call     tests/test_evaluate.py::test_second_lockbox_opening_cannot_give_evidence
+36.62s call     tests/test_evaluate.py::test_zero_skill_monte_carlo_never_passes
+8.81s call     tests/test_evaluate.py::test_modified_prereg_voids_evaluation
+4.01s call     tests/test_evaluate.py::test_pbo_gate_with_overfit_grid
+3.41s call     tests/test_evaluate.py::test_same_skill_but_low_target_is_not_evaluable
+3.39s call     tests/test_evaluate.py::test_zero_skill_strategy_fails
+3.32s call     tests/test_evaluate.py::test_skilled_strategy_passes_all_gates
+3.05s call     tests/test_evaluate.py::test_missing_turnover_fails_cost_gate
+======================== 47 passed in 133.11s (0:02:13) ========================

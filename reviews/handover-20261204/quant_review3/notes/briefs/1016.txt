@@ -1,0 +1,44 @@
+##### 1016_an_asymptotic_cvar_measure_of_risk_for_m
+strategy: 1016_ an_asymptotic_cvar_measure_of_risk_for_m
+universe: [SPY, TLT, GLD, VNQ]
+regime_ticker: SPY
+risk_free_proxy: BIL
+data_start: 2008-01-01
+backtest_start: 2010-01-01
+oos_start: 2018-01-01
+end_date: 2025-12-31
+rebalance: monthly_first_open
+signal_lag_sessions: 1
+initial_value: 100000.0
+commission_bps: 5.0
+slippage_bps: 5.0
+lookback_sessions: 252
+confidence: 0.90
+scenario_horizon_sessions: 21
+scenario_count: 1024
+random_seed: 437
+max_weight: 0.60
+min_regime_observations: 10
+robustness:
+  lookback_sessions: [210, 294]
+  confidence: [0.85, 0.95]
+  high_cost_commission_bps: 10.0
+  high_cost_slippage_bps: 10.0
+  include_iid: true
+
+R:  `PARAM_COMBOS_TRIED: 7`。默认规格固定在 `config.yaml`。稳健性只使用样本内数据，单独测试 210／294 日窗口、85%／95% CVaR 置信水平、取消区制的独立同分布重抽样，以及将佣金和滑点分别提高到单边 10 bp。每次只改一项或一套成本假设。最后一行的 `RESULTS_JSON` 使用默认规格。 - 信号滞后。从成交行向前截取至信号日收盘，路径模拟及优化只读这个滚动窗口。成交函数只接收开盘价，收盘价只用于该日结束估值和后续信号。 - 数据可用时间。模型只读取日线和已到除息日的分配日期与金额，未用宏观或财报数据。当日收盘数据在下个交易日开盘前才进入信号。BIL 的实现收益只用于事后统计。 - 拆股与复权。全程沿用 Yahoo 同一拆股尺度，每个标的若因未来拆股而等比例改写历史报价及每份分配，收益率和经济成交金额不变。股息独立入账，开盘数量也不由收盘复权比推导。 - 样本隔离。变体的信号与模拟止于样本内边界。样本外仅运行固定规格，每个信号重新用其已经发生的历史数据估计，并沿用连续组合的头寸与现金。 实际检查分别扰动了信号日后的收益、成交日收盘
+D:  - 无独立非作者审查 - 固定 ETF 池以当前可获得的长期存续品种事后选定，存在存续和选择偏差。样本内外分界属于回顾性研究，且样本外包含论文发表之前的日期。历史区间并非前瞻观察。 - 有限期路径和标准 CVaR 省略了论文的长期奖励阈值、指数倾斜、核密度估计与双时间尺度模拟。回测无法检验原方法的渐近性质或模拟收敛。[原论文](https://arxiv.org/abs/2405.13513) - 单一 SPY 区制代理、固定状态数和短滚动窗口可能漏掉债券、黄金或房地产的独立压力。转移概率可能在估计窗口外改变。状态内假设抽样日之间条件独立，尾部结果受历史极值、稀有状态有效样本和模拟误差影响。21 日收盘间情景也仅近似开盘至下次开盘的实际风险。 - 纯多头和满仓目标使压力期仍持有风险资产。CVaR 目标不约束预期收益或换手，固定费率只在撮合时扣除，高相关性与阶段性暴露仍可能产生集中亏损。 - 开盘价与定额滑点简化了价差、成交深度、冲击成本、零股、税务和交割。分配在除息日收盘计入现金，可能早于实付日。BIL 是短债 ETF 代理，含费率及市场价格波动。 - Yahoo 历史价格及公司行动快照可能更正，缺少逐日发布版本。拆股等比调整的抵消依赖供应商使用一致尺度，错录或漏录分配会影响收益和信号。 
+L: IS SR=1.388 SRx=1.380 CAGR=0.102 vol=0.072 MDD=-0.104 TO=1.852
+L: lookback_sessions=210 SR=1.231 SRx=1.224 CAGR=0.091 vol=0.073 MDD=-0.122 TO=2.350
+L: lookback_sessions=294 SR=1.308 SRx=1.301 CAGR=0.096 vol=0.072 MDD=-0.113 TO=1.932
+L: confidence=0.85 SR=1.320 SRx=1.313 CAGR=0.098 vol=0.073 MDD=-0.106 TO=1.969
+L: confidence=0.95 SR=1.388 SRx=1.381 CAGR=0.102 vol=0.072 MDD=-0.099 TO=1.931
+L: iid_no_regimes SR=1.426 SRx=1.418 CAGR=0.105 vol=0.072 MDD=-0.086 TO=1.410
+L: high_cost SR=1.362 SRx=1.355 CAGR=0.100 vol=0.072 MDD=-0.106 TO=1.852
+L: OOS SR=0.962 SRx=0.731 CAGR=0.100 vol=0.105 MDD=-0.240 TO=2.617
+L: FULL SR=1.117 SRx=0.980 CAGR=0.101 vol=0.090 MDD=-0.240 TO=2.234
+L: BENCHMARK IS (monthly equal weight) SR=1.075 SRx=1.067 CAGR=0.094 vol=0.087 MDD=-0.106 TO=0.442
+L: BENCHMARK OOS (monthly equal weight) SR=0.780 SRx=0.570 CAGR=0.087 vol=0.115 MDD=-0.251 TO=0.315
+L: BENCHMARK FULL (monthly equal weight) SR=0.899 SRx=0.777 CAGR=0.090 vol=0.102 MDD=-0.251 TO=0.379
+L: PARAM_COMBOS_TRIED: 7
+

@@ -1,0 +1,20 @@
+##### 984_optimizing_portfolios_with_pakistan_expo
+CFG: {"strategy": "984_ optimizing_portfolios_with_pakistan_expo", "universe": ["VWO", "IEMG", "EEM", "EEMV", "EEMS", "EWX", "VXUS", "VT"], "risk_free_proxy": "BIL", "dates": {"price_start": "2016-01-01", "start": "2019-11-13", "is_end": "2021-11-30", "end": "2024-01-19"}, "execution": {"lag_sessions": 1, "cost_bps": 5, "slippage_bps": 5, "distribution_settlement_sessions": 30}, "model": {"lookback_sessions": 252, "confidence": 0.95, "ewma_decay": 0.94, "mean_shrink": 0.75, "max_weight": 0.35, "filtered_scenarios": true}, "robustness": [{"name": "lookback_189", "model": {"lookback_sessions": 189}}, {"name": "lookback_315", "model": {"lookback_sessions": 315}}, {"name": "confidence_925", "model": {"confidence": 0.925}}, {"name": "confidence_975", "model": {"confidence": 0.975}}, {"name": "double_cost_and_slippage", "friction_multiplier": 2}, {"name": "unfiltered_historical_scenarios", "model":
+EXEC:  - 数据来自 Yahoo Finance，经 yfinance 下载美元日频开盘价、收盘价和分配事件。缓存保存未经研究处理的下载表及 UTC 下载时间。策略池取自原文表 3 的八只基金，包含 VWO、IEMG、EEM、EEMV、EEMS、EWX、VXUS、VT。BIL 仅用于计算超额夏普率，以其实现的日总收益近似短期无风险回报。 - 行情从 2016-01-01 请求，绩效期为 2019-11-13 至 2024-01-19（含）。IS 至 2021-11-30（含），OOS 自 2021-12-01 起。分界参考 MSCI 在 2021 年 11 月的市场分类调整。正式路径在分界处延续原有头寸及待结算分配，OOS 继续用当时可获得的历史数据更新联合收益情景。 - 从样本首日及此后每月首个美股交易日收盘生成目标，下一交易日开盘撮合。用撮合日开盘价、可用现金及开盘标记后的现有头寸计算成交数量。每笔买卖按成交金额计 5 bps 交易成本及 5 bps 滑点，买卖在同一开盘撮合，费用由组合支付，现金余额非负。基准使用相同策略池、调仓日期及费用。 - yfinance 使用 `auto_adjust=False`。开盘和收盘采用 Yahoo 的拆股统一计量口径，不用当日收盘价或复权因子计算开盘成交。信号和 BIL 日收益使用收盘价格加当日每份现金分配。组合在除息日收盘对原持有份额确认应收，统一延迟 30 个交易日结转现金，下一个开盘起可动用。 - 样本敏感性共 7 套策略参数，含 1 套正式参数和 6 套仅 IS 的检验。分别改用 189 和 315 日窗口、92.5% 和 97.5
+DEF:  - 无独立非作者审查 - 基金池由事后发表的表 3 和现有历史覆盖构成，存在幸存者偏差和资产池选择偏差。Yahoo 对已清算的 PAK、FM 的历史下载无有效记录。这里衡量的是存续基金池的整体分散风险，无法单独识别巴基斯坦敞口的贡献。MSCI 在 2021 年将巴基斯坦移至前沿市场，基金的国别权重可能微小、随时间改变或为零。FTSE 的调整时点也不同。[PAK 清算公告](https://www.sec.gov/Archives/edgar/data/1432353/000143235324000016/R2.htm) · [FM 清算公告](https://www.sec.gov/Archives/edgar/data/930667/000119312524286769/d917051d497.htm) · [MSCI 公告](https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=Q2cPHtWkFlk%3D) · [FTSE 公告](https://research.ftserussel
+L: IS SR=0.726 SRx=0.716 CAGR=0.145 vol=0.221 MDD=-0.319 TO=16.346
+L: BENCHMARK_IS (same-universe equal weight) SR=0.624 SRx=0.614 CAGR=0.126 vol=0.235 MDD=-0.345 TO=1.302
+L: OOS SR=-0.157 SRx=-0.369 CAGR=-0.033 vol=0.145 MDD=-0.266 TO=13.929
+L: BENCHMARK_OOS (same-universe equal weight) SR=-0.094 SRx=-0.283 CAGR=-0.028 vol=0.162 MDD=-0.272 TO=0.308
+L: FULL SR=0.360 SRx=0.270 CAGR=0.051 vol=0.186 MDD=-0.319 TO=30.276
+L: BENCHMARK_FULL (same-universe equal weight) SR=0.318 SRx=0.235 CAGR=0.045 vol=0.201 MDD=-0.345 TO=1.609
+L: lookback_189 SR=0.697 SRx=0.686 CAGR=0.137 vol=0.220 MDD=-0.319 TO=15.674
+L: lookback_315 SR=0.766 SRx=0.755 CAGR=0.155 vol=0.221 MDD=-0.319 TO=16.683
+L: confidence_925 SR=0.744 SRx=0.733 CAGR=0.149 vol=0.220 MDD=-0.319 TO=16.080
+L: confidence_975 SR=0.716 SRx=0.706 CAGR=0.144 vol=0.223 MDD=-0.319 TO=17.520
+L: double_cost_and_slippage SR=0.690 SRx=0.680 CAGR=0.136 vol=0.221 MDD=-0.320 TO=16.339
+L: unfiltered_historical_scenarios SR=0.596 SRx=0.586 CAGR=0.113 vol=0.221 MDD=-0.325 TO=9.226
+L: PARAM_COMBOS_TRIED: 7
+L: LOOK_AHEAD_SELF_CHECK: signal at close, lagged open quantities, ex-date distributions and split-adjusted prices, fixed default parameters and IS-only sensitivity
+SELF: ['PASS']  1. **高｜基金池有幸存者和事后选择偏差。** 固定池取自回测结束后发表的论文表 3，并按事后可用历史覆盖选取。八只基金均有预热期行情，现有材料无法还原当时如何选出这八只。同池等权也继承该偏差。策略未使用巴基斯坦国别权重或归因，结果仅适用于该固定池的组合表现。（`config.yaml:2`、`strategy.py:125`、`strategy.py:294`、`strategy.py:323`、`README.md:45`）[期刊论文表 3](https://www.mdpi.com/1911-8074/18/3/158#table-3) 2. **中｜样本外分界是回顾性选取。** IS 为 2019-11-13 至 2021-11-30，OOS 为 2021-12-01 至 2024-01-19。MSCI 在 2021 年 9 月已公告将于当年 11 月审查时调整分类。连续模拟在分界后延续持仓、现金和应收分配，按届时历史更新情景。敏感性只用 IS。代码未用 OOS 结果选正式参数，单次分割和事后资产池仍限制样本外结论。（`config.yaml:4`、`strategy.py
+

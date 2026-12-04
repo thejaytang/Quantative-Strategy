@@ -1,0 +1,49 @@
+##### 1110_stock_market_forecasting_using_dragan_an
+strategy: 1110_ stock_market_forecasting_using_dragan_an
+data:
+  universe: [AAPL, MSFT, AMZN, NVDA, GOOGL, TSLA]
+  benchmark: SPY
+  cash_proxy: BIL
+  warmup_start: 2013-01-01
+  backtest_start: 2015-01-01
+  oos_start: 2021-01-01
+  end: 2025-12-31
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+  top_fraction: 0.20
+model:
+  window: 3
+  training_sessions: 252
+  horizon_sessions: 21
+  width: 24
+  updates: 180
+  batch_size: 128
+  learning_rate: 0.001
+  penalty_weight: 10.0
+  penalty_noise_sd: 0.5
+  match_weight: 1.0
+  supervised_weight: 1.0
+  seed: 570
+robustness:
+  windows: [2, 4]
+  friction_multiplier: 2.0
+
+E: - 原始下载从 2013-01-02 开始用于预热。实际回测为 2015-01-02 至 2025-12-31，样本内至 2020-12-31，样本外为 2021-01-04 至 2025-12-31。`data_cache/` 保存每只标的未变换的 yfinance 表的 CSV 字节及 UTC 抓取时间。行情必须对齐 SPY 的交易日，缺少必要字段或交易日时回测停止。
+E: - Yahoo OHLC 已按拆股调整，现金分配沿用同一股本基准。回测以前一收盘接续次日开盘收益，并在除息开盘将分配计入原有头寸的回报并再投资。成交额特征用拆股口径收盘价乘成交量，再除以截至当天的 21 日均值。计算过程沿时间向前累积总回报。
+E: - 月末收盘信号默认滞后 1 个交易日，在下一个月的首个交易日开盘执行。以当日开盘估值计算数量，先卖出再买入，现金不足时同比缩减买量。单边费用与滑点各 5 bps。滑点作用于开盘参考价格，费用按滑点后的成交额收取。SPY 于共同起始日开盘买入，承担同样的单边摩擦。
+E: - 收盘标记当日收益，报告按 252 个交易日年化。换手为买卖绝对金额之和除以开盘组合价值，再按期内交易日数年化。交易笔数按有成交的标的单边变动计数。
+D:  - 无独立非作者审查 - 使用事后确定的固定六股样本，存在股票池选择与幸存者偏差。未重建历时成分股、退市或历史可入选规则。股票池集中于有长期行情的大型成长股，持仓通常仅有两只，个股和行业敞口很集中。SPY 只提供广义市场参照，无法剥离风格敞口。 - 时间分割是回顾式设定，部分样本外时期早于预印本公开日期。样本外冻结模型可隔离拟合，但不能检验实时部署、结构变化或更广股票池的表现。 - 本策略改用较小的网络、合并股票的训练样本、不同的指标定义、辅助监督损失和 21 日收益标签。未复现逐股 GRU/CNN、原始样本分割、原论文的预测误差对照或多步预测实验。对抗训练可能不稳定，默认只用一个随机种子，未测跨种子敏感性或对抗项消融。训练样本的收益标签重叠，有效独立样本数较少。 - 假定可按公开开盘参考价加固定滑点成交，并允许碎股、当期开盘卖出所得立即用于买入。简化了竞价成交、股息支付与再投资、市场冲击、现金利息、延迟、停牌、部分成交和税费。 - Yahoo 历史 OHLCV、拆股及分配事件可能追溯修订。缓存可复跑本次数据口径，但缺少当时发布版本。计算依赖 Yahoo 的价量与股本口径一致性，特殊公司行为可能产生误差。 
+L: DEFAULT  SR=1.245 SRx=1.222 CAGR=0.461 vol=0.356 MDD=-0.457 TO=13.501
+L: WINDOW 2  SR=1.526 SRx=1.503 CAGR=0.617 vol=0.357 MDD=-0.460 TO=13.611
+L: WINDOW 4  SR=1.503 SRx=1.480 CAGR=0.582 vol=0.345 MDD=-0.455 TO=13.408
+L: FRICTION 2x  SR=1.207 SRx=1.184 CAGR=0.442 vol=0.356 MDD=-0.457 TO=13.487
+L: IS strategy  SR=1.245 SRx=1.222 CAGR=0.461 vol=0.356 MDD=-0.457 TO=13.501
+L: IS benchmark  SR=0.738 SRx=0.694 CAGR=0.126 vol=0.183 MDD=-0.337 TO=0.167
+L: OOS strategy  SR=0.823 SRx=0.752 CAGR=0.301 vol=0.435 MDD=-0.563 TO=10.940
+L: OOS benchmark  SR=0.872 SRx=0.693 CAGR=0.144 vol=0.171 MDD=-0.245 TO=0.000
+L: FULL strategy  SR=1.027 SRx=0.981 CAGR=0.386 vol=0.394 MDD=-0.563 TO=12.339
+L: FULL benchmark  SR=0.796 SRx=0.693 CAGR=0.134 vol=0.178 MDD=-0.337 TO=0.091
+L: PARAM_COMBOS_TRIED: 4
+

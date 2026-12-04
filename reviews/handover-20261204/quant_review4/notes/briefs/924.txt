@@ -1,0 +1,46 @@
+##### 924_a_robust_stochastic_control_problem_with
+strategy: "924_ a_robust_stochastic_control_problem_with"
+universe: [SPY, TLT, GLD, DBC, BIL]
+risk_free: BIL
+data_start: "2007-06-01"
+start: "2009-01-02"
+is_end: "2018-12-31"
+end: "2025-12-31"
+model:
+  lookback_sessions: 252
+  horizon_sessions: 21
+  stress_window_sessions: 63
+  risk_aversion: 10.0
+  drift_error_radius: 0.50
+  risky_asset_cap: 0.55
+  covariance_stress: true
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 5.0
+  distribution_cash_lag_sessions: 21
+robustness:
+  risk_aversion: [8.0, 12.0]
+  drift_error_radius: [0.25, 0.75]
+  friction_multiplier: 2.0
+
+R:  `PARAM_COMBOS_TRIED: 7`。除默认配置外，仅在截断至 2018-12-31 的样本内行情上逐项运行 `θ=8`、`θ=12`、漂移半径 `0.25`、漂移半径 `0.75`、双倍成本与滑点，以及使用一个基准经验分布及点估计漂移的 MMV 对照。默认配置用于唯一一次正式样本外评估。 - **信号滞后。** 截至月末收盘的窗口决定权重，下一交易日开盘才成交。扰动成交日收盘及当天分配，信号和当日换手保持一致。 - **数据可用时间。** 模型只用日价格和已发生的除息分配，无外部宏观或财报发布。开盘可用资金来自已有现金和之前登记的到期应收款。当日除息额在开盘成交以后入估值。 - **拆股与复权。** 开盘、收盘和分配沿用同一拆股归一单位。检查了缓存中 BIL 在 2017-11-30 反向拆股前后的价格连续性。按资产对开盘、收盘和分配施加相同固定倍数后，权重、收益和换手保持一致。组合损益单独计入分配一次。 - **样本内外。** 正式配置事先设定。程序逐日比较完整运行的样本内前缀与物理截断运行，稳健性运行使用截断数据。样本外月末更新依然仅用届时已知的滚动窗口。 在策略目录
+D:  - 无独立非作者审查 - 固定 ETF 池为事后选定，存在存续偏差和资产选择偏差。ETF 费用反映于基金价格，投资者税负未模拟。 - 样本外切分为回顾性设定，仍受美国市场历史阶段及样本长度限制。滚动窗口内的市场、波动和利率环境无法覆盖未知冲击。月调仓在快速反转时可能错过调整，趋势反转也可能导致持续换手。 - 重叠收益有序列依赖。标准误差以近似非重叠观测数计算，漂移盒没有校准覆盖率。两个短窗口的联合分布估计噪声较大，实际协方差和尾部损失可能超出历史情景。两项不确定性的合并消融无法识别各自贡献。 - 开盘成交地点和排队、冲击、成交容量及实际交收均为简化。零碎份额、固定成本和滑点，以及用同一开盘处理买卖资金会影响结果。分配的固定现金滞后为简化，可能与实际支付日不同。BIL 有价格、分配和短期利率风险。 - Yahoo Finance 的当前回溯快照可能修订或遗漏价格与公司行为，未保存当时逐日发布的版本或真实支付日。默认对缺失资产日线报错，对所有资产都缺失的会话无法仅凭同步行情识别。 - 离散场景和约束均由本研究设定。没有实现论文的完备市场、随机系数演化、连续自融资控制、两组 BSDE 或泊松索赔再保险。论文中 MMV 与 MV 最优策略相等的定理无法直接用于这里的滚动模型。 [原论文](https://arxiv.org/abs/2408.08595) ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: official SR=0.687 SRx=0.659 CAGR=0.057 vol=0.085 MDD=-0.141 TO=3.272
+L: risk_aversion=8 SR=0.653 SRx=0.625 CAGR=0.055 vol=0.087 MDD=-0.152 TO=3.238
+L: risk_aversion=12 SR=0.717 SRx=0.687 CAGR=0.058 vol=0.083 MDD=-0.136 TO=3.298
+L: drift_error_radius=0.25 SR=0.687 SRx=0.659 CAGR=0.058 vol=0.088 MDD=-0.136 TO=3.287
+L: drift_error_radius=0.75 SR=0.708 SRx=0.678 CAGR=0.055 vol=0.080 MDD=-0.124 TO=3.692
+L: cost and slippage x2 SR=0.660 SRx=0.632 CAGR=0.054 vol=0.085 MDD=-0.146 TO=3.272
+L: one reference model with point drift SR=0.535 SRx=0.509 CAGR=0.047 vol=0.095 MDD=-0.142 TO=2.970
+L: LOOK_AHEAD_CHECK: close signal, open sizing after 1 session(s); IS prefix matched
+L: LOOK_AHEAD_CHECK: no external releases; ex-date cash delayed; split-normalized units; IS-only sensitivity
+L: IS SR=0.687 SRx=0.659 CAGR=0.057 vol=0.085 MDD=-0.141 TO=3.272
+L: BENCHMARK IS SR=0.567 SRx=0.532 CAGR=0.038 vol=0.071 MDD=-0.157 TO=0.416
+L: OOS SR=1.173 SRx=0.946 CAGR=0.132 vol=0.111 MDD=-0.164 TO=3.560
+L: BENCHMARK OOS SR=1.152 SRx=0.842 CAGR=0.095 vol=0.082 MDD=-0.149 TO=0.336
+L: FULL SR=0.911 SRx=0.789 CAGR=0.087 vol=0.097 MDD=-0.164 TO=3.391
+L: BENCHMARK FULL SR=0.827 SRx=0.669 CAGR=0.061 vol=0.075 MDD=-0.157 TO=0.383
+L: PARAM_COMBOS_TRIED: 7
+SELFREV: # REVIEW（Codex 自审）— 924_a_robust_stochastic_control_problem_with - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写该策略副本。 - 审查时间：2026-11-28 06:27:27 CET（Europe/Oslo） - 结论：PASS - 复跑：复用编排器的官方日志，本会话未启动新回测。编排器报告命令为 `cd /workspace/codex_runs/quant_burn/review_runs/924_a_robust_stochastic_control_problem_with_self && /workspace/investment
+

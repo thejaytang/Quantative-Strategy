@@ -1,0 +1,47 @@
+##### 642_fr_lux_friction_aware_regime_conditioned
+strategy: 642_fr_lux_friction_aware_regime_conditioned
+universe: [SPY, IWM, EFA, IEF, GLD, BIL]
+market_proxy: SPY
+risk_free_proxy: BIL
+data_start: '2008-01-02'
+start: '2010-01-04'
+is_end: '2018-12-31'
+end: '2025-12-31'
+signal_lag_sessions: 1
+commission_bps: 2
+slippage_bps: 3
+impact_bps: 10
+policy:
+  feature_sessions: 60
+  threshold_sessions: 252
+  threshold_quantile: 0.5
+  covariance_shrinkage: 0.25
+  risk_aversion: 12.0
+  tracking_ridge: 0.02
+  turnover_penalty: 1.0
+  illiquid_multiplier: 2.0
+  # Asset weights are in universe order. The second regime letter denotes illiquidity.
+  targets:
+    LL: [0.35, 0.15, 0.20, 0.12, 0.10, 0.08]
+    LH: [0.32, 0.08, 0.15, 0.17, 0.10, 0.18]
+    HL: [0.23, 0.07, 0.10, 0.27, 0.15, 0.18]
+    HH: [0.17, 0.03, 0.05, 0.25, 0.15, 0.35]
+    constant: [0.30, 0.10, 0.15, 0.20, 0.10, 0.15]
+robustness:
+  - {name: shorter_features, policy: {feature_sessions: 45}}
+E: - 每月首个交易日开盘调仓。默认使用前一交易日收盘可得的信号和协方差。持有部分先按隔夜变动更新，再按本次开盘价计算可买卖的份额。模拟先出售再以可用资金限制买入，允许零碎份额。收盘价只影响当日收盘估值及之后的信号。闲置现金收益为零，BIL 配置按 ETF 行情变化。
+E: - 双向佣金 2 基点，滑点通常为 3 基点，高非流动性时为 6 基点。二次冲击基准系数为 10 基点，高非流动性时放大至 20 基点。线性费率乘以实际成交额，二次冲击按开盘组合价值乘以实际交易权重的二次型扣费。策略和基准采用相同的成交时点及费率。基准为同一资产池月度等权。
+E: - 使用 `auto_adjust=False` 的 Yahoo 拆分归一化开盘价、收盘价及分派事件。现金分红与资本利得分派在除息日开盘对原持有份额按总收益口径立即再投资。市况中的成交额只用样本内无拆分的 SPY 收盘价乘成交量。不用事后股息复权的价格水平计算成交额，也不需要用成交日收盘价构造开盘复权因子。
+E: - 换手为年度化双边成交额占开盘组合价值之比。交易次数按单只 ETF 的实际成交计数。收益、波动率和夏普按每年 252 个交易日年化，超额夏普从策略日收益中减去 BIL 同日总收益。
+R:  实际运行的策略参数组合共 7 组（`PARAM_COMBOS_TRIED: 7`），含默认 1 组和仅样本内运行的 6 组。敏感性检查分别将特征窗口改为 45 或 75 日，将 L1 惩罚倍数改为 0.75 或 1.25。另将佣金、滑点和冲击系数同时翻倍，并比较一个保持区制成本但使用固定目标权重的版本。等权基准独立运行一次，不参与参数比较。正式输出始终取配置中的默认参数。 - **信号滞后**。调仓记录检查信号日期严格早于成交日，开盘仓位和当时现金决定成交数量。改动一次调仓日的收盘价与成交量后，该日开盘成交及此前路径逐项一致。 - **发布时间**。收盘价和全天成交量最早在该交易日结束后可用。除息日事件用于当日原持有份额的总收益记账。策略不使用宏观数据或修订后的财务报表作信号。 - **拆分与复权**。开盘与收盘采用同一拆分口径，现金分派随除息日生效，不使用整段历史的股息复权因子。成交额代理只允许样本内无拆分的 SPY。 - **样本切分**。稳健性计算的输入在样本内截止日物理切断。程序逐日对照默认参数的独立样本内路径与正式回测的样本内前缀，要求两者完全一致。样本外滚动特征只吸收当时
+L: ROBUSTNESS_DEFAULT SR=0.776 SRx=0.746 CAGR=0.061 vol=0.081 MDD=-0.091 TO=1.528
+L: PARAM_COMBOS_TRIED: 7
+L: EXECUTION: 192 scheduled opens, 56 with no fills; long-only and cash checked daily
+L: STRATEGY_IS SR=0.776 SRx=0.746 CAGR=0.061 vol=0.081 MDD=-0.091 TO=1.528
+L: BENCHMARK_IS SR=0.687 SRx=0.658 CAGR=0.056 vol=0.084 MDD=-0.102 TO=0.382
+L: STRATEGY_OOS SR=1.027 SRx=0.742 CAGR=0.091 vol=0.089 MDD=-0.175 TO=1.218
+L: BENCHMARK_OOS SR=1.002 SRx=0.764 CAGR=0.106 vol=0.106 MDD=-0.186 TO=0.307
+L: STRATEGY_FULL SR=0.891 SRx=0.744 CAGR=0.074 vol=0.084 MDD=-0.175 TO=1.393
+L: BENCHMARK_FULL SR=0.837 SRx=0.706 CAGR=0.078 vol=0.095 MDD=-0.186 TO=0.349
+SELFREV: # REVIEW（Codex 自审）— 642_fr_lux_friction_aware_regime_conditioned - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话审查编排器提供的副本，策略由另一会话编写。 - 审查时间：2026-11-27 19:00:20 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器提供的官方命令为 `cd /workspace/codex_runs/quant_burn/review_runs/642_fr_lux_friction_aware_regime_conditioned_self && /workspace/investment-syste
+

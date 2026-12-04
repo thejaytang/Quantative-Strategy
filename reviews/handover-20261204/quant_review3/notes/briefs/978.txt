@@ -1,0 +1,28 @@
+##### 978_convex_scalarizations_of_the_mean_varian
+strategy: '978_ convex_scalarizations_of_the_mean_varian'
+universe: [SPY, QQQ, EFA, IEF, TLT, GLD, DBC]
+risk_free: BIL
+data_start: 2007-06-01
+start: 2010-01-01
+is_end: 2017-12-31
+end: 2025-12-31
+rebalance: monthly
+lag_sessions: 1
+lookback_sessions: 500
+return_scale: 100.0
+moment_weights: [0.75, 0.125, 0.05, 0.075]
+dividend_cash_lag_sessions: 21
+cost_bps: 2.0
+slippage_bps: 3.0
+robustness:
+  skew_weights: [0.025, 0.075]
+  friction_multiplier: 2.0
+
+R:  `PARAM_COMBOS_TRIED: 5`。正式规格一组。其余四组只运行 IS，分别将偏度系数改为 0.025 和 0.075、将费用和滑点同时翻倍，以及在均值和方差系数固定时去掉两个高阶项。四组用于比较敏感性，正式规格在运行前固定。 ```bash python3 strategy.py ``` 原始 yfinance 返回表按 CSV 字节保存于 `data_cache/`，首行记录下载时间。下载使用 yfinance 1.8.0 的日线解析器及匿名 Yahoo Finance 图表端点。程序输出数据时间、价格口径、稳健性、基准、时间顺序自查以及默认参数的 `RESULTS_JSON`。 
+D:  - 无独立非作者审查 - ETF 名单事后固定，依赖基金在历史上存续及其数据完整性，存在幸存者和资产选择偏差。SPY 与 QQQ、IEF 与 TLT 的风险敞口可能重叠。 - IS/OOS 是回顾性时间分割，OOS 结果不能替代事前跟踪。 - 每个窗口的三、四阶矩容易受尾部样本和市场状态变化影响。单组权重及百分比尺度体现研究者的偏好，最优解也可能长期集中在少量资产上。 - 开盘成交、可分份额、固定线性费用和滑点、即时使用卖出所得均为模型假设。实盘开盘流动性、成交数量、结算和市场冲击可能不同。分配应收的现金释放用固定滞后估计，实际付款日和税费可能不同。 - Yahoo 历史数据可补录或修订。价格和分配使用下载时的拆股基准，历史数据缺少逐日版本。异常记录或延迟修订可能影响矩估计与归因。更换 yfinance 版本或图表端点变动可能影响重新下载。 - 原文的股票样本、FISTA、全系数网格、帕累托前沿、稀疏支持剪枝，以及杠杆和做空扩展未复现。稳健性覆盖有限，基准差异包含资产选择权重带来的风险暴露差异。 [论文](https://arxiv.org/abs/2302.10573) ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: OFFICIAL IS {"cagr": 0.07435882496767943, "ann_vol": 0.049296682072946005, "sharpe": 1.4797970833528011, "sharpe_excess": 1.4669384455271417, "max_drawdown": -0.05904839111118754, "total_return": 0.7734707039791993, "turnover": 1.3633496067078947, "n
+L: OFFICIAL OOS {"cagr": 0.048007813136220934, "ann_vol": 0.07049057522609041, "sharpe": 0.7004985412104497, "sharpe_excess": 0.3560894898131529, "max_drawdown": -0.16132002838276482, "total_return": 0.45382490869308323, "turnover": 1.3256894094014402, 
+L: OFFICIAL FULL {"cagr": 0.06110807158039022, "ann_vol": 0.06081564493403182, "sharpe": 1.005821335767428, "sharpe_excess": 0.8017094354761564, "max_drawdown": -0.16132002838276538, "total_return": 1.5783158842823748, "turnover": 1.3445288669506184, "n
+L: PARAM_COMBOS_TRIED: 5
+SELFREV: # REVIEW（Codex 自审）— 978_convex_scalarizations_of_the_mean_varian - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写这份策略副本。 - 审查时间：2026-11-28 16:46:33 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器在字节副本上执行 `cd /workspace/codex_runs/quant_burn/review_runs/978_convex_scalarizations_of_the_mean_varian_self && <LOCAL_DIR>/strategie
+

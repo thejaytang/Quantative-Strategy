@@ -1,0 +1,29 @@
+##### 781_a_krasnoselskii_mann_proximity_algorithm
+strategy: 781_a_krasnoselskii_mann_proximity_algorithm
+universe: [SPY, EFA, EEM, VNQ, IEF, TLT, LQD, GLD, DBC, BIL]
+risk_free: BIL
+data_start: 2007-07-01
+start: 2010-01-04
+is_end: 2017-12-31
+end: 2025-12-31
+signal_lag_sessions: 1
+commission_bps: 2
+slippage_bps: 3
+model:
+  lookback_months: 18
+  annual_return_floor: 0.03
+  annual_return_ceiling: 0.10
+  max_weight: 0.35
+  covariance_shrinkage: 0.10
+robustness:
+  lookback_months: [16, 20]
+  annual_return_floor: [0.02, 0.04]
+  cost_multiplier: 2
+
+L: PARAM_COMBOS_TRIED: 7
+L: IS SR=1.386 SRx=1.369 CAGR=0.042 vol=0.030 MDD=-0.043 TO=1.540
+L: OOS SR=0.744 SRx=0.246 CAGR=0.036 vol=0.049 MDD=-0.103 TO=1.834
+L: FULL SR=0.959 SRx=0.652 CAGR=0.039 vol=0.040 MDD=-0.103 TO=1.687
+L: BENCHMARK (monthly equal weight) SR=0.714 SRx=0.567 CAGR=0.058 vol=0.084 MDD=-0.186 TO=0.357
+SELFREV: # REVIEW（Codex 自审）— 781_a_krasnoselskii_mann_proximity_algorithm - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本次审查在另一会话完成，该会话未编写此策略副本。 - 审查时间：2026-11-27 19:52:57 CET（Europe/Oslo） - 结论：PASS - 复跑：已回测。本审查复用编排器在副本上的官方运行 `cd /workspace/codex_runs/quant_burn/review_runs/781_a_krasnoselskii_mann_proximity_algorithm_self && /workspace/invest
+

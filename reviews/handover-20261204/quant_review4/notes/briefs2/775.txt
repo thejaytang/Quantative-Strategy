@@ -1,0 +1,16 @@
+##### 775_semiparametric_dynamic_copula_models_for
+CFG: {"strategy": "775_semiparametric_dynamic_copula_models_for", "universe": ["SPY", "INDA", "EWH"], "risk_free": "BIL", "data_start": "2018-04-01", "backtest_start": "2019-06-01", "oos_start": "2025-05-01", "end_date": "2026-10-31", "rebalance": "monthly", "signal_lag_sessions": 1, "cost_bps": 5.0, "slippage_bps": 5.0, "model": {"lookback_sessions": 250, "scenarios": 8192, "student_df_min": 3.0, "student_df_max": 60.0, "seed": 775}, "robustness": {"lookback_sessions": [225, 275], "friction_multiplier": 2.0}}
+EXEC:  - 行情由 `yfinance` 下载公开 Yahoo Finance 日线，缓存于 `data_cache/`。配置行情区间为 2018-04-01 至 2026-10-31，实际交易日覆盖 2018-04-02 至 2026-10-30。主回测从 2019-06-03 开盘开始，之前的行情用于预热。缺失价格会中止回测。  - **信号滞后与成交**。每月最后一个交易日收盘后按该日及此前的数据生成权重。默认在下一交易日开盘成交。先用开盘价计量旧仓和可用资金，再按目标权重及双向摩擦预算确定碎片份额。当天收盘价用于成交后估值。每笔买入或卖出按成交额计 5 基点成本及 5 基点滑点，仓位和现金均非负。未调仓期间仓位随行情自然漂移。 - **数据可用时间**。信号只用美国上市标的已经结束的日线。印度、香港的市场敞口由当时已经成交的美国 ETF 价格反映。模型输入仅含价格及当时已到除息日的分配；发行方的分配日程将公告、除息、付款列为独立事件。BIL 只用于计算日度超额夏普。历史日线为抓取时版本，数据源可能事后更正行情。  ·  - **拆股与复权**。使用 Yahoo 已按拆股调整的开盘价、收盘价和分配金额。每笔分红或资本利得分配按除息日开盘价向前构建总收益序列，开盘和收盘共用当日换算因子。旧仓吸收当日分配的总收益，开盘成交的新仓从该开盘价开始计收益。这是除息日再投资近似，现金到账日期和税费未建模。 - **样本内外隔离**。样本内为 2019-06-03 至 2025-04-30，样本外为 2025-05-01 至 2026-10-30。边界晚于原始预印本发布，默认设置和对照在回测
+L: lookback_225 SR=0.506 SRx=0.380 CAGR=0.080 vol=0.188 MDD=-0.357 TO=15.884
+L: lookback_275 SR=0.507 SRx=0.380 CAGR=0.080 vol=0.186 MDD=-0.357 TO=13.220
+L: sample_covariance SR=0.428 SRx=0.301 CAGR=0.065 vol=0.188 MDD=-0.358 TO=13.529
+L: friction_2x SR=0.497 SRx=0.371 CAGR=0.078 vol=0.188 MDD=-0.356 TO=13.679
+L: IS strategy SR=0.509 SRx=0.383 CAGR=0.081 vol=0.188 MDD=-0.356 TO=13.681
+L: IS equal-weight benchmark SR=0.466 SRx=0.339 CAGR=0.072 vol=0.186 MDD=-0.349 TO=2.753
+L: OOS strategy SR=1.162 SRx=0.836 CAGR=0.138 vol=0.117 MDD=-0.106 TO=2.535
+L: OOS equal-weight benchmark SR=1.103 SRx=0.776 CAGR=0.130 vol=0.117 MDD=-0.099 TO=0.396
+L: FULL strategy SR=0.591 SRx=0.439 CAGR=0.092 vol=0.176 MDD=-0.356 TO=16.216
+L: FULL equal-weight benchmark SR=0.547 SRx=0.394 CAGR=0.083 vol=0.174 MDD=-0.349 TO=3.149
+L: PARAM_COMBOS_TRIED: 5
+SELF: ['PASS']  1. **中｜固定存续篮子。** SPY、INDA、EWH 是事后选定并贯穿全段的固定标的，README 已披露。样本外仍沿用同一篮子。报告结果适用于这三只基金，无法据此估计包含关闭基金的可选池表现。见 `config.yaml:2`、`strategy.py:324–329`、`README.md:30–31`。 2. **中｜开盘成交和再投资近似。** 策略以同一开盘价估算并模拟成交碎股份额，双边成交额计入每边 5 bp 成本与 5 bp 滑点。基准同口径。模型未模拟开盘价差和冲击的时变性、部分成交或从观察开盘价到成交的延迟。除息日开盘再投资也会把分配现金当作当时即可使用，现金实际于付款日到账。见 `config.yaml:10–11`、`strategy.py:115–121`、`strategy.py:245–267`、`strategy.py:339–343`、`strategy.py:392–394`、`README.md:27–29`。 [State Street 的分配日期说明](https://www.ssga.com/us/en/intermediary/reso
+

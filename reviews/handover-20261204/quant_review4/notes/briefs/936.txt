@@ -1,0 +1,75 @@
+##### 936_optimal_covariance_cleaning_for_heavy_ta
+strategy: 936_optimal_covariance_cleaning_for_heavy_ta
+universe:
+  # Long-running US-listed sector and industry ETFs
+  - XLB
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLU
+  - XLV
+  - XLY
+  - IAI
+  - IBB
+  - IEO
+  - IHE
+  - IHF
+  - IGV
+  - IHI
+  - ITA
+  - IYR
+  - IYT
+  - IYZ
+  - KBE
+  - KRE
+  - PBW
+  - PKB
+  - SOXX
+  - XBI
+  - XHB
+  - XME
+  - XOP
+  - XPH
+  - XRT
+  - XSD
+risk_free_ticker: BIL
+benchmark: equal_weight_monthly
+download_start: "2010-01-01"
+backtest_start: "2013-01-01"
+oos_start: "2023-07-01"
+end_exclusive: "2026-01-01"
+signal_lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 5.0
+max_weight: 0.15
+model:
+  estimator: student_t_mp
+  lookback_sessions: 252
+  degrees_of_freedom: 6.0
+robustness:
+  - {lookback_sessions: 210}
+  - {lookback_sessions: 294}
+  - {degrees_of_freedom: 4.5}
+  - {degrees_of_freedom: 8.0}
+  - {commission_bps: 4.0, slippage_bps: 10.0}
+  - {estimator: sample}
+
+D:  - 无独立非作者审查 - ETF 池按今天已知的存续基金事后固定，有选择和幸存者偏差，未纳入历史退市基金或当时可选的完整基金池。ETF 行业敞口可重复，且会随时间变化。与候选条目的标普 500 高流动性个股池相比，资产维度和噪声结构不同。 - 样本分界为回顾性设定，OOS 期间较短，无法替代前瞻检验。等权基准只能控制本资产池与交易口径，无法识别相对于其他风险因子的独立收益。 - 未复现已知总体矩阵下的有限维 Student-t KL 优化、蒙特卡洛或渐近模拟。Marchenko–Pastur 上沿在这里是经验正则化，实际收益存在时间相关性与波动聚集，复权重构及对角归一后也不严格保留原相关矩阵的全部特征向量。极端日降权可能低估危机中持续变化的相关性和风险，最低方差配置也可能长期集中于防御性行业。单只权重上限只在调仓时生效。[论文](https://arxiv.org/abs/2304.14098) - 采用可拆分数量和开盘一次性成交，未模拟开盘深度、容量、逐笔执行、税费、部分成交和佣金最低收费。除息日收盘便记可用现金，忽略除息日至实际支付日的资金占用。 - Yahoo 提供当前修订版历史报价与公司行动，缺少历史版本，可能事后订正。拆股复权价格依赖数据商口径。BIL 有基金费用、市场波动和分配时点影响，属于无风险收益近似。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: ROBUSTNESS IS {"lookback_sessions": 210} SR=0.765 SRx=0.712 CAGR=0.108 vol=0.148 MDD=-0.333 TO=2.149
+L: ROBUSTNESS IS {"lookback_sessions": 294} SR=0.755 SRx=0.703 CAGR=0.106 vol=0.149 MDD=-0.330 TO=1.846
+L: ROBUSTNESS IS {"degrees_of_freedom": 4.5} SR=0.760 SRx=0.707 CAGR=0.107 vol=0.148 MDD=-0.327 TO=1.959
+L: ROBUSTNESS IS {"degrees_of_freedom": 8.0} SR=0.762 SRx=0.709 CAGR=0.107 vol=0.148 MDD=-0.327 TO=1.910
+L: ROBUSTNESS IS {"commission_bps": 4.0, "slippage_bps": 10.0} SR=0.751 SRx=0.698 CAGR=0.105 vol=0.148 MDD=-0.327 TO=1.915
+L: ROBUSTNESS IS {"estimator": "sample"} SR=0.760 SRx=0.707 CAGR=0.107 vol=0.148 MDD=-0.330 TO=2.100
+L: OFFICIAL_PARAMETERS SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+L: STRATEGY IS SR=0.760 SRx=0.707 CAGR=0.107 vol=0.148 MDD=-0.327 TO=1.916
+L: BENCHMARK IS SR=0.683 SRx=0.643 CAGR=0.119 vol=0.192 MDD=-0.392 TO=0.489
+L: STRATEGY OOS SR=0.876 SRx=0.480 CAGR=0.102 vol=0.119 MDD=-0.140 TO=1.699
+L: BENCHMARK OOS SR=0.982 SRx=0.691 CAGR=0.157 vol=0.162 MDD=-0.208 TO=0.401
+L: STRATEGY FULL SR=0.776 SRx=0.668 CAGR=0.106 vol=0.143 MDD=-0.327 TO=1.874
+L: BENCHMARK FULL SR=0.732 SRx=0.649 CAGR=0.127 vol=0.187 MDD=-0.392 TO=0.472
+L: PARAM_COMBOS_TRIED: 7
+SELFREV: # REVIEW（Codex 自审）— 936_optimal_covariance_cleaning_for_heavy_ta - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。审查在单独会话进行，本会话未编写此策略副本。 - 审查时间：2026-11-28 13:35:59 CET（Europe/Oslo） - 结论：PASS - 复跑：复用任务指定的编排器官方日志。编排器提供的副本运行命令为 `cd /workspace/codex_runs/quant_burn/review_runs/936_optimal_covariance_cleaning_for_heavy_ta_self && /workspace/i
+

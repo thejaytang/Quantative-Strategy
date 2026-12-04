@@ -1,0 +1,20 @@
+##### 642_fr_lux_friction_aware_regime_conditioned
+CFG: {"strategy": "642_fr_lux_friction_aware_regime_conditioned", "universe": ["SPY", "IWM", "EFA", "IEF", "GLD", "BIL"], "market_proxy": "SPY", "risk_free_proxy": "BIL", "data_start": "2008-01-02", "start": "2010-01-04", "is_end": "2018-12-31", "end": "2025-12-31", "signal_lag_sessions": 1, "commission_bps": 2, "slippage_bps": 3, "impact_bps": 10, "policy": {"feature_sessions": 60, "threshold_sessions": 252, "threshold_quantile": 0.5, "covariance_shrinkage": 0.25, "risk_aversion": 12.0, "tracking_ridge": 0.02, "turnover_penalty": 1.0, "illiquid_multiplier": 2.0, "targets": {"LL": [0.35, 0.15, 0.2, 0.12, 0.1, 0.08], "LH": [0.32, 0.08, 0.15, 0.17, 0.1, 0.18], "HL": [0.23, 0.07, 0.1, 0.27, 0.15, 0.18], "HH": [0.17, 0.03, 0.05, 0.25, 0.15, 0.35], "constant": [0.3, 0.1, 0.15, 0.2, 0.1, 0.15]}}, "robustness": [{"name": "shorter_features", "policy": {"feature_sessions": 45}}, {"name": "longer_featu
+EXEC:  - 唯一行情来源是 yfinance 的 Yahoo Finance 免费日线。资产池为 SPY、IWM、EFA、IEF、GLD 和 BIL，BIL 同时作为超额夏普的现金替代基准。行情缓存及下载时间保存在 `data_cache/`。数据预热从 2008-01-02 开始，回测覆盖 2010-01-04 至 2025-12-31。样本内截至 2018-12-31，样本外从 2019-01-02 开始并承接期初资产状态。 - 每月首个交易日开盘调仓。默认使用前一交易日收盘可得的信号和协方差。持有部分先按隔夜变动更新，再按本次开盘价计算可买卖的份额。模拟先出售再以可用资金限制买入，允许零碎份额。收盘价只影响当日收盘估值及之后的信号。闲置现金收益为零，BIL 配置按 ETF 行情变化。 - 双向佣金 2 基点，滑点通常为 3 基点，高非流动性时为 6 基点。二次冲击基准系数为 10 基点，高非流动性时放大至 20 基点。线性费率乘以实际成交额，二次冲击按开盘组合价值乘以实际交易权重的二次型扣费。策略和基准采用相同的成交时点及费率。基准为同一资产池月度等权。 - 使用 `auto_adjust=False` 的 Yahoo 拆分归一化开盘价、收盘价及分派事件。现金分红与资本利得分派在除息日开盘对原持有份额按总收益口径立即再投资。市况中的成交额只用样本内无拆分的 SPY 收盘价乘成交量。不用事后股息复权的价格水平计算成交额，也不需要用成交日收盘价构造开盘复权因子。 - 换手为年度化双边成交额占开盘组合价值之比。交易次数按单只 ETF 的实际成交计数。收益、波动率和夏普按每年 252 
+L: ROBUSTNESS_DEFAULT SR=0.776 SRx=0.746 CAGR=0.061 vol=0.081 MDD=-0.091 TO=1.528
+L: ROBUSTNESS_IS: shorter_features SR=0.750 SRx=0.719 CAGR=0.058 vol=0.080 MDD=-0.090 TO=1.884
+L: ROBUSTNESS_IS: longer_features SR=0.770 SRx=0.740 CAGR=0.062 vol=0.082 MDD=-0.096 TO=1.470
+L: ROBUSTNESS_IS: weaker_turnover_penalty SR=0.777 SRx=0.747 CAGR=0.062 vol=0.081 MDD=-0.090 TO=1.659
+L: ROBUSTNESS_IS: stronger_turnover_penalty SR=0.773 SRx=0.743 CAGR=0.061 vol=0.081 MDD=-0.091 TO=1.410
+L: ROBUSTNESS_IS: higher_costs SR=0.756 SRx=0.725 CAGR=0.059 vol=0.080 MDD=-0.091 TO=1.080
+L: ROBUSTNESS_IS: constant_target SR=0.767 SRx=0.738 CAGR=0.064 vol=0.086 MDD=-0.108 TO=0.172
+L: PARAM_COMBOS_TRIED: 7
+L: LOOKAHEAD_CHECK: strictly earlier signal dates; daily close/volume released before the next open; split-normalized prices and ex-date distributions; exact IS prefix match
+L: STRATEGY_IS SR=0.776 SRx=0.746 CAGR=0.061 vol=0.081 MDD=-0.091 TO=1.528
+L: BENCHMARK_IS SR=0.687 SRx=0.658 CAGR=0.056 vol=0.084 MDD=-0.102 TO=0.382
+L: STRATEGY_OOS SR=1.027 SRx=0.742 CAGR=0.091 vol=0.089 MDD=-0.175 TO=1.218
+L: BENCHMARK_OOS SR=1.002 SRx=0.764 CAGR=0.106 vol=0.106 MDD=-0.186 TO=0.307
+L: STRATEGY_FULL SR=0.891 SRx=0.744 CAGR=0.074 vol=0.084 MDD=-0.175 TO=1.393
+L: BENCHMARK_FULL SR=0.837 SRx=0.706 CAGR=0.078 vol=0.095 MDD=-0.186 TO=0.349
+SELF: ['PASS']  1. **中｜固定存续资产池。** 六只 ETF 以事后名单贯穿全期，样本外也沿用此选择。代码缺少以当时可得信息规定基金准入、退出和清盘收益的规则。等权对照与策略共享这一局限，README 已披露（`config.yaml:2`，`strategy.py:56–68, 209–216, 339–341`，`README.md:45`）。 2. **中｜开盘执行及分派是简化假设。** 模拟取得各 ETF 当日开盘价后，用这些价格计算组合价值并按同一批开盘价成交。日线无法说明各资产取得开盘价的先后，也无法证明看到这些价格后仍能按原价完成整篮成交。分派在除息日开盘立即再投资，可能早于现金入账。README 已披露集合竞价、分派时点、结算和容量限制（`strategy.py:101–109, 230–231, 248–271`，`README.md:29–31, 45`）。 3. **低｜数据完整性检查存在缺口。** 校验检查首尾日期、唯一性、排序、已有行的有限值和正价，但未对照交易日历。若全池同漏某日，代码可能把该月首个留存日当作首个交易日。资本利得字段缺失或为空时归零，无法区分无分派与数
+

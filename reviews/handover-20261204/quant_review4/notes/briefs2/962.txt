@@ -1,0 +1,18 @@
+##### 962_mean_variance_dynamic_portfolio_allocati
+CFG: {"strategy": "962_mean_variance_dynamic_portfolio_allocati", "universe": ["SPY", "IWM", "TLT", "GLD", "BIL"], "risk_free_ticker": "BIL", "dates": {"download_start": "2007-06-01", "start": "2009-01-01", "is_end": "2017-12-31", "end": "2025-12-31"}, "execution": {"lag_sessions": 1, "commission_bps": 2.0, "slippage_bps": 3.0}, "model": {"lookback_sessions": 252, "fast_lookback_sessions": 63, "horizon_months": 4, "risk_aversion": 5.0, "slow_mean_weight": 0.33, "fast_mean_weight": 0.25, "fast_mean_decay": 0.5, "covariance_shrinkage": 0.2}, "robustness": {"horizon_months": [3, 5], "risk_aversion": [4.0, 6.0], "execution_cost_multiplier": 2.0}}
+EXEC:  - Yahoo Finance 免费日线和公司行动，通过  获取。标的为 SPY、IWM、TLT、GLD、BIL。原始返回表的全部列按每只 ETF 单独保存为 CSV，首行记录 UTC 下载时间。复跑使用 `data_cache/` 中对应的固定日期快照。若各标的交易日不一致或必需行情有缺失，程序停止并报错。 - 行情预热自 2007-06-01 起。回测日期为 2009-01-01 至 2025-12-31，以实际交易日为准。样本内截至 2017-12-31，样本外为其后至回测末日。期初为全现金，样本外承接切分前的配置和待执行目标，无期末强制平仓。 - 每月首个交易日收盘计算信号，默认下一交易日开盘成交。先按开盘价及当时现金计算数量，再卖出并用所得与可用现金按比例缩减买入。每笔分别计收 2 基点佣金和 3 基点滑点，均按开盘名义金额计收，首次建仓也收费。允许分数份额，零头现金以零利率计息。计入换手和成交笔数的最小拟交易金额为开盘组合价值的 `1e-8`。 - `auto_adjust=False`，采用 Yahoo 拆股归一化的开盘价和收盘价。股息及资本利得分配在除息日收盘记给前一交易日收盘已有的份额，供其后的交易日使用。信号使用包含当日分配的日总收益。拆股字段用于数据检查，价格和份额均使用拆股归一化单位。 - `sharpe` 采用组合日收益，`sharpe_excess` 采用扣除同期 BIL 日总收益后的序列，两者均以日序列的样本标准差及 252 个交易日年化。`turnover` 为开盘成交名义金额的买卖双边合计占开盘组合价值的比例再年化。`n_trades` 按发
+DEF:  - 无独立非作者审查 - ETF 池为事后固定选择，使用现存基金且没有逐期重建历史可投资范围，存在基金选择和幸存者偏差。SPY 和 IWM 的风险暴露有重叠。 - 样本外切分属于历史回测。ETF 范围、研究期间和默认模型是在已知历史背景下选择的，无法等同于事前冻结的前瞻测试。 - 月度回报预测基于历史均值，容易受制度变化和极端行情影响。规划期间固定协方差，仅快窗偏离按期衰减。逐期方差之和忽略跨期相关性和复利效应，权重过渡忽略未来价格漂移，风险厌恶系数变化仍可能显著改变配置。 - 开盘价视为可按固定费率成交，支持分数份额和卖出资金立即用于同一批买入。模拟省略冲击、成交量限制、税费、实际结算和分红到账日期。除息日收盘入账可能早于实际可动用日期。 - Yahoo 日线与公司行动为下载时的历史快照，可能回补或更正，未保留逐日发布时的原始版本。历史拆股归一化份额与当时经纪记录的整数份额口径有差异。BIL 含费用和价格波动，作为短债代理有跟踪误差。 - 本实现以逐期均值–方差目标近似规划。原文的终值目标、风险中性鞅建模、维纳混沌系数、梯度校准、风险厌恶匹配实验、模拟路径对照和首次建仓免佣设定均未
+L: horizon_months=3 SR=0.425 SRx=0.418 CAGR=0.042 vol=0.110 MDD=-0.194 TO=7.329
+L: horizon_months=5 SR=0.426 SRx=0.420 CAGR=0.042 vol=0.111 MDD=-0.195 TO=7.246
+L: risk_aversion=4.0 SR=0.411 SRx=0.405 CAGR=0.043 vol=0.118 MDD=-0.214 TO=7.689
+L: risk_aversion=6.0 SR=0.430 SRx=0.423 CAGR=0.040 vol=0.104 MDD=-0.178 TO=6.946
+L: execution_cost_multiplier=2.0 SR=0.468 SRx=0.461 CAGR=0.046 vol=0.109 MDD=-0.197 TO=6.094
+L: PARAM_COMBOS_TRIED: 7
+L: IS SR=0.427 SRx=0.421 CAGR=0.042 vol=0.111 MDD=-0.195 TO=7.262
+L: BENCHMARK IS SR=0.414 SRx=0.407 CAGR=0.041 vol=0.112 MDD=-0.173 TO=7.661
+L: OOS SR=0.690 SRx=0.494 CAGR=0.081 vol=0.124 MDD=-0.154 TO=7.627
+L: BENCHMARK OOS SR=0.612 SRx=0.418 CAGR=0.071 vol=0.126 MDD=-0.160 TO=8.089
+L: FULL SR=0.557 SRx=0.456 CAGR=0.060 vol=0.117 MDD=-0.195 TO=7.433
+L: BENCHMARK FULL SR=0.512 SRx=0.412 CAGR=0.055 vol=0.119 MDD=-0.173 TO=7.862
+SELF: ['PASS']  1. **严重度 中 · 事后固定选择 ETF 池。** 五只现存 ETF 从预热到样本末固定纳入，样本外结果与单期基准均受同一品种选择影响。缺少样本开始前冻结名单的证据和按历史时点处理清盘、摘牌或替换的规则，无法量化幸存者偏差或确定其影响方向。README 已披露。`config.yaml:2–9`、`strategy.py:306–329`、`README.md:47–48`。 2. **严重度 中 · 历史快照和分配到账。** 公司行动按除息日进入当期总收益，缺少公告或数据首次可用的时间戳。收盘时又把分配直接记入可动用现金，之后的调仓可能在支付日前用到这笔钱。快照回补或更正是否进入早期信号无法从现有记录判定，日志也无法定位提前入账影响了哪些成交。`strategy.py:89–106`、`strategy.py:124–140`、`strategy.py:251–268`、`README.md:34`、`README.md:50–51`。[基金发行人的除息日与支付日口径](https://www.ssga.com/us/en/institutional/resources/do
+

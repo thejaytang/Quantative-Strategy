@@ -1,0 +1,40 @@
+##### 651_multiscale_markowitz
+strategy: 651_multiscale_markowitz
+universe: [XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+risk_free_proxy: BIL
+dates:
+  warmup_start: 2018-07-02
+  start: 2019-01-02
+  oos_start: 2025-01-02
+  end: 2025-11-28
+  special_market_closures: [2018-12-05, 2025-01-09]
+model:
+  lookback_sessions: 125
+  scales: [1, 5, 21]
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+robustness:
+  - label: short_horizon_16
+    scales: [1, 5, 16]
+  - label: long_horizon_26
+    scales: [1, 5, 26]
+  - label: lookback_110
+    lookback_sessions: 110
+  - label: higher_friction
+    cost_bps: 6.0
+    slippage_bps: 9.0
+
+L: short_horizon_16 SR=0.842 SRx=0.696 CAGR=0.126 vol=0.155 MDD=-0.258 TO=3.540
+L: long_horizon_26 SR=0.847 SRx=0.702 CAGR=0.128 vol=0.157 MDD=-0.269 TO=3.692
+L: lookback_110 SR=0.873 SRx=0.727 CAGR=0.132 vol=0.156 MDD=-0.262 TO=4.130
+L: higher_friction SR=0.833 SRx=0.687 CAGR=0.125 vol=0.156 MDD=-0.262 TO=3.603
+L: STRATEGY IS SR=0.856 SRx=0.710 CAGR=0.129 vol=0.156 MDD=-0.261 TO=3.604
+L: BENCHMARK IS SR=0.685 SRx=0.542 CAGR=0.101 vol=0.159 MDD=-0.299 TO=3.342
+L: STRATEGY OOS SR=0.484 SRx=0.191 CAGR=0.060 vol=0.141 MDD=-0.114 TO=3.483
+L: BENCHMARK OOS SR=0.384 SRx=0.088 CAGR=0.045 vol=0.139 MDD=-0.113 TO=3.165
+L: STRATEGY FULL SR=0.811 SRx=0.648 CAGR=0.119 vol=0.154 MDD=-0.261 TO=3.588
+L: BENCHMARK FULL SR=0.649 SRx=0.489 CAGR=0.093 vol=0.157 MDD=-0.299 TO=3.319
+L: PARAM_COMBOS_TRIED: 6
+SELFREV: # REVIEW（Codex 自审）— 651_multiscale_markowitz - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本审查会话未编写此策略副本。 - 审查时间：2026-11-27 19:04:04 CET（Europe/Oslo） - 结论：PASS - 复跑：`cd /workspace/codex_runs/quant_burn/review_runs/651_multiscale_markowitz_self && python3 strategy.py`。编排器于 2026-11-27 19:
+

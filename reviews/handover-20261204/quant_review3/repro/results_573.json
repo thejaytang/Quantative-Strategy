@@ -1,0 +1,162 @@
+{
+ "id": "573",
+ "pool": [
+  "AAPL",
+  "MSFT",
+  "AMZN",
+  "GOOG",
+  "GOOGL",
+  "UNH",
+  "JNJ",
+  "XOM",
+  "BRK-B",
+  "JPM"
+ ],
+ "start": "2023-01-03",
+ "end": "2026-10-30",
+ "years": 3.81,
+ "author_sharpe_match": "True",
+ "strategy_turnover_ann": 1.8,
+ "default_cost_bps_per_side": 10,
+ "cost_table_excess_sharpe": [
+  {
+   "cost_bps": 0,
+   "strategy": 1.1987,
+   "EW": 1.3621,
+   "SPY": 1.0332,
+   "strat_minus_EW": -0.1634
+  },
+  {
+   "cost_bps": 5,
+   "strategy": 1.1918,
+   "EW": 1.359,
+   "SPY": 1.0332,
+   "strat_minus_EW": -0.1672
+  },
+  {
+   "cost_bps": 10,
+   "strategy": 1.1849,
+   "EW": 1.3559,
+   "SPY": 1.0332,
+   "strat_minus_EW": -0.171
+  },
+  {
+   "cost_bps": 20,
+   "strategy": 1.1711,
+   "EW": 1.3496,
+   "SPY": 1.0332,
+   "strat_minus_EW": -0.1785
+  },
+  {
+   "cost_bps": 40,
+   "strategy": 1.1433,
+   "EW": 1.3369,
+   "SPY": 1.0332,
+   "strat_minus_EW": -0.1936
+  }
+ ],
+ "full": {
+  "strategy": {
+   "n": 961,
+   "years": 3.81,
+   "sharpe": 1.5457,
+   "cagr": 0.2121,
+   "vol": 0.13,
+   "mdd": -0.1388,
+   "sharpe_ex": 1.1849,
+   "t_ex": 2.3139
+  },
+  "EW": {
+   "n": 961,
+   "years": 3.81,
+   "sharpe": 1.6888,
+   "cagr": 0.2559,
+   "vol": 0.1408,
+   "mdd": -0.15,
+   "sharpe_ex": 1.3559,
+   "t_ex": 2.6477
+  },
+  "SPY": {
+   "n": 961,
+   "years": 3.81,
+   "sharpe": 1.3487,
+   "cagr": 0.2085,
+   "vol": 0.1486,
+   "mdd": -0.1876,
+   "sharpe_ex": 1.0332,
+   "t_ex": 2.0177
+  }
+ },
+ "author_bench_vs_my_EW_corr": 0.8164,
+ "author_bench_sharpe_ex_mine": 1.0503,
+ "IS": {
+  "strategy": 1.2188,
+  "EW": 1.3528,
+  "SPY": 1.0838
+ },
+ "OOS": {
+  "strategy": 1.0527,
+  "EW": 1.3834,
+  "SPY": 0.8277
+ },
+ "boot_vs_EW": {
+  "diff": -0.171,
+  "ci95": [
+   -0.41,
+   0.051
+  ],
+  "p_one_sided": 0.9265,
+  "n": 961
+ },
+ "boot_vs_SPY": {
+  "diff": 0.1517,
+  "ci95": [
+   -0.48,
+   0.767
+  ],
+  "p_one_sided": 0.3123,
+  "n": 961
+ },
+ "boot_ci_strategy_excess": [
+  0.348,
+  2.092
+ ],
+ "skew_kurt": [
+  0.284,
+  10.525
+ ],
+ "dsr": {
+  "68": {
+   "sr0_ann": 1.225,
+   "z": -0.079,
+   "dsr": 0.4683
+  },
+  "197": {
+   "sr0_ann": 1.414,
+   "z": -0.45,
+   "dsr": 0.3265
+  },
+  "540": {
+   "sr0_ann": 1.576,
+   "z": -0.766,
+   "dsr": 0.2219
+  },
+  "1000": {
+   "sr0_ann": 1.668,
+   "z": -0.946,
+   "dsr": 0.172
+  },
+  "3140": {
+   "sr0_ann": 1.829,
+   "z": -1.261,
+   "dsr": 0.1037
+  }
+ },
+ "post_publication": {
+  "pub": "2026-08-01",
+  "days": 64,
+  "strategy": -0.671,
+  "EW": -0.2593,
+  "SPY": 0.2842
+ }
+}

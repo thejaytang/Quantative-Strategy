@@ -1,0 +1,697 @@
+{
+ "811": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [],
+  "arxiv": "2504.19980",
+  "paper_yymm": "2504",
+  "paper_year_txt": [],
+  "robust_is": {
+   "lookback_210": 0.8618010237334606,
+   "lookback_294": 0.8802143196146165,
+   "max_weight_25pct": 0.8678602520446349,
+   "max_weight_35pct": 0.8847702068790284,
+   "double_friction": 0.865184932684515
+  },
+  "re_is_sx": 0.8780094195555753,
+  "header_params": null,
+  "log_params": 6
+ },
+ "587": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    190,
+    "stamp = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ],
+   [
+    520,
+    "if sample_end >= pd.Timestamp.now(tz=\"America/New_York\").normalize().tz_localize(None):"
+   ]
+  ],
+  "arxiv": "2510.07180",
+  "paper_yymm": "2510",
+  "paper_year_txt": [
+   "2025"
+  ],
+  "robust_is": {},
+  "re_is_sx": 0.9381666367582568,
+  "header_params": 4,
+  "log_params": 4
+ },
+ "701": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    86,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2507.20039",
+  "paper_yymm": "2507",
+  "paper_year_txt": [],
+  "robust_is": {
+   "ROBUSTNESS_IS_LOOKBACK_210": 1.0197392532318859,
+   "ROBUSTNESS_IS_LOOKBACK_294": 0.8938379376387043,
+   "ROBUSTNESS_IS_LOOKBACK_120": 0.7184711207760897,
+   "ROBUSTNESS_IS_FRICTION_2X": 0.8805078851751986,
+   "STRATEGY_IS": 0.9179301977059411,
+   "STRATEGY_OOS": 0.6235590105012794,
+   "STRATEGY_FULL": 0.8592243093271341
+  },
+  "re_is_sx": 0.9179301977059411,
+  "header_params": 5,
+  "log_params": 5
+ },
+ "589": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    110,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2608.01494",
+  "paper_yymm": "2608",
+  "paper_year_txt": [],
+  "robust_is": {
+   "ROBUSTNESS_DEFAULT": 1.0232277147333986,
+   "ROBUSTNESS_calibration_window_400": 1.0360696979684532,
+   "ROBUSTNESS_calibration_window_600": 1.020818782238032,
+   "ROBUSTNESS_alpha_0.2": 1.0301256922525819,
+   "ROBUSTNESS_alpha_0.3": 1.0221931326450295,
+   "ROBUSTNESS_higher_cost": 0.9683159343256609,
+   "ROBUSTNESS_rolling_volatility": 1.0026821526764358
+  },
+  "re_is_sx": 1.0232277147333986,
+  "header_params": 7,
+  "log_params": 7
+ },
+ "590": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    102,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2510.14985",
+  "paper_yymm": "2510",
+  "paper_year_txt": [],
+  "robust_is": {
+   "default": 1.1579096604519092,
+   "shock_vol_ratio=1.15": 1.1589328355666078,
+   "shock_vol_ratio=1.35": 1.163767485815022,
+   "large_weight_drift=0.05": 1.1601926560792999,
+   "large_weight_drift=0.07": 1.1579096604519092,
+   "fixed_interval=5": 1.1521592358659696,
+   "friction_multiplier=2.0": 1.1423682552083572
+  },
+  "re_is_sx": 1.1579096604519092,
+  "header_params": 7,
+  "log_params": 7
+ },
+ "579": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    152,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2607.27461",
+  "paper_yymm": "2607",
+  "paper_year_txt": [],
+  "robust_is": {
+   "ROBUSTNESS_IS momentum_sessions=105": 1.004927945942348,
+   "ROBUSTNESS_IS momentum_sessions=147": 1.0117696101771376,
+   "ROBUSTNESS_IS slippage_bps=7": 0.9584780517324563
+  },
+  "re_is_sx": 0.9815788735838861,
+  "header_params": 4,
+  "log_params": 4
+ },
+ "706": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    127,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2309.10152",
+  "paper_yymm": "2309",
+  "paper_year_txt": [
+   "2023"
+  ],
+  "robust_is": {},
+  "re_is_sx": 0.9503533485386687,
+  "header_params": 12,
+  "log_params": 12
+ },
+ "492": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    100,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": null,
+  "paper_yymm": null,
+  "paper_year_txt": [],
+  "robust_is": {},
+  "re_is_sx": 1.1526032326623177,
+  "header_params": 4,
+  "log_params": 4
+ },
+ "668": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    124,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2412.18498",
+  "paper_yymm": "2412",
+  "paper_year_txt": [
+   "2024"
+  ],
+  "robust_is": {
+   "Default": 1.2133738014787927,
+   "Lookback 54 months": 1.0705690068944709,
+   "Lookback 66 months": 1.0566823560490632,
+   "Myopic only": 1.2022251117689142,
+   "2x costs and slippage": 1.1895690408523736
+  },
+  "re_is_sx": 1.2133738014787927,
+  "header_params": 5,
+  "log_params": 5
+ },
+ "584": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    71,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2606.10805",
+  "paper_yymm": "2606",
+  "paper_year_txt": [],
+  "robust_is": {
+   "lookback_sessions=45": 0.7447653770190668,
+   "lookback_sessions=75": 0.8936488183752315,
+   "saturation=2.0": 0.9859325973681218,
+   "saturation=5.0": 0.9482718065295891,
+   "asymmetry=0.25": 0.9773710726308239,
+   "asymmetry=0.75": 0.9562615065958622,
+   "linear_same_local_slope": 0.9674909507772593,
+   "cost_and_slippage_x2": 0.9434670257141228
+  },
+  "re_is_sx": 0.9576824583244595,
+  "header_params": 9,
+  "log_params": 9
+ },
+ "810": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [],
+  "arxiv": "2501.06701",
+  "paper_yymm": "2501",
+  "paper_year_txt": [],
+  "robust_is": {
+   "radius x0.75": 0.8350149749135245,
+   "radius x1.25": 0.8344437492995432,
+   "unconditional empirical log-optimal (section 5.1)": 0.7878362976487402,
+   "costs and slippage x2": 0.7420504394128236
+  },
+  "re_is_sx": 0.8239133342008972,
+  "header_params": null,
+  "log_params": 5
+ },
+ "585": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    119,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2511.20674",
+  "paper_yymm": "2511",
+  "paper_year_txt": [],
+  "robust_is": {},
+  "re_is_sx": 0.9467247680232598,
+  "header_params": 5,
+  "log_params": 5
+ },
+ "718": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    96,
+    "fetched_at = datetime.now(timezone.utc)"
+   ]
+  ],
+  "arxiv": "2411.08967",
+  "paper_yymm": "2411",
+  "paper_year_txt": [
+   "2024"
+  ],
+  "robust_is": {
+   "STRATEGY IS": 0.8800450229006901,
+   "EQUAL-WEIGHT BENCHMARK IS": 0.8544120172179124,
+   "STRATEGY OOS": 0.6806865008483273,
+   "EQUAL-WEIGHT BENCHMARK OOS": 0.5218569897856735,
+   "STRATEGY FULL": 0.7685938699649704,
+   "EQUAL-WEIGHT BENCHMARK FULL": 0.6665420617756532,
+   "default IS": 0.8800450229006901,
+   "lookback_210 IS": 0.6290329761990628,
+   "lookback_294 IS": 0.7798298012110569,
+   "risk_aversion_12 IS": 0.8271341424083227,
+   "risk_aversion_18 IS": 0.9054161690989727,
+   "gaussian_utility IS": 0.875652961491469,
+   "double_execution_cost IS": 0.8531014922372351
+  },
+  "re_is_sx": 0.8800450229006901,
+  "header_params": 7,
+  "log_params": 7
+ },
+ "609": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [],
+  "arxiv": "2606.00143",
+  "paper_yymm": "2606",
+  "paper_year_txt": [],
+  "robust_is": {
+   "two_regimes": 0.9336243101447423,
+   "four_regimes": 0.7531379998264746,
+   "shorter_policy_memory": 0.715581911135588,
+   "longer_policy_memory": 0.8243700614230002,
+   "higher_cost": 0.750810158636868
+  },
+  "re_is_sx": 0.7958770443149461,
+  "header_params": 6,
+  "log_params": 6
+ },
+ "667": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    102,
+    "fetched_at = datetime.now(timezone.utc)"
+   ]
+  ],
+  "arxiv": "2510.15938",
+  "paper_yymm": "2510",
+  "paper_year_txt": [],
+  "robust_is": {
+   "lookback_sessions=210": 0.9858168356771522,
+   "lookback_sessions=294": 0.9466476779456092,
+   "cost_and_slippage_x2": 0.889198785395526
+  },
+  "re_is_sx": 0.917511617323318,
+  "header_params": 4,
+  "log_params": 4
+ },
+ "578": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    98,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2607.27461",
+  "paper_yymm": "2607",
+  "paper_year_txt": [],
+  "robust_is": {
+   "default": 0.9071360770866078,
+   "return_105_sessions": 0.857592360574512,
+   "return_147_sessions": 0.9452231255733389,
+   "down_volatility_weight_0.60": 0.9254294016108559,
+   "down_volatility_weight_0.90": 0.895412442209199,
+   "double_cost_and_slippage": 0.8795587295778378
+  },
+  "re_is_sx": 0.9071360770866078,
+  "header_params": 6,
+  "log_params": 6
+ },
+ "692": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    84,
+    "fetched_at = datetime.now(timezone.utc)"
+   ]
+  ],
+  "arxiv": "2301.07318",
+  "paper_yymm": "2301",
+  "paper_year_txt": [
+   "2023"
+  ],
+  "robust_is": {
+   "ROBUSTNESS faster_volatility": 1.0949322652439784,
+   "ROBUSTNESS slower_volatility": 1.0492708508783757,
+   "ROBUSTNESS lower_confidence": 1.0713178858857928,
+   "ROBUSTNESS higher_confidence": 1.0423684008935095,
+   "ROBUSTNESS higher_cost": 1.0211835566870568
+  },
+  "re_is_sx": 1.0460344369213315,
+  "header_params": 12,
+  "log_params": 12
+ },
+ "546": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    151,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": null,
+  "paper_yymm": null,
+  "paper_year_txt": [],
+  "robust_is": {},
+  "re_is_sx": 0.8300307116763032,
+  "header_params": 8,
+  "log_params": 8
+ },
+ "818": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [],
+  "arxiv": "2406.00655",
+  "paper_yymm": "2406",
+  "paper_year_txt": [
+   "2024"
+  ],
+  "robust_is": {
+   "eta_0.5": 0.6534093270323752,
+   "eta_2": 0.7495881867412352,
+   "beta_0.4": 0.6797509925491967,
+   "beta_0.6": 0.7242106290175181,
+   "three_times_cost": 0.7011694197346756
+  },
+  "re_is_sx": 0.6998275782589509,
+  "header_params": null,
+  "log_params": 6
+ },
+ "623": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    70,
+    "fetched_at = datetime.now(timezone.utc)"
+   ]
+  ],
+  "arxiv": "2607.06702",
+  "paper_yymm": "2607",
+  "paper_year_txt": [],
+  "robust_is": {
+   "ROBUSTNESS_IS lookback_210": 0.5224223787477806,
+   "ROBUSTNESS_IS lookback_294": 0.6425535529634224,
+   "ROBUSTNESS_IS hedge_0_5": 0.5225667605354573,
+   "ROBUSTNESS_IS hedge_1_5": 0.5240867960477117,
+   "ROBUSTNESS_IS static_only": 0.5217815171964197,
+   "ROBUSTNESS_IS double_cost": 0.4908294941418838
+  },
+  "re_is_sx": 0.5235250076228765,
+  "header_params": 7,
+  "log_params": 7
+ },
+ "547": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    113,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": null,
+  "paper_yymm": null,
+  "paper_year_txt": [],
+  "robust_is": {
+   "lookback_sessions=210": 0.7780395960417693,
+   "lookback_sessions=294": 0.8762039817812762,
+   "turnover_penalty=0.1": 0.8064460534337626,
+   "turnover_penalty=0.2": 0.8491805317147679,
+   "cost_and_slippage=2x": 0.8227551444662362
+  },
+  "re_is_sx": 0.8313819904323911,
+  "header_params": 6,
+  "log_params": 6
+ },
+ "719": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    92,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2411.08967",
+  "paper_yymm": "2411",
+  "paper_year_txt": [
+   "2024"
+  ],
+  "robust_is": {
+   "lookback_sessions=189": 0.5177645503829188,
+   "lookback_sessions=315": 0.5548714724257237,
+   "risk_aversion=12": 0.5610484156476466,
+   "risk_aversion=18": 0.638393786250724,
+   "gaussian_objective": 0.6151220666684374,
+   "cost_and_slippage_x3": 0.5105294920840604
+  },
+  "re_is_sx": 0.6153502331404792,
+  "header_params": 7,
+  "log_params": 7
+ },
+ "807": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [],
+  "arxiv": "2509.23533",
+  "paper_yymm": "2509",
+  "paper_year_txt": [
+   "2025"
+  ],
+  "robust_is": {},
+  "re_is_sx": 0.8900958452508148,
+  "header_params": null,
+  "log_params": 6
+ },
+ "716": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    89,
+    "fetched_at = datetime.now(timezone.utc)"
+   ]
+  ],
+  "arxiv": "2507.04208",
+  "paper_yymm": "2507",
+  "paper_year_txt": [],
+  "robust_is": {
+   "distortion_blend_0.35": 1.2807977789501848,
+   "distortion_blend_0.65": 1.302868172185281,
+   "tail_penalty_0.20": 1.2894457620276611,
+   "tail_penalty_0.30": 1.2989943733107296,
+   "uniform_scenario_probabilities": 1.2373717473224182,
+   "triple_execution_costs": 1.2888758545824799
+  },
+  "re_is_sx": 1.3009199350230785,
+  "header_params": 14,
+  "log_params": 14
+ },
+ "656": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    128,
+    "fetched_at = datetime.now(UTC).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2302.01196",
+  "paper_yymm": "2302",
+  "paper_year_txt": [],
+  "robust_is": {
+   "shorter_window": 0.8165710845335885,
+   "longer_window": 0.7114586972247565,
+   "lower_confidence": 0.7710899250426989,
+   "higher_confidence": 0.7270712411803004,
+   "higher_friction": 0.7309549774217478
+  },
+  "re_is_sx": 0.7454790352761943,
+  "header_params": 6,
+  "log_params": 6
+ },
+ "544": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    145,
+    "fetched_at = datetime.now(UTC).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": null,
+  "paper_yymm": null,
+  "paper_year_txt": [],
+  "robust_is": {},
+  "re_is_sx": 0.7882442077866028,
+  "header_params": 6,
+  "log_params": 6
+ },
+ "673": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    110,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2312.10749",
+  "paper_yymm": "2312",
+  "paper_year_txt": [],
+  "robust_is": {},
+  "re_is_sx": 0.7827328813893402,
+  "header_params": 6,
+  "log_params": 6
+ },
+ "588": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    80,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": "2510.05377",
+  "paper_yymm": "2510",
+  "paper_year_txt": [],
+  "robust_is": {},
+  "re_is_sx": 0.8882801451284964,
+  "header_params": 7,
+  "log_params": 7
+ },
+ "339": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    307,
+    "now = datetime.now(ZoneInfo(\"America/New_York\"))"
+   ]
+  ],
+  "arxiv": null,
+  "paper_yymm": null,
+  "paper_year_txt": [],
+  "robust_is": {},
+  "re_is_sx": null,
+  "header_params": 1,
+  "log_params": null
+ },
+ "480": {
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_iloc": [],
+  "today": [
+   [
+    111,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "arxiv": null,
+  "paper_yymm": null,
+  "paper_year_txt": [],
+  "robust_is": {},
+  "re_is_sx": 0.6282113550086436,
+  "header_params": 2,
+  "log_params": 2
+ }
+}

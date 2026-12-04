@@ -1,0 +1,40 @@
+##### 1003_multivariate_range_value_at_risk_and_cov
+strategy: 1003_multivariate_range_value_at_risk_and_cov
+universe: [SPY, EFA, IEF, GLD, DBC]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: '2014-01-01'
+data_end: '2025-12-31'
+evaluation_start: '2016-01-04'
+is_end: '2023-05-31'
+lookback_sessions: 252
+lower_quantile: 0.15
+upper_quantile: 0.85
+min_range_observations: 24
+covariance_diagonal_shrinkage: 0.10
+max_weight: 0.40
+frontier_fraction: 0.50
+execution_lag_sessions: 1
+cost_bps: 3.0
+slippage_bps: 5.0
+robustness:
+  - {name: wider_range, lower_quantile: 0.10, upper_quantile: 0.90}
+  - {name: narrower_range, lower_quantile: 0.20, upper_quantile: 0.80}
+  - {name: unfiltered_moments, lower_quantile: 0.0, upper_quantile: 1.0}
+  - {name: double_costs, cost_bps: 6.0, slippage_bps: 10.0}
+
+R:  - `PARAM_COMBOS_TRIED: 5`，包含默认规格与四个样本内对照。分别将区间改为 10%–90% 和 20%–80%，使用未截取的 252 日窗口的均值和协方差，以及将手续费和滑点同时加倍。四个对照均只运行到样本内边界，官方 `RESULTS_JSON` 使用默认规格。 - 信号时点与发布时滞。模型仅使用截至月末收盘的市场日线和当期除息事件，收盘数据可得后才形成信号。成交日收盘只用于估值。模型没有使用宏观数据、财报或以 BIL 当日收益作为信号。 - 拆股与分派。报价和分派使用 Yahoo 一致的拆股单位。信号中的历史价格变化采用相邻交易日比率，统一的拆股缩放会抵消。成交数量只使用开盘价。分派在开盘成交后计入现金，BIL 使用的厂商复权价只进入绩效统计。 - 样本隔离。默认区间和配置规则先固定再运行，稳健性只使用 IS 数据。OOS 每次估计只使用该信号日及以前的窗口。 - 实测对照。截断到 IS 边界、扰动 OOS 的收盘价与分派、统一缩放资产的拆股单位，并检查期初成交量、现金、样本内结果和重复离线运行的一致性。 
+D:  - 无独立非作者审查 - 固定资产池为事后选取且覆盖全期的存续产品，可能有幸存者及资产选择偏差，缺少当时的产品名录和退市历史。 - 样本外分界为事后设置。样本期限与资产数量有限，经历的市场状态有限。滚动 OOS 仅检验这一历史路径。 - 原论文的多元 Student-t 拟合、解析矩、原始股票、上尾区间、静态前沿图和无权重约束的解均未复现。历史联合筛选会减少有效样本，常态区间会忽略尾部联动，条件均值与协方差在剧烈变盘时可能失稳。权重上限、收缩及前沿选点都影响配置。 - 简化开盘成交假设：可按同一开盘价标记和逐项成交，先卖后的资金可立即使用，支持小数份额。固定成本未建模盘口、冲击、成交容量、税和结算等待。分派于除息日成交后计入现金，实际到账可能更晚。 - Yahoo 快照可能有补录、历史报价修订和公司行动修订。数据和分派事件没有当时版本，yfinance 的公开行情接口也可能变化或限流。 - SPY 基准承担不同资产敞口，比较无法单独识别区间风险模型的作用。BIL 受费用、价格噪声及短债久期影响，是短债代理。DBC 的商品期货移仓及 GLD 的持有费用均已反映在价格历史中，相关结构风险仍存在。 
+L: ROBUSTNESS wider_range SR=0.774 SRx=0.653 CAGR=0.067 vol=0.089 MDD=-0.160 TO=2.048
+L: ROBUSTNESS narrower_range SR=0.648 SRx=0.533 CAGR=0.058 vol=0.094 MDD=-0.168 TO=3.105
+L: ROBUSTNESS unfiltered_moments SR=0.752 SRx=0.625 CAGR=0.062 vol=0.085 MDD=-0.162 TO=2.132
+L: ROBUSTNESS double_costs SR=0.715 SRx=0.596 CAGR=0.063 vol=0.091 MDD=-0.167 TO=2.296
+L: OFFICIAL JOINT_SAMPLE: min=53 median=69 skipped=0 scheduled=120
+L: IS SR=0.735 SRx=0.616 CAGR=0.065 vol=0.091 MDD=-0.166 TO=2.298
+L: BENCHMARK SPY IS SR=0.719 SRx=0.658 CAGR=0.118 vol=0.176 MDD=-0.318 TO=0.135
+L: OOS SR=1.884 SRx=1.334 CAGR=0.172 vol=0.086 MDD=-0.074 TO=2.512
+L: BENCHMARK SPY OOS SR=1.403 SRx=1.065 CAGR=0.206 vol=0.141 MDD=-0.173 TO=0.000
+L: FULL SR=1.021 SRx=0.795 CAGR=0.091 vol=0.090 MDD=-0.166 TO=2.353
+L: BENCHMARK SPY FULL SR=0.864 SRx=0.743 CAGR=0.140 vol=0.168 MDD=-0.318 TO=0.100
+L: PARAM_COMBOS_TRIED: 5
+

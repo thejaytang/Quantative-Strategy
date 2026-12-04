@@ -1,0 +1,19 @@
+##### 864_deep_generative_models_for_synthetic_fin
+CFG: {"strategy": "864_deep_generative_models_for_synthetic_fin", "universe": ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "...(+3)"], "benchmark": "SPY", "risk_free_proxy": "BIL", "data_start": "2006-09-01", "backtest_start": "2008-01-02", "oos_start": "2019-01-01", "data_end": "2024-06-28", "execution": {"signal_lag_sessions": 1, "cost_bps": 5.0, "slippage_bps": 5.0, "distribution_cash_delay_days": 60}, "model": {"lookback_sessions": 252, "block_sessions": 10, "horizon_sessions": 21, "scenarios": 2048, "seed": 532, "ewma_decay": 0.94, "ewma_min_sessions": 21, "mean_shrinkage": 0.7, "covariance_shrinkage": 0.2, "risk_aversion": 5.0, "maximum_weight": 0.3}, "robustness": [{"name": "block_8", "block_sessions": 8}, {"name": "block_12", "block_sessions": 12}, {"name": "risk_aversion_4", "risk_aversion": 4.0}, {"name": "risk_aversion_6", "risk_aversion": 6.0}, {"name": "double_cost_and_slippage", "
+EXEC:  - 从 Yahoo Finance 经 `yfinance` 下载公开日线和公司行动。行业池为 XLB、XLE、XLF、XLI、XLK、XLP、XLU、XLV、XLY。SPY 为买入持有基准，BIL 的含分配日收益为超额 Sharpe 的比较序列。下载原表连同 UTC 获取时间保存在 `data_cache/` 的 CSV，后续运行读取同一份快照。  - 行业模型预热自 2006-09-01 开始。策略回测为 2008-01-02 至 2024-06-28。样本内为 2008-01-02 至 2018-12-31，样本外为 2019-01-02 至 2024-06-28。样本外延续样本内期末的仓位，滚动模型继续接收当时已公布的数据。 - 月末最后一个交易日收盘后生成目标权重，默认在下一交易日开盘成交。以成交日开盘价和扣除摩擦后的可用资金定量，卖出所得可用于同一开盘的买入。单边费用和滑点各 5 bps，均按开盘参考价计量的成交额扣除。以小数份额模拟，现金余额有非负约束。 - 使用 Yahoo 的拆股调整开盘和收盘价，下载时设置 `auto_adjust=False`。模型使用拆股同口径的收盘价与除息日分配构造总收益率。持有到前一收盘的份额在除息日计入待付款项，60 个自然日后的首个交易日开盘允许使用该款项。现金利率为零。SPY 在首日开盘买入，并按相同费用和滑点在分配款可用时再投资。 - `n_trades` 统计正成交额的标的买卖笔数。换手率按买卖额合计占调仓前开盘组合价值的比例年化。收益率、波动率及 Sharpe 使用 252 个交易日年化，超额 Sharpe 使用同期逐日
+DEF:  - 无独立非作者审查 - 事后选取了存续且历史充足的九只行业 ETF，存在幸存者偏差和资产池选择偏差。行业分类、基金成分和行业暴露均随时间变动，固定资产池未单列后来成立的行业 ETF。 - 样本内外切点为回顾式设定，整个样本早于论文公开。样本外为同一份历史数据上的滚动模拟，行业权重和实现假设尚无前瞻样本检验。 - 使用 Yahoo 当前修订快照，缺少历史版本，不能排除历史数据更正、分配记录修订或遗漏。XLF 的房地产分拆沿用 Yahoo 的价格连续性处理，未单独模拟分拆证券的交付及处置。 - 统一的 60 日分配款到账假设简化了实际支付时间。开盘成交假设允许小数份额、卖出所得同步再投资和固定滑点，未纳入结算约束、盘口成交量、冲击、部分成交、税费或容量限制。 - 区块生成器以历史冲击及递推方差构造情景。结构变化时，历史行业关系、尾部相关性和预期收益可能失效。相邻区块重叠，模拟条数增加不会增加独立历史信息。单一随机种子也限制了对模拟误差的评估。 - 原文的 TimeGAN、VAE、ARIMA–GARCH 对照、ADF 检验、KS／Wasserstein／DTW 统计比较、GARCH Va
+L: official SR=0.484 SRx=0.459 CAGR=0.068 vol=0.163 MDD=-0.443 TO=4.544
+L: block_8 SR=0.464 SRx=0.440 CAGR=0.064 vol=0.163 MDD=-0.442 TO=4.707
+L: block_12 SR=0.492 SRx=0.468 CAGR=0.070 vol=0.164 MDD=-0.448 TO=4.505
+L: risk_aversion_4 SR=0.476 SRx=0.451 CAGR=0.067 vol=0.165 MDD=-0.448 TO=4.497
+L: risk_aversion_6 SR=0.498 SRx=0.473 CAGR=0.070 vol=0.161 MDD=-0.437 TO=4.464
+L: double_cost_and_slippage SR=0.456 SRx=0.432 CAGR=0.063 vol=0.163 MDD=-0.445 TO=4.544
+L: PARAM_COMBOS_TRIED: 6
+L: IS SR=0.484 SRx=0.459 CAGR=0.068 vol=0.163 MDD=-0.443 TO=4.544
+L: BENCHMARK SPY IS SR=0.446 SRx=0.425 CAGR=0.072 vol=0.200 MDD=-0.523 TO=0.111
+L: OOS SR=0.867 SRx=0.758 CAGR=0.154 vol=0.186 MDD=-0.304 TO=4.244
+L: BENCHMARK SPY OOS SR=0.878 SRx=0.779 CAGR=0.170 vol=0.202 MDD=-0.337 TO=0.016
+L: FULL SR=0.621 SRx=0.566 CAGR=0.096 vol=0.171 MDD=-0.443 TO=4.445
+L: BENCHMARK SPY FULL SR=0.591 SRx=0.544 CAGR=0.103 vol=0.201 MDD=-0.523 TO=0.079
+SELF: ['PASS']  1. **中｜事后固定资产池与回顾式切点。** 九只行业 ETF 从预热到样本结束均固定，README 明确说明它们是事后按存续且历史充足选出的。样本外延续样本内期末仓位及滚动状态，正式参数始终取配置值，变体仅运行至样本内结束。全部历史早于论文公开，且材料未提供参数与资产池在看过样本外前已冻结的记录。样本外指标应理解为这套回顾式设计的后段历史表现（`config.yaml:2–9,17–35`，`strategy.py:284–298,301–328,340–344`，`README.md:23,36,48–49`）。[论文提交记录](https://arxiv.org/abs/2512.21798) 2. **中｜公司行动代理可能改变收益与持仓。** XLF 于 2016-09-19 向持有人实物分配 XLRE。缓存将该事件列在 `Stock Splits`，代码沿用 Yahoo 的价格连续化处理，未登记 XLRE 份额、处置或相关摩擦，相当于让分拆价值继续留在 XLF 敞口中。普通分配则统一在除息后 60 个自然日达到条件时入账，可能早于或晚于实际可动用日（`strategy.p
+

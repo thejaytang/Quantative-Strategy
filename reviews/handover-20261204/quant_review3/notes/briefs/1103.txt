@@ -1,0 +1,39 @@
+##### 1103_implementing_portfolio_risk_management_a
+strategy: 1103_implementing_portfolio_risk_management_a
+universe: [SPY, EFA, EEM, IEF, TLT, LQD, HYG, GLD]
+benchmark_weights: {SPY: 0.60, IEF: 0.40}
+risk_free_ticker: BIL
+dates:
+  data_start: '2008-01-02'
+  backtest_start: '2010-01-01'
+  is_end: '2017-12-31'
+  backtest_end: '2025-12-31'
+lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+model:
+  lookback_sessions: 252
+  risk_horizon_sessions: 21
+  max_weight: 0.60
+  tracking_penalty: 1.0
+  turnover_penalty_multiplier: 1.0
+  factor_bounds:
+    equity: [0.30, 0.50]
+    treasury: [0.20, 0.75]
+    credit: [-0.25, 0.35]
+    gold: [-0.15, 0.25]
+robustness:
+  lookback_sessions: [210, 294]
+  equity_beta_caps: [0.45, 0.55]
+  cost_multiplier: 2.0
+
+R:  共运行 **6** 组策略参数。正式配置占一组。其余五组仅使用截断于样本内的数据，分别把风险估计窗口改为 210 或 294 个交易日、把股票因子上限改为 0.45 或 0.55，以及同时将费用和滑点翻倍。正式配置在回测前固定；样本内变体只用于敏感性报告。独立的 60/40 基准不参与参数试验。 - **信号滞后。** 按实际交易日向前索引，估计窗口和调仓前权重均结束于信号日收盘。修改成交日收盘的检查覆盖了信号、目标和成交数量。 - **数据可得时间。** 模型只用已收盘的 ETF 行情和截至信号日已发生的除息分派；不使用宏观数据、财报或事后公布的成分变化。BIL 当日收益在评估环节才使用。分派到账日的简化见下文。 - **拆股调整。** 检查按证券改变拆股调整单位时，持有收益和成交金额保持一致。这样后续拆股使旧价格及份额单位发生同比例变化时，不影响早期信号及组合收益。 - **样本隔离。** 检查官方路径在截断样本外数据后，样本内每日结果保持一致。滚动估计不做全样本拟合，稳健性变体不进入样本外。 
+D:  - 无独立非作者审查 - ETF 工具池由研究时回看确定，固定使用今天仍有可用历史的基金，存在筛选和幸存偏差。样本内外分界为回顾性设定，样本外属于历史检验。 - Yahoo 日线、分派与拆股记录可能在事后修订或漏报，没有逐日历史快照可对照。策略使用所有 ETF 共同的报价日期；若供应商对整天均漏报，单靠该快照无法识别。 - 开盘模型假定可用各 ETF 的开盘价即时完成全部成交，允许碎股，并假定卖出资金即时可用。模拟采用固定比例费用与滑点，省略了开盘价异步、成交排队、冲击成本、部分成交和结算时差。现金分派在除息日直接进入模拟现金，省略实际派息等待、税费及应收款；现金也不计息。 - 论文的逐券定价敏感度、信用 DV01、利率曲线与逐券利差、非对称买卖费用、独立对冲工具池和日内场景均未复现。ETF 代理含久期、流动性及其它交叉暴露，尤其 HYG 减 IEF 只是信用代理。模型假设残差互不相关并线性缩放日度协方差，无法刻画尾部相关与暴露突变。多头及单只权重约束限制了能达到的对冲幅度。 
+L: IS SR=1.539 SRx=1.525 CAGR=0.082 vol=0.052 MDD=-0.055 TO=0.194
+L: BENCHMARK_IS SR=1.286 SRx=1.277 CAGR=0.102 vol=0.078 MDD=-0.083 TO=0.323
+L: OOS SR=0.793 SRx=0.503 CAGR=0.065 vol=0.084 MDD=-0.195 TO=0.093
+L: BENCHMARK_OOS SR=0.829 SRx=0.618 CAGR=0.093 vol=0.115 MDD=-0.212 TO=0.234
+L: FULL SR=1.051 SRx=0.873 CAGR=0.074 vol=0.070 MDD=-0.195 TO=0.144
+L: BENCHMARK_FULL SR=0.996 SRx=0.869 CAGR=0.097 vol=0.098 MDD=-0.212 TO=0.278
+L: PARAM_COMBOS_TRIED: 6
+

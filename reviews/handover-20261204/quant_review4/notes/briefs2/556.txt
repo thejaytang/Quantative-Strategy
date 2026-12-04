@@ -1,0 +1,19 @@
+##### 556_unified_approach_to_portfolio_optimizati
+CFG: {"strategy": "556_ unified_approach_to_portfolio_optimizati", "universe": ["XLE", "XOM", "CVX", "COP"], "benchmark": "XLE", "risk_free_proxy": "BIL", "dates": {"data_start": "2007-06-01", "backtest_start": "2010-01-01", "is_end": "2017-12-31", "backtest_end": "2025-12-31"}, "execution": {"lag_sessions": 1, "cost_bps": 5.0, "slippage_bps": 5.0}, "model": {"lookback_sessions": 504, "risk_aversion": 0.5, "max_weight": 0.5, "upper_tail_quantile": 0.9, "tail_width_std": 0.25, "tail_tilt": 0.5, "tail_loss_weight": 1.0, "moment_scales": [1.0, 1.0, 1.0, 3.0]}, "robustness": {"lookback_sessions": [420, 588], "tail_tilt": [0.25, 0.75], "cost_multiplier": 2.0, "include_mean_variance_only": true}}
+EXEC:  - 固定资产池为 XLE、XOM、CVX、COP。XLE 买入并持有作为基准，BIL 的同期日收益用于计算超额夏普比率。 - 日线取自 yfinance，使用 `auto_adjust=True` 的收盘价计算总收益，包含拆股及分红调整。价格与抓取时间缓存在 `data_cache/`。自 2007-06-01 起下载，用于滚动窗口预热。评估区间为 2010-01-04 至 2025-12-31。样本内截止于 2017-12-31，之后为样本外。两段结果来自同一条连续模拟路径。 - 每月第一个交易日收盘后计算信号。默认在下一交易日收盘执行，当天的价格变动仍按执行前的权重计入。初次执行前使用零利息现金。XLE 基准在同一天建仓。信号仅用已收盘的价格，BIL 仅用于事后计算指标。 - 每次买卖按各自成交额计 5 个基点的交易成本和 5 个基点的滑点。组合根据价格变化自然漂移，换手率为年化双边成交额占执行前组合价值的比例。交易次数按单资产成交笔数统计，年化采用 252 个交易日。 
+L: lookback=420 SR=0.464 SRx=0.462 CAGR=0.075 vol=0.198 MDD=-0.447 TO=3.254
+L: lookback=588 SR=0.349 SRx=0.346 CAGR=0.051 vol=0.199 MDD=-0.464 TO=3.120
+L: tail_tilt=0.25 SR=0.444 SRx=0.441 CAGR=0.069 vol=0.190 MDD=-0.436 TO=2.755
+L: tail_tilt=0.75 SR=0.370 SRx=0.367 CAGR=0.056 vol=0.202 MDD=-0.480 TO=3.461
+L: mean_variance_only SR=0.453 SRx=0.450 CAGR=0.069 vol=0.185 MDD=-0.394 TO=1.109
+L: cost_and_slippage_multiplier=2 SR=0.378 SRx=0.375 CAGR=0.056 vol=0.197 MDD=-0.465 TO=3.409
+L: IS SR=0.395 SRx=0.392 CAGR=0.060 vol=0.197 MDD=-0.462 TO=3.410
+L: OOS SR=0.464 SRx=0.389 CAGR=0.103 vol=0.324 MDD=-0.599 TO=1.813
+L: FULL SR=0.426 SRx=0.379 CAGR=0.081 vol=0.268 MDD=-0.650 TO=2.612
+L: BENCHMARK: XLE buy and hold
+L: BENCHMARK_IS SR=0.324 SRx=0.321 CAGR=0.048 vol=0.218 MDD=-0.467 TO=0.125
+L: BENCHMARK_OOS SR=0.382 SRx=0.305 CAGR=0.073 vol=0.318 MDD=-0.668 TO=0.000
+L: BENCHMARK_FULL SR=0.352 SRx=0.307 CAGR=0.060 vol=0.273 MDD=-0.713 TO=0.063
+L: PARAM_COMBOS_TRIED: 7
+SELF: ['FAIL']  1. **严重度 高｜用成交日收盘价反推调仓量。** `strategy.py:245–266` 在同一次收盘执行中，先用成交日收盘收益更新旧仓，再据此反解扣费后的目标仓位差额，并直接令成交后权重等于目标。该顺序违反成交数量规则，构成本版 FAIL 的直接原因。信号至成交的日期间隔符合 `README.md:23`，但该行未披露按成交日收盘反推数量。 2. **严重度 中｜资产池事后选取了存续标的。** `config.yaml:2–4`、`strategy.py:78–88,326–332,345–347`。配置将同一名单用于全段，要求各标的在保留的日期均有有效报价，并无历史入选规则或退市处置。README 已披露幸存者偏差和行业选择偏差（`README.md:21,32`）。 3. **严重度 中｜样本外是回溯式时间切分。** `config.yaml:6–10`、`strategy.py:292–300,337–367`、`README.md:22,28,32`。评估覆盖 2010-01-04 至 2025-12-31，样本内截止 2017-12-31，其后为样本外。样本外延续
+

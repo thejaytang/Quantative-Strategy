@@ -1,0 +1,18 @@
+##### 1001_value_at_risk_based_portfolio_insurance
+CFG: {"strategy": "1001_value_at_risk_based_portfolio_insurance", "universe": {"equity": "SPY", "excess_reference": "BIL", "cash_rate": "DGS3MO"}, "data_start": "2006-01-01", "backtest_start": "2008-01-01", "is_end": "2018-12-31", "end": "2025-12-31", "initial_capital": 100.0, "floor_fraction": 1.0, "max_equity_weight": 1.0, "lookback_sessions": 252, "var_horizon_sessions": 21, "tail_probability": 0.05, "signal_lag_sessions": 1, "rate_publication_lag_sessions": 2, "max_rate_age_calendar_days": 10, "fee_bps": 2.0, "slippage_bps": 3.0, "robustness": [{"label": "lower_tail_probability", "tail_probability": 0.035}, {"label": "higher_tail_probability", "tail_probability": 0.065}, {"label": "higher_execution_cost", "fee_bps": 5.0, "slippage_bps": 10.0}]}
+EXEC:  - **市场与样本**。Yahoo Finance 的 SPY（日度风险资产）与 BIL（超额夏普参照），通过 yfinance（Apache-2.0）获取。FRED 的 DGS3MO（美国三个月期国债恒定期限收益率，美国公共领域，来源要求署名）用作合成美元现金计息和底线折现。 ·  ·  ·  - **区间**。下载预热行情自 2006-01-01 起，回测配置区间为 2008-01-01 至 2025-12-31。IS 截至 2018-12-31，OOS 自 2019-01-01 起，均按实际交易日计。正式回测是一条连续路径，模型在 OOS 继续按相同规则用当时已有的数据滚动拟合。 - **信号与成交**。默认在每月首个交易日的前一交易日收盘形成信号，月初开盘按当时开盘价和可用资金计算分数份额。费用和滑点分别为每边 2 和 3 bps，按实际成交额扣除。计息基于上一收盘可得利率，按日历时间分为隔夜和日内。BIL 仅作收益参照。合成现金无需下单并受非负约束。 - **价格与公司行动**。使用 `auto_adjust=False` 的 Yahoo 拆股调整口径开盘价与收盘价。SPY 估计收益和 BIL 参照以当日收盘加每份分配额、除以前收盘计算；SPY 的模拟现金在除息日收盘按隔夜份额入账。历史 `Adj Close` 留在原始缓存，模型和成交均弃用该列。yfinance 返回的原表直接写 CSV；FRED 保留下载的 CSV 字节；两者第一行记录实际获取时间。 - **利率发布时间**。H.15 通常于美国东部时间 16:15 发布。每个收盘可用的 DGS3MO 观测日须
+DEF:  - 无独立非作者审查 - SPY 与 BIL 为事后固定、仍存续的美国 ETF，存在市场和产品选择偏差。回溯式 OOS 分界与单一美国市场样本无法替代前瞻检验。 - 日线开盘成交、分数份额、线性成本和除息日收盘入账均为简化。实盘的成交量、价差、冲击、税费、分配到账延迟及现金工具的费用和跟踪误差均未建模。 - Yahoo 行情与 FRED 利率来自当前公开历史快照，历史修订或供应商差错仍可能影响结果。两交易日滞后代理发布时间，无法覆盖补发或更正。恒定期限三个月收益率是现金与一年以内底线折现的近似，无法锁定整个年度的贴现收益。 - 原文连续时间模型、FFT 反演、固定利率、蒙特卡洛路径、日周调仓及 Omega、Kappa 和模拟终值短缺分布均未复现。月度 VaR 使用固定交易日跨度，未随假日和执行延迟修正。两状态正态模型可能在转折期估计不稳，退化后使用单状态回退，尾部、跳跃及危机相关性可能被低估。 - 底线是风险预算目标。月中缺口、低利率下的低股票敞口、利率重定价、交易成本与跌破底线后转入现金都可能削弱保护或错过随后上涨。CPPI 乘数按年度起点匹配，若当时安全垫或匹配权重为零，该年度 
+L: DATA_SNAPSHOTS SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+L: lower_tail_probability SR=0.365 SRx=0.262 CAGR=0.013 vol=0.036 MDD=-0.097 TO=0.593
+L: higher_tail_probability SR=0.388 SRx=0.293 CAGR=0.015 vol=0.039 MDD=-0.101 TO=0.656
+L: higher_execution_cost SR=0.373 SRx=0.274 CAGR=0.013 vol=0.037 MDD=-0.099 TO=0.606
+L: PARAM_COMBOS_TRIED: 4
+L: IS SR=0.397 SRx=0.298 CAGR=0.014 vol=0.038 MDD=-0.099 TO=0.621
+L: CPPI_IS SR=0.451 SRx=0.339 CAGR=0.015 vol=0.033 MDD=-0.099 TO=0.421
+L: OOS SR=0.924 SRx=0.580 CAGR=0.067 vol=0.073 MDD=-0.100 TO=1.135
+L: CPPI_OOS SR=0.865 SRx=0.486 CAGR=0.057 vol=0.067 MDD=-0.100 TO=0.828
+L: FULL SR=0.652 SRx=0.430 CAGR=0.035 vol=0.054 MDD=-0.100 TO=0.821
+L: CPPI_FULL SR=0.644 SRx=0.398 CAGR=0.031 vol=0.049 MDD=-0.100 TO=0.579
+L: INSURANCE_DIAGNOSTICS SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+SELF: none
+

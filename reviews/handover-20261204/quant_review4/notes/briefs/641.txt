@@ -1,0 +1,32 @@
+##### 641_sharpening_shapley_allocation_from_basel
+strategy: '641_sharpening_shapley_allocation_from_basel'
+universe: [SPY, EFA, EEM, IEF, LQD, GLD, DBC, VNQ]
+risk_free: BIL
+data_start: '2008-01-01'
+start: '2010-01-04'
+is_end: '2017-12-31'
+end: '2026-10-30'
+rebalance: monthly
+lag_sessions: 1
+distribution_cash_lag_sessions: 20
+lookback_sessions: 252
+es_confidence: 0.975
+risk_floor_fraction: 0.25
+max_weight: 0.30
+cost_bps: 3.0
+slippage_bps: 5.0
+robustness:
+  lookback_sessions: [210, 294]
+  es_confidence: [0.97, 0.98]
+  higher_slippage_bps: 15.0
+
+R:  - `PARAM_COMBOS_TRIED: 7`。含预先指定的正式配置及 6 组单项变动。IS 检查窗口 210／294 日、置信度 97%／98%、滑点提高到 15 bps，以及用单资产 ES 倒数替代 Shapley 贡献。稳健性仅计算 IS，正式配置固定，OOS 指标不参与选择。等权基准为固定对照。 - 信号滞后。权重只读月末收盘及更早的收益，成交日至少晚一个交易日，数量只用当日开盘价及之前的信息，成交日收盘只用于盘后估值。 - 数据发布时间。策略没有宏观或财务报表信号。日线及除息信息在当日收盘后进入信号，BIL 仅用于统计。以较新的行情快照复盘仍可能受供应商历史修订影响。 - 拆股与分配。模拟使用同口径拆股价格相邻日比率及同口径分配。以后来拆股产生的共同价格缩放不会改变比率或开盘成交名义额。分配在除息收盘确认，开盘定量不读取成交日收盘或使用当天应收款。 - IS／OOS 切分。稳健性输入截断在 IS 结束日。正式策略滚动使用当时已知情景，OOS 不重置组合，也没有全样本拟合。 
+L: lookback_210 SR=0.750 SRx=0.740 CAGR=0.044 vol=0.060 MDD=-0.093 TO=0.916
+L: lookback_294 SR=0.857 SRx=0.847 CAGR=0.050 vol=0.059 MDD=-0.094 TO=0.727
+L: es_confidence_0.97 SR=0.817 SRx=0.807 CAGR=0.047 vol=0.059 MDD=-0.093 TO=0.789
+L: es_confidence_0.98 SR=0.785 SRx=0.775 CAGR=0.046 vol=0.060 MDD=-0.097 TO=0.859
+L: higher_slippage SR=0.785 SRx=0.775 CAGR=0.046 vol=0.060 MDD=-0.095 TO=0.824
+L: inverse_standalone_es SR=0.823 SRx=0.814 CAGR=0.052 vol=0.064 MDD=-0.110 TO=0.638
+L: PARAM_COMBOS_TRIED: 7
+SELFREV: # REVIEW（Codex 自审）— 641_sharpening_shapley_allocation_from_basel - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本审查在单独的 Codex 会话中进行，本会话未编写策略副本。 - 审查时间：2026-11-27 19:00:35 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器在审查副本执行 `cd /workspace/codex_runs/quant_burn/review_runs/641_sharpening_shapley_allocation_from_basel_self && /workspace/investment
+

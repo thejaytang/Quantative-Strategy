@@ -1,0 +1,45 @@
+##### 686_partial_information_in_a_mean_variance_p
+strategy: "686_ partial_information_in_a_mean_variance_p"
+risky_etfs: [SPY, QQQ, TLT, GLD]
+reserve_etf: BIL
+history_start: 2008-11-01
+backtest_start: 2010-01-04
+is_end: 2019-12-31
+backtest_end: 2025-12-31
+signal_lag_sessions: 1
+commission_bps: 2.0
+slippage_bps: 3.0
+sessions_per_year: 252
+model:
+  lookback_sessions: 252
+  drift_half_life_sessions: 63
+  prior_annual_excess_drift: 0.06
+  stationary_annual_drift_sd: 0.09
+  covariance_diagonal_shrinkage: 0.20
+  risk_aversion: 8.0
+  hedge_horizon_sessions: 63
+  max_risky_weight: 0.60
+robustness:
+  drift_half_life_sessions: [42, 84]
+  hedge_horizon_sessions: [42, 84, 0]
+  signal_lag_sessions: [2]
+  friction_multiplier: 2.0
+
+E: - 预热从 2008-11-01 开始请求数据。回测 2010-01-04 至 2025-12-31。IS 截至 2019-12-31，之后首个交易日起为 OOS，延续同一组合和窗口。OOS 是历史留出区间，部分年份早于论文发表。
+E: - 默认于每月最后一个交易日收盘后计算权重，下一个交易日开盘定量并成交。用开盘价和现金计算卖出及买入，先卖后买，按比例缩减超出可用金额的买入。单边手续费 2 bps，滑点 3 bps，均按成交金额扣除。允许碎股，现金不计息。换手为开盘前组合价值归一化的双边成交额，再按 252 个交易日年化。每只 ETF 每次有效买入或卖出各计一笔。
+L: default SR=1.232 SRx=1.178 CAGR=0.097 vol=0.078 MDD=-0.093 TO=3.940
+L: drift_half_life_sessions=42 SR=1.244 SRx=1.189 CAGR=0.097 vol=0.076 MDD=-0.093 TO=4.126
+L: drift_half_life_sessions=84 SR=1.232 SRx=1.179 CAGR=0.098 vol=0.078 MDD=-0.094 TO=3.774
+L: hedge_horizon_sessions=42 SR=1.227 SRx=1.174 CAGR=0.097 vol=0.078 MDD=-0.097 TO=3.949
+L: hedge_horizon_sessions=84 SR=1.234 SRx=1.180 CAGR=0.097 vol=0.077 MDD=-0.092 TO=3.953
+L: hedge_horizon_sessions=0 SR=1.209 SRx=1.156 CAGR=0.096 vol=0.078 MDD=-0.100 TO=3.996
+L: signal_lag_sessions=2 SR=1.216 SRx=1.163 CAGR=0.096 vol=0.078 MDD=-0.099 TO=3.915
+L: commission_and_slippage_x2 SR=1.207 SRx=1.153 CAGR=0.095 vol=0.078 MDD=-0.096 TO=3.938
+L: PARAM_COMBOS_TRIED: 8
+L: LOOK_AHEAD_CHECK: monthly close signal and delayed opening fills; ETF and BIL closes available by signal; no macro releases; split-adjusted quotes and ex-date cash; exact default IS prefix and IS-only robustness
+L: IS SR=1.232 SRx=1.178 CAGR=0.097 vol=0.078 MDD=-0.093 TO=3.940
+L: OOS SR=0.982 SRx=0.680 CAGR=0.085 vol=0.087 MDD=-0.161 TO=3.425
+L: FULL SR=1.130 SRx=0.978 CAGR=0.092 vol=0.081 MDD=-0.161 TO=3.747
+L: BENCHMARK SR=1.115 SRx=0.994 CAGR=0.115 vol=0.103 MDD=-0.256 TO=0.387
+SELFREV: # REVIEW（Codex 自审）— 686_partial_information_in_a_mean_variance_p - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本次为单独审查会话，策略副本由此前会话编写。 - 审查时间：2026-11-27 19:14:21 CET（Europe/Oslo） - 结论：PASS - 复跑：按编排器记录执行 `cd /workspace/codex_runs/quant_burn/review_runs/686_partial_information_in_a_mean_variance_p_self && <LOCAL_DIR>/str
+

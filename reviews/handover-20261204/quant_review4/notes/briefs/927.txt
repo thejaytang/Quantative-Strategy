@@ -1,0 +1,32 @@
+##### 927_risk_budgeting_allocation_for_dynamic_ri
+strategy: "927_risk_budgeting_allocation_for_dynamic_ri"
+universe: [SPY, EFA, IEF, VNQ, GLD]
+state_ticker: SPY
+risk_free_ticker: BIL
+data_start: "2007-07-02"
+backtest_start: "2010-01-04"
+oos_start: "2020-01-02"
+backtest_end: "2025-12-31"
+lookback_sessions: 252
+stage_sessions: 21
+stages: 2
+es_confidence: 0.75
+es_weight: 0.50
+signal_lag_sessions: 1
+distribution_cash_lag_sessions: 20
+cost_bps: 5.0
+slippage_bps: 5.0
+robustness:
+  es_weights: [0.40, 0.60]
+  lookbacks: [231, 273]
+  alternative_stages: 1
+  friction_multiplier: 2.0
+
+D:  - 无独立非作者审查 - 当前仍存续的 ETF 构成回顾性固定资产池，有生存者与选择偏差。股票与房地产敞口可能在压力期集中，IEF 与 GLD 的对冲关系也会变动。 - 样本划分是研究开始时对既有历史的回顾性分段，样本外经历的市场结构与未来可能不同。 - 本研究省略了论文中十二期策略、连续市场状态下的条件分布估计、随机波动率与 copula 模拟、两个评价网络及不等额预算实验。两状态、两阶段的月度滚动方案只在每棵经验树内递推，滚动重估会改变下一月策略。节点内对收益去均值可能掩盖压力状态下的持续亏损。 [论文](https://arxiv.org/html/2305.11319v5) - 252 日重叠路径的有效独立样本较少，中位数状态粗略，尾部相关性和样本风险贡献可能失稳。固定的 21 日期限与实际交易月长度有偏差。开盘跳空会使成交组合偏离上一个收盘的风险估计。 - Yahoo 价格和公司行动来自当前抓取的历史快照，可能遭更正、回填或供应商调整。跨标的日期一致性检查无法识别供应商对全部标的共同漏报的会话。 - 开盘价成交、零碎份额、即时复用卖出收入、固定摩擦与分派到账延迟是模拟假设。盘前流动性、市场冲击、税费及实际分派支付日可影响结果。BIL 是有费用和价格波动的短债 ETF，超额 Sharpe 受代理选择影响。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: PARAM_COMBOS_TRIED: 7
+L: IS SR=1.057 SRx=0.996 CAGR=0.074 vol=0.069 MDD=-0.078 TO=0.885
+L: OOS SR=0.743 SRx=0.501 CAGR=0.077 vol=0.108 MDD=-0.212 TO=0.721
+L: FULL SR=0.884 SRx=0.740 CAGR=0.075 vol=0.086 MDD=-0.212 TO=0.824
+L: BENCHMARK SR=0.806 SRx=0.692 CAGR=0.085 vol=0.109 MDD=-0.222 TO=0.348
+SELFREV: # REVIEW（Codex 自审）— 927_risk_budgeting_allocation_for_dynamic_ri - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。审查在单独会话进行，本会话未编写策略副本。 - 审查时间：2026-11-28 06:29:29 CET（Europe/Oslo） - 结论：PASS - 复跑：复用编排器提供的官方复跑，本会话未执行策略。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/927_risk_budgeting_allocation_for_dynamic_ri_self && /workspace/inves
+

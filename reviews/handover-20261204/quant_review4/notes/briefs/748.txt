@@ -1,0 +1,37 @@
+##### 748_performance_evaluation_of_equal_weight_p
+strategy: "748_ performance_evaluation_of_equal_weight_p"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: equal_weight
+risk_free_ticker: "^IRX"
+data_start: "1999-01-01"
+start: "2006-01-01"
+oos_start: "2016-01-01"
+end: "2025-12-31"
+initial_capital: 100000
+rebalance: annual
+lookback_sessions: 1260
+signal_lag_sessions: 1
+risk_free_lag_sessions: 1
+cost_bps: 5
+slippage_bps: 5
+robustness:
+  lookback_sessions: [1134, 1386]
+  extra_cost_bps: 10
+
+L: IS default SR=0.614 SRx=0.563 CAGR=0.114 vol=0.211 MDD=-0.490 TO=0.696
+L: IS lookback_sessions=1134 SR=0.601 SRx=0.547 CAGR=0.106 vol=0.202 MDD=-0.489 TO=0.652
+L: IS lookback_sessions=1386 SR=0.527 SRx=0.479 CAGR=0.098 vol=0.227 MDD=-0.527 TO=0.574
+L: IS extra_cost_bps=10 SR=0.611 SRx=0.560 CAGR=0.113 vol=0.211 MDD=-0.491 TO=0.696
+L: MAX_SHARPE IS SR=0.614 SRx=0.563 CAGR=0.114 vol=0.211 MDD=-0.490 TO=0.696
+L: MAX_SHARPE OOS SR=0.755 SRx=0.655 CAGR=0.150 vol=0.215 MDD=-0.325 TO=0.604
+L: MAX_SHARPE FULL SR=0.686 SRx=0.610 CAGR=0.131 vol=0.213 MDD=-0.490 TO=0.650
+L: MINIMUM_VARIANCE IS SR=0.783 SRx=0.706 CAGR=0.105 vol=0.141 MDD=-0.353 TO=0.246
+L: MINIMUM_VARIANCE OOS SR=0.596 SRx=0.451 CAGR=0.081 vol=0.149 MDD=-0.318 TO=0.249
+L: MINIMUM_VARIANCE FULL SR=0.687 SRx=0.575 CAGR=0.093 vol=0.145 MDD=-0.353 TO=0.247
+L: EQUAL_WEIGHT IS SR=0.477 SRx=0.422 CAGR=0.077 vol=0.197 MDD=-0.529 TO=0.172
+L: EQUAL_WEIGHT OOS SR=0.797 SRx=0.670 CAGR=0.128 vol=0.170 MDD=-0.362 TO=0.092
+L: EQUAL_WEIGHT FULL SR=0.624 SRx=0.536 CAGR=0.103 vol=0.184 MDD=-0.529 TO=0.132
+L: LOOK_AHEAD_CHECK: year-end close window, lagged open fills, lagged ^IRX, split-adjusted prices and ex-date actions, exact truncated-IS match
+L: PARAM_COMBOS_TRIED: 6
+SELFREV: # REVIEW（Codex 自审）— 748_performance_evaluation_of_equal_weight_p - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。当前审查会话与编写会话分开。 - 审查时间：2026-11-27 19:44:30 CET（Europe/Oslo） - 结论：PASS - 复跑：复用编排器提供的官方复跑日志，本会话未另跑策略。按编排器记录，命令为 `cd /workspace/codex_runs/quant_burn/review_runs/748_performance_evaluation_of_equal_weight_p_self && /workspace/inv
+

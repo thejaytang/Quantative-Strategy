@@ -1,0 +1,1970 @@
+{
+ "618_mixing_law_uncertainty_in_multivariate_n": {
+  "dir": "618_mixing_law_uncertainty_in_multivariate_n",
+  "neg_shift": [],
+  "bfill": [
+   [
+    159,
+    "method=\"bounded\", bounds=bounds, options={\"xatol\": 1e-5},"
+   ]
+  ],
+  "center": [],
+  "future_idx": [],
+  "seed": [
+   [
+    213,
+    "rng = np.random.default_rng(model[\"seed\"])"
+   ],
+   [
+    218,
+    "draws = qmc.Sobol(d=2, scramble=True, seed=model[\"seed\"]).random_base2(model[\"sobol_power\"])"
+   ]
+  ],
+  "sharpe_def": [
+   [
+    328,
+    "def metrics(daily, bil_returns):"
+   ]
+  ],
+  "rf": [
+   [
+    382,
+    "raise ValueError(\"Each lookback must cover the fit, validation and BIL rate windows\")"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    70,
+    "fetched_at = datetime.now(timezone.utc).isoformat()"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2607"
+  ],
+  "paper_year": [
+   "2026"
+  ],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 5",
+   "slippage_bps: 5",
+   "cost_bps: 10",
+   "slippage_bps: 10"
+  ],
+  "robust": [],
+  "defects": "",
+  "params": 4
+ },
+ "619_mixing_law_uncertainty_in_multivariate_n": {
+  "dir": "619_mixing_law_uncertainty_in_multivariate_n",
+  "neg_shift": [],
+  "bfill": [
+   [
+    202,
+    "method=\"bounded\", options={\"xatol\": 1e-5})"
+   ],
+   [
+    301,
+    "method=\"bounded\", options={\"xatol\": 1e-8})"
+   ]
+  ],
+  "center": [],
+  "future_idx": [],
+  "seed": [
+   [
+    222,
+    "draws = qmc.Sobol(d=2, scramble=True, seed=settings[\"seed\"]).random_base2("
+   ],
+   [
+    234,
+    "rng = np.random.default_rng(settings[\"seed\"])"
+   ]
+  ],
+  "sharpe_def": [
+   [
+    405,
+    "def metrics(period, reserve_returns):"
+   ],
+   [
+    409,
+    "def sharpe(series):"
+   ]
+  ],
+  "rf": [],
+  "scale": [
+   [
+    255,
+    "fits = {family: grid.fit(training, family) for family in FAMILIES}"
+   ],
+   [
+    264,
+    "return {family: grid.fit(observations, family, initial=fits[family])"
+   ]
+  ],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    66,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2607"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "commission_bps: 2",
+   "slippage_bps: 3",
+   "cost_multiplier: 2.0"
+  ],
+  "robust": [],
+  "defects": "",
+  "params": 6
+ },
+ "573_certified_high_dimensional_wasserstein_r": {
+  "dir": "573_certified_high_dimensional_wasserstein_r",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    185,
+    "def metrics(daily_results, risk_free_returns):"
+   ],
+   [
+    215,
+    "def period_metrics(daily_results, risk_free_returns, is_end):"
+   ]
+  ],
+  "rf": [
+   [
+    185,
+    "def metrics(daily_results, risk_free_returns):"
+   ],
+   [
+    189,
+    "excess = returns - risk_free_returns.loc[returns.index]"
+   ],
+   [
+    215,
+    "def period_metrics(daily_results, risk_free_returns, is_end):"
+   ],
+   [
+    217,
+    "\"is\": metrics(daily_results.loc[:is_end], risk_free_returns),"
+   ],
+   [
+    218,
+    "\"oos\": metrics(daily_results.loc[daily_results.index > is_end], risk_free_returns),"
+   ],
+   [
+    219,
+    "\"full\": metrics(daily_results, risk_free_returns),"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    56,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2608"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 5.0",
+   "slippage_bps: 5.0",
+   "cost_bps: 15.0"
+  ],
+  "robust": [],
+  "defects": "",
+  "params": 6
+ },
+ "1077_research_on_financial_multi_asset_portfo": {
+  "dir": "1077_research_on_financial_multi_asset_portfo",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    281,
+    "def metrics(daily, risk_free):"
+   ]
+  ],
+  "rf": [
+   [
+    55,
+    "for symbol in [*data_config[\"universe\"], data_config[\"risk_free\"]]:"
+   ],
+   [
+    112,
+    "symbols = [*data_config[\"universe\"], data_config[\"risk_free\"]]"
+   ],
+   [
+    281,
+    "def metrics(daily, risk_free):"
+   ],
+   [
+    285,
+    "excess = period_returns - risk_free.loc[daily.index]"
+   ],
+   [
+    317,
+    "if len(symbols) < 2 or len(set(symbols)) != len(symbols) or data[\"risk_free\"] in symbols:"
+   ],
+   [
+    335,
+    "risk_free = returns[data[\"risk_free\"]]"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    101,
+    "stamp = datetime.now(timezone.utc).isoformat()"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2412"
+  ],
+  "paper_year": [],
+  "self_review": false,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 5.0",
+   "slippage_bps: 5.0",
+   "cost_multiplier: 2.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- ETF 由研究者事后固定选择，均覆盖整个样本，存在幸存者偏差和代理选择偏差。OOS 是回顾性时间切分，实际仅覆盖一组美国上市 ETF 与有限的市场状态。\n- 模型假设能按开盘价成交，包括非整数份额。卖出所得可立即用于买入，交易成本和滑点按成交额的固定比例计收。模型省略了市场冲击、开盘竞价容量、价差波动、税费与结算约束。分配在除息日开盘自动再投，省略了实际到账延迟及再投费用。\n- Yahoo 数据为事后快照，缺少按历史版本保存的报价和公司行动公告时间。供应商可能修订历史行情、拆分系数或分配。BIL 是超短债 ETF，仍有费用和价格波动。\n- 对数波动率 AR(1) 用点预测转换方差，未修正对数变换偏差。近端相关性和边际波动率在急剧变化时可能失效。等风险贡献只对预测协方差成立，权重可能集中于低波动资产。TLT 有长久期风险，GLD 有金价风险，UUP 有美元期货及展期风险。\n- 未复现原论文的数据、热图与 CNN、样本分割、基线统计检验和危机检验。原文缺少足以重建样本和核对数据发布时间的细节。当前回测用于评价 ETF 配置，无法判定论文所述的预测能力。 [论文全文](https://arxiv.org/pdf/2412.03618v2)\n",
+  "params": 5
+ },
+ "842_machine_learning_based_stress_testing_fr": {
+  "dir": "842_machine_learning_based_stress_testing_fr",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [
+   [
+    147,
+    "rng = np.random.default_rng([model[\"seed\"], signal_date.toordinal()])"
+   ]
+  ],
+  "sharpe_def": [
+   [
+    255,
+    "def metrics(daily, cash_reference_returns, annual_sessions):"
+   ]
+  ],
+  "rf": [
+   [
+    259,
+    "raise ValueError(\"Insufficient daily returns or missing BIL/FX reference observations.\")"
+   ],
+   [
+    343,
+    "print(\"LOOK_AHEAD_CHECK: prior-session-close fit, open-only sizing, prior-date BIL/FX, \""
+   ]
+  ],
+  "scale": [
+   [
+    146,
+    "scores = pca.fit_transform(window)"
+   ]
+  ],
+  "shuffle": [],
+  "dropna_all": [
+   [
+    225,
+    "window = market.factor_returns.iloc[start:cutoff + 1].dropna()"
+   ]
+  ],
+  "today": [
+   [
+    75,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2507"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 10.0",
+   "slippage_bps: 10.0",
+   "cost_bps: 20.0",
+   "slippage_bps: 20.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 固定 ETF 和能源股是事后确定的代理组合，存在幸存者偏差、产品历史偏差和行业覆盖偏差。未重建逐时点的基金、公司或退市样本，银行 ETF 也仅覆盖金融服务的一部分。\n- 样本外边界在论文公开后，但属于回溯切分，区间较短且可能集中在少数市场状态。六组参数和五个行业的结果不能代替跨市场检验。\n- 缺失报价和低流动性可能导致过时估值、跳过调仓，以及在有开盘报价时仍难按假设成交。模拟忽略盘中深度、市场冲击与成交容量，按比例费率代替逐项税费，假定卖出所得可在同一批次用于买入，并在除息日收盘将分红计入现金。模型采用小数份额。\n- Yahoo 可能事后更正行情、分红、拆股或分拆记录。缓存是一次供应商快照，未重建逐日版本。非现金分拆依赖供应商的历史价处理，模拟不单独持有分拆出来的股票。开收盘价和公司行动的错误会同时影响模型和回测。\n- BIL 换算为卢比后包含美元汇率波动，且受跨市场收盘时差和节假日影响，只作为规定的夏普比较参考。组合未使用该参考资产做现金配置。\n- 未复现论文的 25 股样本、2004–2024 年危机对照、全套单因子和多因子敏感度、AE、VAE、风险指标变化与分行业冲击图。线性 PCA 丢弃部分特异风险，联合历史抽样不能生成独立的全新危机路径，亦不保留跨日波动聚集。倒数权重近似依赖参考组合的情景归因，可能集中于历史尾部较轻的行业。\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 6
+ },
+ "974_portfolio_optimization_with_relative_tai": {
+  "dir": "974_portfolio_optimization_with_relative_tai",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    269,
+    "def metrics(daily_results, bill_returns):"
+   ],
+   [
+    290,
+    "def period_metrics(daily_results, is_end, bill_returns):"
+   ]
+  ],
+  "rf": [
+   [
+    302,
+    "bill_returns = prices.returns[config[\"risk_free_proxy\"]]"
+   ],
+   [
+    317,
+    "tickers = [*config[\"universe\"], config[\"benchmark\"], config[\"risk_free_proxy\"]]"
+   ],
+   [
+    333,
+    "bill_returns = prices.returns[config[\"risk_free_proxy\"]]"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    74,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2303"
+  ],
+  "paper_year": [
+   "2023"
+  ],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 5.0",
+   "slippage_bps: 5.0",
+   "cost_bps: 10.0",
+   "slippage_bps: 10.0"
+  ],
+  "robust": [
+   "lookback_short,",
+   "lookback_long,",
+   "market_tail_narrow,",
+   "market_tail_wide,",
+   "portfolio_tail_narrow,",
+   "portfolio_tail_wide,",
+   "higher_cost,"
+  ],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 股票池锚定在事后选择的 2024 年历史截面。名单在首次决策前已公开，但此选择受 Yahoo 历史覆盖影响，存在股票池选择或幸存者偏差。固定样本也会延续持有后来被道指替换的股票，无法代表完整的动态成分历史或更早的退市股。\n- 样本外边界是回顾性设定，评估期相对短。短窗口内极端下跌可能集中于同次市场事件，尾部观测稀少且不独立。等额尾险贡献仍可造成行业权重集中，且无法消除市场下跌、跳空或极端损失的风险。\n- 开盘模型以日线开盘价加固定滑点近似，无成交量约束、盘口深度、税费或冲击模型。分数份额、零现金利息、除息日收盘即确认现金，以及被动对照保留现金分配，都会影响与实际执行及公布的总收益指数的比较。\n- Yahoo 使用当前快照和历史拆股调整，可能回填或修订行情、股息和公司行动。拆分、分派证券及其他非现金事件依赖供应商价格调整，模拟没有单独持有或结算分拆所得证券。固定股票池出现缺失行情时程序会报错，尚未建模未来退市或停牌的成交和结算。\n- 经验场景及固定等额预算替代论文的 NTS 分布拟合、蒙特卡洛与边际风险分析、有效前沿及保留预期收益约束的迭代预算。DIA 含基金层面的费用、分配与跟踪误差。该历史模拟与论文的拟合样本展示可直接比较的方法仅限于相对尾部风险定义。 [论文](https://arxiv.org/abs/2303.12209)\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 8
+ },
+ "686_partial_information_in_a_mean_variance_p": {
+  "dir": "686_partial_information_in_a_mean_variance_p",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    285,
+    "def metrics(daily_results, annualization):"
+   ]
+  ],
+  "rf": [
+   [
+    352,
+    "print(\"LOOK_AHEAD_CHECK: monthly close signal and delayed opening fills; ETF and BIL closes available by signal; \""
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    117,
+    "fetched = datetime.now(timezone.utc)"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2312"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "commission_bps: 2.0",
+   "slippage_bps: 3.0"
+  ],
+  "robust": [],
+  "defects": "",
+  "params": 8
+ },
+ "1016_an_asymptotic_cvar_measure_of_risk_for_m": {
+  "dir": "1016_an_asymptotic_cvar_measure_of_risk_for_m",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [
+   [
+    212,
+    "rng = np.random.default_rng([config[\"random_seed\"], dates[signal].toordinal()])"
+   ]
+  ],
+  "sharpe_def": [
+   [
+    277,
+    "def metrics(daily_results):"
+   ],
+   [
+    297,
+    "def print_metrics(label, values):"
+   ]
+  ],
+  "rf": [
+   [
+    328,
+    "bill = config[\"risk_free_proxy\"]"
+   ]
+  ],
+  "scale": [
+   [
+    140,
+    "result = model.fit(disp=False, maxiter=100, cov_type=\"none\")"
+   ]
+  ],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    59,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2405"
+  ],
+  "paper_year": [],
+  "self_review": false,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "commission_bps: 5.0",
+   "slippage_bps: 5.0",
+   "cost_commission_bps: 10.0",
+   "cost_slippage_bps: 10.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 固定 ETF 池以当前可获得的长期存续品种事后选定，存在存续和选择偏差。样本内外分界属于回顾性研究，且样本外包含论文发表之前的日期。历史区间并非前瞻观察。\n- 有限期路径和标准 CVaR 省略了论文的长期奖励阈值、指数倾斜、核密度估计与双时间尺度模拟。回测无法检验原方法的渐近性质或模拟收敛。[原论文](https://arxiv.org/abs/2405.13513)\n- 单一 SPY 区制代理、固定状态数和短滚动窗口可能漏掉债券、黄金或房地产的独立压力。转移概率可能在估计窗口外改变。状态内假设抽样日之间条件独立，尾部结果受历史极值、稀有状态有效样本和模拟误差影响。21 日收盘间情景也仅近似开盘至下次开盘的实际风险。\n- 纯多头和满仓目标使压力期仍持有风险资产。CVaR 目标不约束预期收益或换手，固定费率只在撮合时扣除，高相关性与阶段性暴露仍可能产生集中亏损。\n- 开盘价与定额滑点简化了价差、成交深度、冲击成本、零股、税务和交割。分配在除息日收盘计入现金，可能早于实付日。BIL 是短债 ETF 代理，含费率及市场价格波动。\n- Yahoo 历史价格及公司行动快照可能更正，缺少逐日发布版本。拆股等比调整的抵消依赖供应商使用一致尺度，错录或漏录分配会影响收益和信号。\n",
+  "params": 7
+ },
+ "925_a_geometric_approach_to_asset_allocation": {
+  "dir": "925_a_geometric_approach_to_asset_allocation",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    318,
+    "def metrics(daily_results, cash_returns):"
+   ],
+   [
+    341,
+    "def period_metrics(path, cash_returns, is_end):"
+   ]
+  ],
+  "rf": [],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    76,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2406"
+  ],
+  "paper_year": [
+   "2024"
+  ],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 2",
+   "slippage_bps: 3"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- ETF 资产池是事后固定选出的存续基金，具有存续和选择偏差；基金重叠持有美国大盘股，六只 ETF 也不代表全部资产类别。IS/OOS 为回溯切分，只有一条历史路径。\n- 论文采用当时标普 500 成份股的随机子样本、最小方差观点、季度调仓，以及 GWB-I 和两种 Black–Litterman 的直接比较。这里采用跨资产 ETF、相对动量、短窗观点协方差和月度调仓，也未重复论文的模拟、统计检验或多观点置信度扩展。[论文全文](https://arxiv.org/pdf/2406.01199)\n- Yahoo 历史数据及公司行动可能被补录或更正，缓存只记录本次下载版本。除息日即时再投资以开盘价近似，忽略实际支付日期、税和再投资费用。\n- 开盘执行按日线开盘报价、可成交的分数份额和固定比例摩擦建模，忽略开盘排队、流动性、容量、冲击、结算和整数股限制。BIL 本身带有费用和价格波动，作为无风险代理有误差。\n- 过去动量会反转，短窗风险估计对市场阶段敏感。高斯矩忽略尾部依赖，长期持有的资产可同步下跌；只约束非负和合计权重允许集中于少数资产。\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 6
+ },
+ "879_low_turnover_rebalancing_for_sparse_inde": {
+  "dir": "879_low_turnover_rebalancing_for_sparse_inde",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [
+   [
+    116,
+    "rng = np.random.default_rng(config[\"random_seed\"])"
+   ]
+  ],
+  "sharpe_def": [
+   [
+    304,
+    "def metrics(returns, cash_proxy, turnover, fills):"
+   ],
+   [
+    322,
+    "def period_metrics(daily, split, series, turnover, fills):"
+   ]
+  ],
+  "rf": [],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    74,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2512"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 2.0",
+   "slippage_bps: 3.0",
+   "bps: 17.0",
+   "bps: 7.0",
+   "cost_bps: 4.0",
+   "slippage_bps: 6.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 股票池按历史公开名单冻结，但研究者回溯选择了冻结日期和股票池；结果仅适用于该静态子集。无法衡量实时成分更替、新上市、退市和更广泛的幸存者及数据可得性偏差。成分池较窄，行业与大型股风险集中，缺少多只 SPY 大权重成分。\n- IS/OOS 为回溯切分，OOS 只有数月，能观察到的修复机会很少。OOS 的年化指标对短期路径敏感。\n- 滑点和手续费为固定比例。开盘整笔成交、分数份额、同日卖出资金可用、零息现金均为简化；未模拟价差波动、市场冲击、结算时差、税费或开盘容量。除息日模拟再投资早于实际支付。\n- Yahoo 快照会修订历史价格与公司行动，缺少逐日版本。拆股价格使用供应商口径；分拆、并购对价及数据缺失仍可能造成收益偏差，固定池不补入分拆证券。\n- 与论文相比，标的池、基准收益口径、区块概率模型、恢复配对规则及成交模拟均有差异。未复现有效损失尺度的经验贝叶斯网格、MALA、恢复退出滞回、候补出资规则或论文的全面重建比较。[论文](https://arxiv.org/abs/2512.22109) · [作者复现库](https://github.com/droxanas/Low-Turnover-Rebalancing-for-Sparse-Index-Tracking)\n- 区块抽样假设近邻块以外的依赖较弱，持续性市场冲击会使方向概率过于乐观。拟合损失用固定当前权重近似未来跟踪，局部贪心配对可能遗漏需同时调整多只的改进。\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 5
+ },
+ "1103_implementing_portfolio_risk_management_a": {
+  "dir": "1103_implementing_portfolio_risk_management_a",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    252,
+    "def metrics(daily_results, risk_free):"
+   ]
+  ],
+  "rf": [
+   [
+    252,
+    "def metrics(daily_results, risk_free):"
+   ],
+   [
+    258,
+    "excess = daily - risk_free.loc[daily.index]"
+   ],
+   [
+    275,
+    "def periods(daily_results, risk_free, is_end):"
+   ],
+   [
+    278,
+    "\"is\": metrics(daily_results.loc[in_sample], risk_free),"
+   ],
+   [
+    279,
+    "\"oos\": metrics(daily_results.loc[~in_sample], risk_free),"
+   ],
+   [
+    280,
+    "\"full\": metrics(daily_results, risk_free),"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    62,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2309"
+  ],
+  "paper_year": [],
+  "self_review": false,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 2.0",
+   "slippage_bps: 3.0",
+   "cost_multiplier: 2.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- ETF 工具池由研究时回看确定，固定使用今天仍有可用历史的基金，存在筛选和幸存偏差。样本内外分界为回顾性设定，样本外属于历史检验。\n- Yahoo 日线、分派与拆股记录可能在事后修订或漏报，没有逐日历史快照可对照。策略使用所有 ETF 共同的报价日期；若供应商对整天均漏报，单靠该快照无法识别。\n- 开盘模型假定可用各 ETF 的开盘价即时完成全部成交，允许碎股，并假定卖出资金即时可用。模拟采用固定比例费用与滑点，省略了开盘价异步、成交排队、冲击成本、部分成交和结算时差。现金分派在除息日直接进入模拟现金，省略实际派息等待、税费及应收款；现金也不计息。\n- 论文的逐券定价敏感度、信用 DV01、利率曲线与逐券利差、非对称买卖费用、独立对冲工具池和日内场景均未复现。ETF 代理含久期、流动性及其它交叉暴露，尤其 HYG 减 IEF 只是信用代理。模型假设残差互不相关并线性缩放日度协方差，无法刻画尾部相关与暴露突变。多头及单只权重约束限制了能达到的对冲幅度。\n",
+  "params": 6
+ },
+ "722_worst_case_values_of_target_semi_varianc": {
+  "dir": "722_worst_case_values_of_target_semi_varianc",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    294,
+    "def period_metrics(daily_results, bill_returns):"
+   ]
+  ],
+  "rf": [],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [
+   [
+    96,
+    "yields = prices[\"Yield\"][quote].dropna()"
+   ],
+   [
+    163,
+    "quotes = prices[\"Yield\"][config[\"treasury_quote\"]].dropna()"
+   ]
+  ],
+  "today": [
+   [
+    139,
+    "fetched_at = datetime.now(timezone.utc)"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2410"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "bps_annual: 200",
+   "cost_bps: 2",
+   "slippage_bps: 3",
+   "bps_annual: 100",
+   "bps_annual: 300",
+   "cost_bps: 4",
+   "slippage_bps: 6"
+  ],
+  "robust": [],
+  "defects": "",
+  "params": 7
+ },
+ "976_risk_aware_trading_portfolio_optimizatio": {
+  "dir": "976_risk_aware_trading_portfolio_optimizatio",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    291,
+    "def metrics(daily_results):"
+   ]
+  ],
+  "rf": [
+   [
+    164,
+    "# The last column is BIL, which is used as a cash return proxy only."
+   ],
+   [
+    317,
+    "symbols = (*assets, universe[\"risk_free\"])"
+   ],
+   [
+    319,
+    "raise ValueError(\"Use distinct U.S. ETF symbols for assets and the BIL return proxy\")"
+   ],
+   [
+    320,
+    "if symbols[-1] != \"BIL\" or not universe[\"overlay\"]:"
+   ],
+   [
+    321,
+    "raise ValueError(\"BIL and at least one overlay asset are required\")"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    82,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ],
+   [
+    330,
+    "if not history_start < start < is_end < end < pd.Timestamp.now(tz=\"America/New_York\").normalize().tz_localize(None):"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2503"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 2.0",
+   "slippage_bps: 3.0",
+   "cost_amortization_sessions: 21",
+   "cost_bps: 10.0",
+   "slippage_bps: 15.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- ETF 池在研究时回溯设定，包含存续基金，存在存活偏差和资产池选择偏差。固定的 OOS 切分属于历史检验，缺少独立前瞻样本。\n- 原论文为静态银行组合的情景优化。本研究使用跨资产 ETF 的滚动日线，省略银行底仓、逐笔多币种衍生品估值、隐含波动率冲击、希腊字母约束、RATS 粒子群以及监管资本计算。结果只解释所实现的 ETF 组合。\n- 250 日内 1% VaR 由少数极端情景决定，对资产相关性变化、历史窗口边界和异常报价敏感。VaR 不描述分位线外的损失大小。均值及回归载荷的估计会随市场状态变化，敞口约束和估计 VaR 约束仅作用于信号目标，实际权重会随价格漂移。\n- 模拟假定开盘可按日线报价同时成交，可用同次卖出资金并允许小数头寸。固定费率和滑点未建模成交量冲击、拍卖流动性、部分成交、实际结算或税费。分配款入账日期用固定延迟近似，闲置现金无利息，BIL 是有费用和价格波动的现金收益代理。\n- Yahoo Finance 的历史日线、拆股及分配记录可能修订，缺少历史数据版本以及逐条可用时间戳。下载快照固定了复跑输入，保留了供应商数据误差及历史修订风险。\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 5
+ },
+ "739_optimal_portfolio_under_ratio_type_perio": {
+  "dir": "739_optimal_portfolio_under_ratio_type_perio",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    275,
+    "def metrics(daily_results, cash_proxy_returns):"
+   ]
+  ],
+  "rf": [
+   [
+    347,
+    "\"benchmark\": {\"name\": \"Monthly equal-risky-ETF weights and fixed BIL allocation\","
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    113,
+    "fetched_at = datetime.now(timezone.utc)"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2411"
+  ],
+  "paper_year": [
+   "2024"
+  ],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 2.0",
+   "slippage_bps: 3.0",
+   "cost_bps: 4.0",
+   "slippage_bps: 6.0"
+  ],
+  "robust": [],
+  "defects": "",
+  "params": 7
+ },
+ "1110_stock_market_forecasting_using_dragan_an": {
+  "dir": "1110_stock_market_forecasting_using_dragan_an",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [
+   [
+    211,
+    "rng = np.random.default_rng(settings[\"seed\"])"
+   ]
+  ],
+  "sharpe_def": [
+   [
+    345,
+    "def metrics(daily_results, cash_returns):"
+   ],
+   [
+    365,
+    "def period_metrics(daily_results, cash_returns, oos_start):"
+   ]
+  ],
+  "rf": [
+   [
+    449,
+    "print(\"LOOKAHEAD_SELF_CHECK: close and volume features use completed bars. Ex-date events enter on their dates. BIL ente"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    55,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2301"
+  ],
+  "paper_year": [],
+  "self_review": false,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 5.0",
+   "slippage_bps: 5.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 使用事后确定的固定六股样本，存在股票池选择与幸存者偏差。未重建历时成分股、退市或历史可入选规则。股票池集中于有长期行情的大型成长股，持仓通常仅有两只，个股和行业敞口很集中。SPY 只提供广义市场参照，无法剥离风格敞口。\n- 时间分割是回顾式设定，部分样本外时期早于预印本公开日期。样本外冻结模型可隔离拟合，但不能检验实时部署、结构变化或更广股票池的表现。\n- 本策略改用较小的网络、合并股票的训练样本、不同的指标定义、辅助监督损失和 21 日收益标签。未复现逐股 GRU/CNN、原始样本分割、原论文的预测误差对照或多步预测实验。对抗训练可能不稳定，默认只用一个随机种子，未测跨种子敏感性或对抗项消融。训练样本的收益标签重叠，有效独立样本数较少。\n- 假定可按公开开盘参考价加固定滑点成交，并允许碎股、当期开盘卖出所得立即用于买入。简化了竞价成交、股息支付与再投资、市场冲击、现金利息、延迟、停牌、部分成交和税费。\n- Yahoo 历史 OHLCV、拆股及分配事件可能追溯修订。缓存可复跑本次数据口径，但缺少当时发布版本。计算依赖 Yahoo 的价量与股本口径一致性，特殊公司行为可能产生误差。\n",
+  "params": 4
+ },
+ "1024_when_to_efficiently_rebalance_a_portfoli": {
+  "dir": "1024_when_to_efficiently_rebalance_a_portfoli",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    233,
+    "def metrics(daily_results, bill_returns):"
+   ]
+  ],
+  "rf": [
+   [
+    269,
+    "if (len(symbols) < 2 or bill_etf != \"BIL\" or bill_etf in symbols"
+   ],
+   [
+    273,
+    "raise ValueError(\"Use positive ETF and cash weights summing to one, with BIL as the reference\")"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    68,
+    "stamp = datetime.now(UTC).isoformat()"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2308"
+  ],
+  "paper_year": [],
+  "self_review": false,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 2.0",
+   "slippage_bps: 3.0",
+   "cost_multiplier: 2.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- ETF 品种和固定权重为事后研究者选定，样本只包含持续存续且历史覆盖充分的品种，存在幸存者和资产选择偏差。没有历史成分股筛选，也没有模拟 ETF 退市或替代。\n- OOS 分界是事后设定的单一历史分界，带有回溯研究的局限。半径、现金比例、资产组合、分界点及月度对照均有研究者自由度。小范围 IS 检查未覆盖不同市场、样本分界和长期参数不稳定性。\n- 连续模型的目标份额误差、瞬时协方差、首次穿越和权重函数在这里近似为局部权重漂移、滚动协方差、固定阈值及收盘观察。盘中越界可能漏检，隔夜跳空可能放大成交偏离。滚动协方差在危机及相关性突变时可能滞后。未复现论文的连续时间效率界、终值误差目标、等次数比较或两组模拟实验。\n- 开盘成交为分数份额、同一开盘报价定量并一次完成的理想化模型。费用和滑点按固定比例估算，未计市场冲击、流动性约束、分批成交、整数份额、交收延迟及税负。分配额在除息日开盘即时再投资，简化实际付款与再投资。现金收益按零计，BIL 含自身价格波动和基金费用。\n- Yahoo 快照无逐日历史版本及分配额发布时间戳，可能出现行情修订、分配更正、拆股归一口径错误和共同缺失交易日。程序检查 ETF 日期一致和价格完整性，无独立交易日历或第二数据源核对。\n",
+  "params": 7
+ },
+ "1003_multivariate_range_value_at_risk_and_cov": {
+  "dir": "1003_multivariate_range_value_at_risk_and_cov",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    297,
+    "def performance(daily_results, risk_free_returns):"
+   ]
+  ],
+  "rf": [
+   [
+    145,
+    "def prepare_market(raw, symbols, benchmark, risk_free_proxy, start, end):"
+   ],
+   [
+    166,
+    "\"risk_free_returns\": daily[\"Adj Close\"][risk_free_proxy].pct_change(fill_method=None),"
+   ],
+   [
+    297,
+    "def performance(daily_results, risk_free_returns):"
+   ],
+   [
+    299,
+    "excess_returns = daily_returns - risk_free_returns.loc[daily_returns.index]"
+   ],
+   [
+    345,
+    "risk_free_proxy = config[\"risk_free_proxy\"]"
+   ],
+   [
+    346,
+    "symbols = list(dict.fromkeys([*universe, benchmark, risk_free_proxy]))"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [
+   [
+    147,
+    "sessions = daily[\"Close\"][benchmark].dropna().index"
+   ]
+  ],
+  "today": [
+   [
+    135,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2305"
+  ],
+  "paper_year": [],
+  "self_review": false,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 3.0",
+   "slippage_bps: 5.0",
+   "cost_bps: 6.0",
+   "slippage_bps: 10.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 固定资产池为事后选取且覆盖全期的存续产品，可能有幸存者及资产选择偏差，缺少当时的产品名录和退市历史。\n- 样本外分界为事后设置。样本期限与资产数量有限，经历的市场状态有限。滚动 OOS 仅检验这一历史路径。\n- 原论文的多元 Student-t 拟合、解析矩、原始股票、上尾区间、静态前沿图和无权重约束的解均未复现。历史联合筛选会减少有效样本，常态区间会忽略尾部联动，条件均值与协方差在剧烈变盘时可能失稳。权重上限、收缩及前沿选点都影响配置。\n- 简化开盘成交假设：可按同一开盘价标记和逐项成交，先卖后的资金可立即使用，支持小数份额。固定成本未建模盘口、冲击、成交容量、税和结算等待。分派于除息日成交后计入现金，实际到账可能更晚。\n- Yahoo 快照可能有补录、历史报价修订和公司行动修订。数据和分派事件没有当时版本，yfinance 的公开行情接口也可能变化或限流。\n- SPY 基准承担不同资产敞口，比较无法单独识别区间风险模型的作用。BIL 受费用、价格噪声及短债久期影响，是短债代理。DBC 的商品期货移仓及 GLD 的持有费用均已反映在价格历史中，相关结构风险仍存在。\n",
+  "params": 5
+ },
+ "1012_robust_optimal_investment_and_consumptio": {
+  "dir": "1012_robust_optimal_investment_and_consumptio",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    271,
+    "def metrics(daily, risk_free):"
+   ]
+  ],
+  "rf": [
+   [
+    271,
+    "def metrics(daily, risk_free):"
+   ],
+   [
+    273,
+    "excess = returns - risk_free.reindex(daily.index)"
+   ],
+   [
+    290,
+    "def report_periods(label, daily, risk_free, split_date):"
+   ],
+   [
+    298,
+    "results[name] = metrics(section, risk_free)"
+   ],
+   [
+    314,
+    "bill_etf != \"BIL\" or not universe or len(set(tickers)) != len(tickers)"
+   ],
+   [
+    317,
+    "raise ValueError(\"Use unique US ETF symbols and the BIL excess return reference\")"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    47,
+    "stamp = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2407"
+  ],
+  "paper_year": [],
+  "self_review": false,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 3.0",
+   "slippage_bps: 2.0",
+   "cost_multiplier: 3.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 四只 ETF 是事后选定且持续存在的固定资产池，带有选择和生存偏差。2020 年切分是回顾性设定，样本外仍属于历史回放。单一时间切分和有限的样本内敏感性覆盖不了所有市场环境。\n- 把论文的连续时间控制简化成冻结参数的月度配置。省略随机系数模型、跨期对冲、消费上下界、终值效用和反事实效用损失。ETF 冲击采用顺序敏感的 Cholesky 分解，三个模糊厌恶系数的经济含义依赖资产排序。 [原论文](https://arxiv.org/abs/2407.02831)\n- 滚动样本均值、协方差和独立观测近似对结构变化、自相关及尾部风险敏感。椭球和熵式惩罚都压低风险敞口，无法从实盘观测独立识别二者的作用。小资产池仍有股债同跌、长久期和黄金回撤风险。BIL 有价格风险、费率及分配差异，以其作为短期无风险利率的近似。\n- 采用开盘价格加固定滑点、允许小数份额并用同批卖出回款支持买入。实际开盘流动性、成交延迟、市场冲击、结算、税费和分配支付日可能不同。未投入现金零收益，分配支付期限用统一假设代替。\n- Yahoo Finance 快照没有逐日发布版本。历史报价、拆股和除息记录可能有缺漏、纠错或事后修订。新抓取的快照可能产生不同结果。\n",
+  "params": 6
+ },
+ "978_convex_scalarizations_of_the_mean_varian": {
+  "dir": "978_convex_scalarizations_of_the_mean_varian",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    269,
+    "def metrics(daily_results, bill_returns):"
+   ],
+   [
+    289,
+    "def period_metrics(daily_results, bill_returns, is_end):"
+   ]
+  ],
+  "rf": [
+   [
+    41,
+    "tickers = [*config[\"universe\"], config[\"risk_free\"]]"
+   ],
+   [
+    43,
+    "raise ValueError(\"Use at least two distinct ETFs and a separate BIL series.\")"
+   ],
+   [
+    44,
+    "if config[\"risk_free\"] != \"BIL\" or any(not re.fullmatch(r\"[A-Z]{1,6}\", ticker) for ticker in tickers):"
+   ],
+   [
+    45,
+    "raise ValueError(\"Use US-listed ETF symbols and BIL for excess returns.\")"
+   ],
+   [
+    301,
+    "universe, bill = config[\"universe\"], config[\"risk_free\"]"
+   ],
+   [
+    355,
+    "print(\"LOOKAHEAD_CHECK availability: ETF bars and ex-date events enter close estimates; BIL only enters evaluation.\")"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    119,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2302"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 2.0",
+   "slippage_bps: 3.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- ETF 名单事后固定，依赖基金在历史上存续及其数据完整性，存在幸存者和资产选择偏差。SPY 与 QQQ、IEF 与 TLT 的风险敞口可能重叠。\n- IS/OOS 是回顾性时间分割，OOS 结果不能替代事前跟踪。\n- 每个窗口的三、四阶矩容易受尾部样本和市场状态变化影响。单组权重及百分比尺度体现研究者的偏好，最优解也可能长期集中在少量资产上。\n- 开盘成交、可分份额、固定线性费用和滑点、即时使用卖出所得均为模型假设。实盘开盘流动性、成交数量、结算和市场冲击可能不同。分配应收的现金释放用固定滞后估计，实际付款日和税费可能不同。\n- Yahoo 历史数据可补录或修订。价格和分配使用下载时的拆股基准，历史数据缺少逐日版本。异常记录或延迟修订可能影响矩估计与归因。更换 yfinance 版本或图表端点变动可能影响重新下载。\n- 原文的股票样本、FISTA、全系数网格、帕累托前沿、稀疏支持剪枝，以及杠杆和做空扩展未复现。稳健性覆盖有限，基准差异包含资产选择权重带来的风险暴露差异。 [论文](https://arxiv.org/abs/2302.10573)\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 5
+ },
+ "865_joint_return_and_risk_modeling_with_deep": {
+  "dir": "865_joint_return_and_risk_modeling_with_deep",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [
+   [
+    246,
+    "rng = np.random.default_rng(model[\"seed\"])"
+   ]
+  ],
+  "sharpe_def": [
+   [
+    259,
+    "def max_sharpe_weights(mean, covariance):"
+   ],
+   [
+    354,
+    "def metrics(daily_results, risk_free):"
+   ]
+  ],
+  "rf": [
+   [
+    41,
+    "tickers = [*config[\"universe\"], config[\"risk_free\"]]"
+   ],
+   [
+    86,
+    "universe, risk_free = config[\"universe\"], config[\"risk_free\"]"
+   ],
+   [
+    88,
+    "# after the last listing. This also catches isolated missing BIL sessions."
+   ],
+   [
+    89,
+    "sessions = raw[\"Close\"][[*universe, risk_free]].dropna(how=\"all\").index"
+   ],
+   [
+    97,
+    "bil = raw[\"Adj Close\"].loc[sessions, risk_free]"
+   ],
+   [
+    354,
+    "def metrics(daily_results, risk_free):"
+   ]
+  ],
+  "scale": [
+   [
+    248,
+    "network.fit(inputs, targets, model, rng)"
+   ]
+  ],
+  "shuffle": [],
+  "dropna_all": [
+   [
+    61,
+    "if any(raw[\"Close\"][ticker].dropna().empty for ticker in tickers):"
+   ]
+  ],
+  "today": [
+   [
+    63,
+    "fetched_at = datetime.now(timezone.utc).isoformat()"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2603"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "commission_bps: 5",
+   "slippage_bps: 5"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 使用论文事后选定的存续大盘股。无法重建历史成分、曾经退市的股票或当时的选股决策，存在存续偏差与股票池选择偏差。\n- 沿用论文事后公布的样本切割，样本外仍为回顾性历史检验。它与作者的研究时段重叠，且集中在同一美股股票池和少数市场环境，未进行独立前瞻验证。\n- 论文未公开可定位的实现及详细训练设定，正文和伪代码对风险估计表述不同。本实现改用联合高斯似然、低秩风险、月度执行和较长目标期。因需预热、META 上市较晚和成交起点不同，评估窗口也不同。未重现论文的预测方向准确率、预测误差、波动比较及历史均值—方差基准。[论文全文](https://arxiv.org/html/2603.19288v1)\n- Yahoo 快照无逐日历史版本，供应商可能追溯修订价格、拆股或分红。无法重建历史发布时间，且多只股票和 BIL 同时缺失的交易日无法由报价并集识别。\n- 开盘按单一报价、固定摩擦和分数股模拟，假设同次成交卖出款可立即再投入。未模拟竞价排队、成交量限制、结算期、市场冲击和税费。90 天股息收款是简化假设，未逐笔匹配实际到账时间。预测使用股息调整后的总收益，模拟现金股息按应收及可用时间单独处理。\n- 较长的重叠收益标签会降低有效样本量。条件高斯和低秩结构可能低估尾部风险，滚动样本内的条件均值仍有较大估计误差。最大夏普配置可能集中于单一股票，且固定约 20 日的预测跨度与各月实际调仓间隔并不总一致。\n- BIL 仅近似无风险收益，其价格、费用与分派会使超额夏普不同于使用短期国债利率的口径。\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 4
+ },
+ "994_dynamically_optimal_portfolios_for_monot": {
+  "dir": "994_dynamically_optimal_portfolios_for_monot",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    248,
+    "def metrics(daily_results, bills):"
+   ],
+   [
+    255,
+    "def sharpe(series):"
+   ],
+   [
+    271,
+    "def period_metrics(daily_results, bills, is_end):"
+   ]
+  ],
+  "rf": [
+   [
+    307,
+    "risk_free = config[\"risk_free\"]"
+   ],
+   [
+    308,
+    "tickers = [*risky, risk_free]"
+   ],
+   [
+    311,
+    "if (len(set(tickers)) != len(tickers) or config[\"benchmark\"] not in risky or risk_free != \"BIL\""
+   ],
+   [
+    313,
+    "raise ValueError(\"Use distinct ETF symbols, including a risky benchmark and BIL for excess returns.\")"
+   ],
+   [
+    330,
+    "bills = (overnight[risk_free] * intraday[risk_free] - 1.0).iloc[start_row:].copy()"
+   ],
+   [
+    331,
+    "bills.iloc[0] = intraday[risk_free].iloc[start_row] - 1.0"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    62,
+    "fetched_at = datetime.now(UTC).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2503"
+  ],
+  "paper_year": [
+   "2025"
+  ],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 5.0",
+   "slippage_bps: 5.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 固定 ETF 池为事后选择且使用仍有行情的产品，存在幸存者偏差。美国股票敞口可能重复，SPY 基准与跨资产策略的风险构成也不同。\n- IS／OOS 为回顾性时间切分，部分 OOS 日期早于论文发表。整个设计属于历史研究，无法排除事前研究构思受已知历史影响。\n- 五日情景互相重叠，和周度实际持有期的长度也可能因假日而有差异。收益可有时变和序列相关，历史窗口无法代表未知冲击；局部最优权重可能随短期相对收益变化而集中。\n- 论文的独立增量半鞅、连续时间随机指数、从零初始资金效用到全局 MMV 的缩放、分离测度及全局单调夏普比率均未复现。固定季度目标、每周观察、资金上限与现金锁定属于离散约束下的近似。模拟在距目标扩大时可能加仓，跳空和周内回撤仍可能造成损失。\n- 成交按统一开盘报价模拟，滑点与佣金固定。结果未计入真实集合竞价成交、部分成交、成交量限制、市场冲击、税费及整数份额。现金按零收益处理，除息日即时再投资也忽略资金实际到账日。\n- Yahoo 的历史行情、分配与拆股记录可能事后更正。快照没有历史版本与当时公告时间；共同缺失的市场交易日也可能无法从标的间的日历比对中识别。\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 8
+ },
+ "872_simple_portfolios_that_deliver_consisten": {
+  "dir": "872_simple_portfolios_that_deliver_consisten",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    300,
+    "def metrics(daily_results, cash_returns):"
+   ]
+  ],
+  "rf": [
+   [
+    59,
+    "tickers = list(dict.fromkeys([*config[\"universe\"], config[\"risk_free_ticker\"]]))"
+   ],
+   [
+    129,
+    "yield_quotes = raw_tables[config[\"risk_free_ticker\"]][\"Close\"].dropna()"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [
+   [
+    129,
+    "yield_quotes = raw_tables[config[\"risk_free_ticker\"]][\"Close\"].dropna()"
+   ],
+   [
+    192,
+    "history = standardized.loc[:, active].iloc[:signal + 1].dropna().to_numpy()"
+   ]
+  ],
+  "today": [
+   [
+    52,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2610"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 1.0",
+   "slippage_bps: 1.5",
+   "cost_multiplier: 2.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 固定的 SPY、AGG、GLD 来自论文回顾性研究，存在资产选择与存续偏差。没有历史退市 ETF，配置中的样本外边界也是回顾性划分。样本外结果衡量的是该固定规格的后半段表现，资产池本身未接受前瞻检验。\n- Yahoo 日线、拆股和分配记录为当前快照，可能被更正，也可能有缺漏。拆股的历史缩放在收益率中抵消，但不能重建当时可下载的原始价格版本。\n- 开盘撮合假设同一标记价可成交，成本与滑点为固定基点。未模拟冲击、成交量限制、整股、税费或结算限制。分配到账采用统一延迟，可能与实际支付日不同。票据报价计息是现金收益近似，和零售现金或实际短债滚动收益有差异。\n- 单因子及对角残差会压缩相关结构，且预测波动上限只在每月调仓时施加。压力时期资产相关性可能同步上升，实际波动及回撤会超出模型估计。\n- 这里复做三资产风险平价分支，论文的广资产风险拟合、组合穷举、其他优化器、动量和岭回归实验、小类资产试验及窗口切片结果未重做。成交时点、分配处理、现金利率与评估指标定义也不同，不能直接对比论文表格。\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 6
+ },
+ "661_onflow_a_model_free_online_portfolio_all": {
+  "dir": "661_onflow_a_model_free_online_portfolio_all",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    210,
+    "def metrics(daily_results, risk_free_returns):"
+   ]
+  ],
+  "rf": [
+   [
+    57,
+    "tickers = list(dict.fromkeys(universe + [config[\"risk_free\"]]))"
+   ],
+   [
+    210,
+    "def metrics(daily_results, risk_free_returns):"
+   ],
+   [
+    212,
+    "excess = returns - risk_free_returns.loc[returns.index]"
+   ],
+   [
+    243,
+    "universe, risk_free = config[\"universe\"], config[\"risk_free\"]"
+   ],
+   [
+    244,
+    "risk_free_returns = overnight[risk_free] * intraday[risk_free] - 1.0"
+   ],
+   [
+    255,
+    "risk_free_is = risk_free_returns.loc[:is_end]"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    105,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2312"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 5",
+   "slippage_bps: 2",
+   "cost_bps: 15",
+   "slippage_bps: 6"
+  ],
+  "robust": [],
+  "defects": "",
+  "params": 5
+ },
+ "867_multi_periods_mean_dcvar_optimization_a": {
+  "dir": "867_multi_periods_mean_dcvar_optimization_a",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    298,
+    "def metrics(daily_results, risk_free):"
+   ]
+  ],
+  "rf": [
+   [
+    75,
+    "tickers = list(dict.fromkeys([*universe, config[\"benchmark_ticker\"], config[\"risk_free_ticker\"]]))"
+   ],
+   [
+    298,
+    "def metrics(daily_results, risk_free):"
+   ],
+   [
+    300,
+    "excess = returns - risk_free.loc[returns.index]"
+   ],
+   [
+    319,
+    "def run_robustness(opens, closes, first, risk_free, config, deadline):"
+   ],
+   [
+    330,
+    "print(f\"  {label} {json.dumps(metrics(daily_results, risk_free), allow_nan=False)}\", flush=True)"
+   ],
+   [
+    343,
+    "risk_ticker = config[\"risk_free_ticker\"]"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    50,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2604"
+  ],
+  "paper_year": [
+   "2026"
+  ],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 5.0",
+   "slippage_bps: 5.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 资产池按回看时已知持续存续的 ETF 固定选取，存在幸存者及资产选择偏差。SPY 与 QQQ 的成分重叠，股票风险可能集中。样本外切点属于回顾性划分，整段历史先于论文发表。\n- 仅模拟开盘全额成交，允许碎股并以固定费率近似滑点。没有队列、冲击、税费、结算、成交量限制和提款约束。除息日开盘再投资忽略实际支付日和应收期间。零现金收益会改变现金与 ETF 的配置取舍。\n- Yahoo 快照可能修订日线、分派或历史复权，且分派记录不含原始公告发布时间。回测依赖日期及金额准确、分派在除息开盘前已公告的假设，整套日历共同缺失的交易日也无法只靠同源数据识别。\n- 重叠历史路径高度相关，尾部独立样本量明显更小。均值估计、分支决策和极端情景都易受窗口及市场状态变化影响。DCVaR 约束仅适用于当次历史情景中的中心化终值损失，对未来亏损、波动率和回撤无保障。\n- 两阶段仅用 SPY 涨跌分支，在每个状态中采用固定金额调整。未来阶段的预测忽略交易成本，且 65% 单标的上限仅施加于本次实际目标。滚动求解会改写原先计划的第二阶段配置，无法复现论文的全期限预承诺、递归学习、完全市场校准、再保险负债或模拟参照组合。 [论文](https://arxiv.org/abs/2604.14439)\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 4
+ },
+ "990_sizing_the_bets_in_a_focused_portfolio": {
+  "dir": "990_sizing_the_bets_in_a_focused_portfolio",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    265,
+    "def metrics(daily, risk_free):"
+   ],
+   [
+    285,
+    "def period_metrics(daily, risk_free, split):"
+   ]
+  ],
+  "rf": [
+   [
+    265,
+    "def metrics(daily, risk_free):"
+   ],
+   [
+    267,
+    "excess = returns - risk_free.loc[daily.index].to_numpy()"
+   ],
+   [
+    285,
+    "def period_metrics(daily, risk_free, split):"
+   ],
+   [
+    288,
+    "\"is\": metrics(daily.loc[before], risk_free),"
+   ],
+   [
+    289,
+    "\"oos\": metrics(daily.loc[~before], risk_free),"
+   ],
+   [
+    290,
+    "\"full\": metrics(daily, risk_free),"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    96,
+    "fetched_at = datetime.now(timezone.utc)"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2402"
+  ],
+  "paper_year": [
+   "2024"
+  ],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 5.0",
+   "slippage_bps: 5.0",
+   "cost_bps: 15.0",
+   "slippage_bps: 15.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 蓝筹池是事后选定的固定名单，全部股票存续至数据截面。历史可选股票及退市公司未覆盖，存在存续偏差和事后选池偏差。SPY 的分散程度、行业权重和现金暴露与策略有差异，策略与基准的差额同时反映股票样本、市场敞口和定仓。\n- IS/OOS 为事后划分的历史时段。固定超参数且隔离敏感性试验仍无法消除样本选择或制度变化的影响。\n- 历史市场收益替代了论文中的主观基本面估值，63 日并非内在价值实现期限。历史样本使用重叠区间，有效样本量较低，相关性和风险分布会变化。两类历史情景压缩了亏损的严重程度分布；单股压力概率是人为设定。同时发生多家公司价值归零的专门压力情景未加入。\n- 论文假设长期反复配置和可信的概率输入，并展示给定情景的静态结果。本研究用短得多的固定调仓周期和经验代理，未复做纸面算例的估值过程、联合概率列举、主动集穷举或论文的极端概率统计。损失预算只适用于该模型的目标权重，实际亏损可超出预算。权重随价格漂移，实际持有期间可能超过单股目标上限。\n- Yahoo 日线与公司行动历史可能修订，快照缺少逐时版本及独立交易日历对账。全市场同时缺失的交易日未必能从该面板识别。\n- 开盘全额成交、可买卖零碎份额、固定滑点及同一开盘批次的资金净额结算均为简化。略去了容量、成交量限制、市场冲击、税务、真实分派到账时间和再投资费用。季度收盘情景与开盘成交的收益区间也有偏差。现金以零息模拟；BIL 包含基金费用和价格波动。\n\n\n## 审查说明\n\n进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。\n",
+  "params": 5
+ },
+ "790_goal_based_portfolio_selection_with_ment": {
+  "dir": "790_goal_based_portfolio_selection_with_ment",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    294,
+    "def metrics(daily, reserve_returns):"
+   ]
+  ],
+  "rf": [],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    61,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2506"
+  ],
+  "paper_year": [],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "commission_bps: 1.0",
+   "slippage_bps: 2.0",
+   "cost_multiplier: 2.0"
+  ],
+  "robust": [],
+  "defects": "",
+  "params": 5
+ },
+ "1010_mean_variance_portfolio_selection_in_jum": {
+  "dir": "1010_mean_variance_portfolio_selection_in_jum",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    287,
+    "def metrics(daily_results):"
+   ],
+   [
+    308,
+    "def print_metrics(label, result):"
+   ]
+  ],
+  "rf": [],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    69,
+    "fetched_at = datetime.now(timezone.utc)"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2406"
+  ],
+  "paper_year": [
+   "2024"
+  ],
+  "self_review": false,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 2.0",
+   "slippage_bps: 3.0",
+   "cost_bps: 4.0",
+   "slippage_bps: 6.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 固定标的由当前仍存续且有较长历史的 ETF 事后选取，存在存续和资产选择偏差。样本内外边界亦为回溯设定。公开预印本之后的样本外区间较短，缺少独立前瞻样本。\n- 提供的是完全投资、按月执行的单期配置研究。固定期限、经验跳幅分布、正则化、ETF 作为低风险持仓及交易成本均为额外假设。未复现原文的连续时间状态反馈、财富跨越边界的动力学、耦合 HJB 方程或有效前沿。[论文](https://arxiv.org/abs/2406.03709)\n- 截尾识别可能将波动聚集误认成跳跃，或遗漏小幅及非同步跳跃。短窗口内共跳、尾部和漂移的估计噪声较大。固定窗口内的参数平稳、跳跃与扩散独立以及泊松强度恒定都是近似，约束优化仍可能集中于少数资产。[阈值校准，MIT](https://github.com/YanickAnnema/jump-diffusion-pricing/blob/main/src/jump_diffusion/calibration.py) · [二次效用，MIT](https://github.com/PyPortfolio/PyPortfolioOpt/blob/main/pypfopt/efficient_frontier/efficient_frontier.py)\n- 日线开盘价近似可成交价格。模拟允许零股份额和即时使用卖出款，以固定基点近似摩擦，省略开盘深度、冲击、税负和结算延迟。现金分派在除息日开盘名义再投资，省略实际派息到账延迟。BIL 有费用、跟踪差异和日内波动。SPY 全股票基准与多资产策略的风险敞口不同。\n- Yahoo 行情、历史拆股调整和分派数据可能更正，缓存缺少逐时点版本，不能估计修订影响。预期共同日历由标的报价日期交叉核对，全部标的同时漏报时可能无法发现。\n",
+  "params": 7
+ },
+ "571_robust_and_sparse_portfolio_selection_qu": {
+  "dir": "571_robust_and_sparse_portfolio_selection_qu",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    221,
+    "def metrics(daily_results, risk_free):"
+   ],
+   [
+    242,
+    "def period_metrics(daily_results, risk_free, is_end):"
+   ]
+  ],
+  "rf": [
+   [
+    221,
+    "def metrics(daily_results, risk_free):"
+   ],
+   [
+    222,
+    "previous_close = risk_free.index[risk_free.index.get_loc(daily_results.index[0]) - 1]"
+   ],
+   [
+    225,
+    "excess = returns - risk_free.loc[daily_results.index].to_numpy()"
+   ],
+   [
+    242,
+    "def period_metrics(daily_results, risk_free, is_end):"
+   ],
+   [
+    245,
+    "\"is\": metrics(daily_results.loc[in_sample], risk_free),"
+   ],
+   [
+    246,
+    "\"oos\": metrics(daily_results.loc[~in_sample], risk_free),"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    110,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2412"
+  ],
+  "paper_year": [
+   "2024"
+  ],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "bps: 50.0",
+   "cost_bps: 5.0",
+   "slippage_bps: 5.0",
+   "bps: 25.0",
+   "bps: 75.0",
+   "cost_bps: 10.0",
+   "slippage_bps: 10.0"
+  ],
+  "robust": [],
+  "defects": "",
+  "params": 6
+ },
+ "1092_hyper_adaptive_momentum_dynamics_for_nat": {
+  "dir": "1092_hyper_adaptive_momentum_dynamics_for_nat",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    296,
+    "def metrics(daily_results):"
+   ]
+  ],
+  "rf": [
+   [
+    49,
+    "tickers = [*universe, config[\"risk_free\"]]"
+   ],
+   [
+    50,
+    "if config[\"risk_free\"] != \"BIL\" or len(set(tickers)) != len(tickers):"
+   ],
+   [
+    51,
+    "raise ValueError(\"Use distinct ETF symbols and a separate BIL series.\")"
+   ],
+   [
+    167,
+    "tickers = [*config[\"universe\"], config[\"risk_free\"]]"
+   ],
+   [
+    320,
+    "raw, fetched_at = fetch_data([*universe, config[\"risk_free\"]], config[\"data_start\"], config[\"end\"])"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    126,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2603"
+  ],
+  "paper_year": [],
+  "self_review": false,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "cost_bps: 2.0",
+   "slippage_bps: 3.0"
+  ],
+  "robust": [],
+  "defects": "与局限\n\n- 无独立非作者审查\n- 固定池由事后选取的存续长历史 ETF 构成，存在生存者偏差和事后选池风险。个别市场与行业暴露重叠，底层指数规则和基金暴露会变动。\n- OOS 是事后划分的历史样本，涵盖论文发布前的年份。固定参数只在这段历史和同一资产池上评估。\n- Yahoo 价格、拆股或除息记录可能发生历史修订，缓存保留一次抓取的快照。数据的历史版本及公告时点未单独重建。\n- 模拟在开盘价出现后即按同一报价计算份额并撮合，同时假设卖出所得可在该开盘用于买入。固定费率、零碎份额及分配 63 个交易日后释放均为近似，模型未逐笔重建实际到账、结算、盘口、市场冲击或税负。\n- 252 日内三阶中心矩对极端值敏感，采样误差会影响选集。四只等权资产可能产生集中度和高换手，目标函数没有换手惩罚。稳健性仅覆盖预设的局部权重、去三阶项和摩擦倍增。\n- 论文考察特定的合成行业锚点和系数结构，规模扩展主要用单种子且主要比较二次化求解器。本文未复现 HAMD 动力学、合成生成器、计算预算比较、二次化基准或求解器消融。精确穷举仅适用于小资产池。[论文讨论](https://arxiv.org/html/2603.15947v1#S7)\n",
+  "params": 5
+ },
+ "781_a_krasnoselskii_mann_proximity_algorithm": {
+  "dir": "781_a_krasnoselskii_mann_proximity_algorithm",
+  "neg_shift": [],
+  "bfill": [],
+  "center": [],
+  "future_idx": [],
+  "seed": [],
+  "sharpe_def": [
+   [
+    247,
+    "def metrics(daily_results, risk_free):"
+   ]
+  ],
+  "rf": [
+   [
+    247,
+    "def metrics(daily_results, risk_free):"
+   ],
+   [
+    249,
+    "excess = returns - risk_free.loc[daily_results.index].to_numpy()"
+   ],
+   [
+    274,
+    "if (count < 2 or len(set(symbols)) != count or config[\"risk_free\"] not in symbols"
+   ],
+   [
+    313,
+    "is_risk_free = is_gross[config[\"risk_free\"]] - 1.0"
+   ],
+   [
+    320,
+    "summary = metrics(results, is_risk_free)"
+   ],
+   [
+    326,
+    "risk_free = gross[config[\"risk_free\"]] - 1.0"
+   ]
+  ],
+  "scale": [],
+  "shuffle": [],
+  "dropna_all": [],
+  "today": [
+   [
+    51,
+    "fetched_at = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")"
+   ]
+  ],
+  "log_exists": true,
+  "log_sha_ok": true,
+  "json_match": true,
+  "code_same_as_invsys": true,
+  "arxiv": [
+   "2409"
+  ],
+  "paper_year": [
+   "2024"
+  ],
+  "self_review": true,
+  "reviewer_line": [
+   "完成后由独立 Codex 会话自审（REVIEW_codex_self.md），不是独立第三方审查"
+  ],
+  "cost": [
+   "commission_bps: 2",
+   "slippage_bps: 3",
+   "cost_multiplier: 2"
+  ],
+  "robust": [],
+  "defects": "",
+  "params": 7
+ }
+}

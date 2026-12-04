@@ -1,0 +1,16 @@
+##### 651_multiscale_markowitz
+CFG: {"strategy": "651_multiscale_markowitz", "universe": ["XLB", "XLC", "XLE", "XLF", "XLI", "XLK", "...(+5)"], "risk_free_proxy": "BIL", "dates": {"warmup_start": "2018-07-02", "start": "2019-01-02", "oos_start": "2025-01-02", "end": "2025-11-28", "special_market_closures": ["2018-12-05", "2025-01-09"]}, "model": {"lookback_sessions": 125, "scales": [1, 5, 21], "lag_sessions": 1, "cost_bps": 2.0, "slippage_bps": 3.0}, "robustness": [{"label": "short_horizon_16", "scales": [1, 5, 16]}, {"label": "long_horizon_26", "scales": [1, 5, 26]}, {"label": "lookback_110", "lookback_sessions": 110}, {"label": "higher_friction", "cost_bps": 6.0, "slippage_bps": 9.0}]}
+EXEC:  - 资产池为 11 只美国 SPDR 行业 ETF，名单见 `config.yaml`。数据为通过 yfinance 获取的免费 Yahoo Finance 日线和分配记录。BIL 仅作为事后超额夏普比率的短期国债收益代理，闲置现金按零利率计。 - 预热期从 2018-07-02 起，评价从 2019-01-02 起。样本内截至 2024-12-31，样本外为 2025-01-02 至 2025-11-28。分界后延续前期头寸和滚动窗口。用美股交易日历检查快照，纳入区间内两次临时休市。  ·  - 本次运行遇到 Yahoo HTTP 429，使用同项目已保存的免费 Yahoo 日线快照，来源为相邻研究目录 `597_market_based_variance_of_market_portfoli/data_cache/daily_bars_e91aceece83090f5.csv.gz`。本目录的 `data_cache/` 保留回测所需字段与原始获取时间 2026-11-27T17:22:58+00:00，运行时只读取本地副本。缓存缺失时脚本通过 yfinance 直接下载。  - 固定 ETF 池降低了对回溯成分股名单的依赖，但仍以现存产品为样本，遗漏已关闭或未入选基金，存在幸存者偏差。行业指数的分类和纳入规则也可能变化。 
+L: short_horizon_16 SR=0.842 SRx=0.696 CAGR=0.126 vol=0.155 MDD=-0.258 TO=3.540
+L: long_horizon_26 SR=0.847 SRx=0.702 CAGR=0.128 vol=0.157 MDD=-0.269 TO=3.692
+L: lookback_110 SR=0.873 SRx=0.727 CAGR=0.132 vol=0.156 MDD=-0.262 TO=4.130
+L: higher_friction SR=0.833 SRx=0.687 CAGR=0.125 vol=0.156 MDD=-0.262 TO=3.603
+L: STRATEGY IS SR=0.856 SRx=0.710 CAGR=0.129 vol=0.156 MDD=-0.261 TO=3.604
+L: BENCHMARK IS SR=0.685 SRx=0.542 CAGR=0.101 vol=0.159 MDD=-0.299 TO=3.342
+L: STRATEGY OOS SR=0.484 SRx=0.191 CAGR=0.060 vol=0.141 MDD=-0.114 TO=3.483
+L: BENCHMARK OOS SR=0.384 SRx=0.088 CAGR=0.045 vol=0.139 MDD=-0.113 TO=3.165
+L: STRATEGY FULL SR=0.811 SRx=0.648 CAGR=0.119 vol=0.154 MDD=-0.261 TO=3.588
+L: BENCHMARK FULL SR=0.649 SRx=0.489 CAGR=0.093 vol=0.157 MDD=-0.299 TO=3.319
+L: PARAM_COMBOS_TRIED: 6
+SELF: ['PASS']  1. **中｜固定基金池的选择风险。** `config.yaml:2–3`、`strategy.py:101–120, 340–356` 固定基金名单并要求全期行情完整。历史文件支持这组基金在样本开始前即可识别，但代码没有记录当时采用的筛选规则，也没有基金退市或替换处理。结果适用于该基金组，`README.md:30` 已披露幸存者偏差。 2. **中｜开盘撮合及分配资金假设。** `strategy.py:177–188, 256–296` 按开盘价确定名义成交额并以同一开盘价模拟分数份额成交，费用和滑点按固定费率扣减。该口径假设即时成交，未模拟开盘竞价的报单先后、流动性或冲击。除息日开盘立即再投资也早于可能的实际支付日，会影响此后持仓与收益。缓存中官方调仓日没有行业基金分配事件。`README.md:34–37, 46` 已说明这些假设及限制。[发行人对除息日与支付日的定义](https://www.ssga.com/us/en/institutional/resources/documents/etf-dividend-distributions) 3. **中｜样本外切分可
+

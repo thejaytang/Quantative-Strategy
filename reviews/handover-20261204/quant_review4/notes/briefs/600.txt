@@ -1,0 +1,41 @@
+##### 600_market_based_variance_of_market_portfoli
+strategy: 600_ market_based_variance_of_market_portfoli
+universe:
+  equity: SPY
+  defensive: BIL
+  sectors: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+data_start: '2007-06-01'
+backtest_start: '2008-01-02'
+is_end: '2016-12-30'
+backtest_end: '2026-10-30'
+execution_lag_sessions: 1
+model:
+  lookback_sessions: 45
+  target_vol: 0.12
+  fees_bps: 2
+  slippage_bps: 3
+  use_volume: true
+robustness:
+  lookback_30: {lookback_sessions: 30}
+  lookback_60: {lookback_sessions: 60}
+  target_10pct: {target_vol: 0.10}
+  target_14pct: {target_vol: 0.14}
+  constant_volume: {use_volume: false}
+  triple_friction: {fees_bps: 6, slippage_bps: 9}
+
+R:  `PARAM_COMBOS_TRIED: 7`，含默认配置。六个替代配置仅在样本内运行，每次单独改为 30 或 60 日窗口、10% 或 14% 目标波动率、恒定成交量，或分别将费用和滑点提高到 6 和 9 bps。恒定成交量检验保留两路风险估计和调仓逻辑，衡量引入成交量的影响。正式输出使用默认参数，样本外承接样本内期末的份额与现金。 - 信号时滞与数据可得性。所有价格和成交量观察至信号日收盘，最早在下一交易日开盘使用。分配仅在生效日开盘计入当时已有的份额。开盘成交量由目标权重、旧份额、开盘价及现金决定，成交日收盘价用于之后估值。信号无需等待宏观数据或财报发布。 - 拆股与复权。价格仅在同一 ETF 内做收益比值，成交量用单 ETF 或单窗口归一化后的相对比例。未来拆股对历史序列的等比例重标不会改变此前窗口的收益或信号。估值和开盘数量使用一致的价格单位。 - 样本隔离。窗口归一化按信号日独立计算，无全样本拟合。替代配置仅接收样本内数据。样本外沿用预先固定的同一规则，可使用当时已知的历史窗口。 
+L: ROBUSTNESS lookback_30 SR=0.567 SRx=0.548 CAGR=0.060 vol=0.115 MDD=-0.234 TO=3.719
+L: ROBUSTNESS lookback_60 SR=0.584 SRx=0.565 CAGR=0.059 vol=0.108 MDD=-0.198 TO=2.313
+L: ROBUSTNESS target_10pct SR=0.566 SRx=0.544 CAGR=0.049 vol=0.093 MDD=-0.181 TO=2.662
+L: ROBUSTNESS target_14pct SR=0.555 SRx=0.538 CAGR=0.063 vol=0.125 MDD=-0.251 TO=2.425
+L: ROBUSTNESS constant_volume SR=0.554 SRx=0.538 CAGR=0.065 vol=0.128 MDD=-0.250 TO=1.996
+L: ROBUSTNESS triple_friction SR=0.542 SRx=0.523 CAGR=0.055 vol=0.110 MDD=-0.219 TO=2.762
+L: PARAM_COMBOS_TRIED: 7
+L: IS SR=0.567 SRx=0.548 CAGR=0.058 vol=0.110 MDD=-0.216 TO=2.765
+L: BENCHMARK_IS SR=0.425 SRx=0.415 CAGR=0.070 vol=0.213 MDD=-0.524 TO=0.111
+L: OOS SR=0.889 SRx=0.686 CAGR=0.101 vol=0.116 MDD=-0.209 TO=2.574
+L: BENCHMARK_OOS SR=0.864 SRx=0.734 CAGR=0.150 vol=0.181 MDD=-0.337 TO=0.000
+L: FULL SR=0.739 SRx=0.621 CAGR=0.080 vol=0.113 MDD=-0.216 TO=2.665
+L: BENCHMARK_FULL SR=0.634 SRx=0.566 CAGR=0.111 vol=0.197 MDD=-0.524 TO=0.053
+SELFREV: # REVIEW（Codex 自审）— 600_market_based_variance_of_market_portfoli - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话在单独的审查副本中工作，策略代码由其他会话编写。 - 审查时间：2026-11-27 18:38:41 CET（Europe/Oslo） - 结论：PASS - 复跑：复用编排器的官方复跑。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/600_market_based_variance_of_market_portfoli_self && /workspace/investment
+

@@ -1,0 +1,62 @@
+323 {
+"tail_gate_cost10": {
+"n": 3242,
+"years": 12.87,
+"sharpe": 0.1784,
+"cagr": -0.0006,
+"vol": 0.3566,
+"mdd": -0.8789,
+"sharpe_ex": 0.1238,
+"t_ex": 0.4441
+},
+"own_market_gate_cost10": {
+"n": 3242,
+"years": 12.87,
+"sharpe": 0.1569,
+"cagr": -0.003,
+"vol": 0.3301,
+"mdd": -0.8457,
+"sharpe_ex": 0.098,
+"t_ex": 0.3515
+},
+"USO_bh_cost10": {
+"n": 3242,
+"years": 12.87,
+"sharpe": 0.0634,
+"cagr": -0.0512,
+"vol": 0.3899,
+"mdd": -0.9458,
+"sharpe_ex": 0.0135,
+"t_ex": 0.0483
+},
+"static_matched_USO_exposure_cost10": {
+"n": 3242,
+"years": 12.87,
+"sharpe": 0.0711,
+"cagr": -0.0358,
+"vol": 0.3474,
+"mdd": -0.9188,
+"sharpe_ex": 0.0151,
+"t_ex": 0.0541
+},
+"USO50_BIL50_monthly_cost10": {
+"n": 3242,
+"years": 12.87,
+"sharpe": 0.1268,
+"cagr": 0.0059,
+"vol": 0.1917,
+"mdd": -0.7024,
+"sharpe_ex": 0.0253,
+"t_ex": 0.0909
+},
+"SPY_bh_cost10": {
+"n": 3242,
+"years": 12.87,
+"sharpe": 0.7828,
+"cagr": 0.127,
+"vol": 0.1717,
+"mdd": -0.3372,
+"sharpe_ex": 0.6694,
+"t_ex": 2.4012
+}
+}

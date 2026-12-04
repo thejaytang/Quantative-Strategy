@@ -1,0 +1,32 @@
+{
+ "1130": {
+  "source": "/workspace/handover/quant_review4/repo_copy/1130_fresh",
+  "author_full_sharpe": 0.8607513656077224,
+  "captured_sharpe": 0.8607513656077226,
+  "match": true,
+  "n": 3520,
+  "start": "2012-01-03",
+  "end": "2025-12-31",
+  "has_author_bench": true
+ },
+ "924": {
+  "source": "/workspace/handover/quant_review4/repo_copy/924_fresh",
+  "author_full_sharpe": 0.9110652166247347,
+  "captured_sharpe": 0.9110652166247346,
+  "match": true,
+  "n": 4276,
+  "start": "2009-01-02",
+  "end": "2025-12-31",
+  "has_author_bench": true
+ },
+ "1016": {
+  "source": "/workspace/handover/quant_review3/repo_copy/1016_fresh",
+  "author_full_sharpe": 1.117027447885013,
+  "captured_sharpe": 1.117027447885013,
+  "match": true,
+  "n": 4024,
+  "start": "2010-01-04",
+  "end": "2025-12-31",
+  "has_author_bench": true
+ }
+}

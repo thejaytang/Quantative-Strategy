@@ -1,0 +1,36 @@
+##### 775_semiparametric_dynamic_copula_models_for
+strategy: 775_semiparametric_dynamic_copula_models_for
+universe: [SPY, INDA, EWH]
+risk_free: BIL
+data_start: '2018-04-01'
+backtest_start: '2019-06-01'
+oos_start: '2025-05-01'
+end_date: '2026-10-31'
+rebalance: monthly
+signal_lag_sessions: 1
+cost_bps: 5.0
+slippage_bps: 5.0
+model:
+  lookback_sessions: 250
+  scenarios: 8192
+  student_df_min: 3.0
+  student_df_max: 60.0
+  seed: 775
+robustness:
+  lookback_sessions: [225, 275]
+  friction_multiplier: 2.0
+
+R:  总计运行 5 组策略设定。官方设定固定使用 250 日窗口；225 日与 275 日分别测试窗口敏感性。另用同一约束下的样本协方差替代 Copula 情景协方差，以及将成本和滑点各提高到 10 基点。四项对照只在同一段样本内运行。固定的同池月度等权基准使用相同开盘成交、成本和滑点，单独报告各区间表现。 收益按日复利，年化按 252 个交易日计。超额夏普用相对于 BIL 的日收益差计算。每日换手用双向成交额除以成交前开盘组合价值，区间换手为每日换手之和。交易次数按实际调整的标的逐笔计数。 
+L: lookback_225 SR=0.506 SRx=0.380 CAGR=0.080 vol=0.188 MDD=-0.357 TO=15.884
+L: lookback_275 SR=0.507 SRx=0.380 CAGR=0.080 vol=0.186 MDD=-0.357 TO=13.220
+L: sample_covariance SR=0.428 SRx=0.301 CAGR=0.065 vol=0.188 MDD=-0.358 TO=13.529
+L: friction_2x SR=0.497 SRx=0.371 CAGR=0.078 vol=0.188 MDD=-0.356 TO=13.679
+L: IS strategy SR=0.509 SRx=0.383 CAGR=0.081 vol=0.188 MDD=-0.356 TO=13.681
+L: IS equal-weight benchmark SR=0.466 SRx=0.339 CAGR=0.072 vol=0.186 MDD=-0.349 TO=2.753
+L: OOS strategy SR=1.162 SRx=0.836 CAGR=0.138 vol=0.117 MDD=-0.106 TO=2.535
+L: OOS equal-weight benchmark SR=1.103 SRx=0.776 CAGR=0.130 vol=0.117 MDD=-0.099 TO=0.396
+L: FULL strategy SR=0.591 SRx=0.439 CAGR=0.092 vol=0.176 MDD=-0.356 TO=16.216
+L: FULL equal-weight benchmark SR=0.547 SRx=0.394 CAGR=0.083 vol=0.174 MDD=-0.349 TO=3.149
+L: PARAM_COMBOS_TRIED: 5
+SELFREV: # REVIEW（Codex 自审）— 775_semiparametric_dynamic_copula_models_for - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写此策略副本。 - 审查时间：2026-11-27 19:53:25 CET（Europe/Oslo） - 结论：PASS - 复跑：复用编排器提供的正式复跑。命令 `cd /workspace/codex_runs/quant_burn/review_runs/775_semiparametric_dynamic_copula_models_for_self && <LOCAL_DIR>/strate
+

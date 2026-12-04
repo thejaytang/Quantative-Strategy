@@ -1,0 +1,56 @@
+##### 842_machine_learning_based_stress_testing_fr
+strategy: 842_machine_learning_based_stress_testing_fr
+sectors:
+  financial: [BANKBEES.NS]
+  technology: [ITBEES.NS]
+  consumer: [CONSUMBEES.NS]
+  pharmaceuticals: [PHARMABEES.NS]
+  energy: [RELIANCE.NS, NTPC.NS, IOC.NS, BPCL.NS, TATAPOWER.NS]
+calendar: ^NSEI
+cash_reference: BIL
+usd_inr: INR=X
+benchmark: equal_sector_monthly
+dates:
+  data_start: '2021-06-01'
+  backtest_start: '2023-01-01'
+  is_end: '2025-07-31'
+  backtest_end: '2026-10-30'
+execution:
+  initial_capital_inr: 1000000.0
+  signal_lag_sessions: 1
+  cost_bps: 10.0
+  slippage_bps: 10.0
+  sessions_per_year: 252
+model:
+  lookback_sessions: 252
+  n_components: 5
+  minimum_coverage: 0.85
+  n_scenarios: 1000
+  stress_sigma: 2.0
+  tail_probability: 0.05
+  contribution_floor_fraction: 0.25
+  seed: 468
+robustness_is:
+  lookbacks: [210, 294]
+  components: [4, 6]
+  higher_friction:
+    cost_bps: 20.0
+    slippage_bps: 20.0
+
+D:  - 无独立非作者审查 - 固定 ETF 和能源股是事后确定的代理组合，存在幸存者偏差、产品历史偏差和行业覆盖偏差。未重建逐时点的基金、公司或退市样本，银行 ETF 也仅覆盖金融服务的一部分。 - 样本外边界在论文公开后，但属于回溯切分，区间较短且可能集中在少数市场状态。六组参数和五个行业的结果不能代替跨市场检验。 - 缺失报价和低流动性可能导致过时估值、跳过调仓，以及在有开盘报价时仍难按假设成交。模拟忽略盘中深度、市场冲击与成交容量，按比例费率代替逐项税费，假定卖出所得可在同一批次用于买入，并在除息日收盘将分红计入现金。模型采用小数份额。 - Yahoo 可能事后更正行情、分红、拆股或分拆记录。缓存是一次供应商快照，未重建逐日版本。非现金分拆依赖供应商的历史价处理，模拟不单独持有分拆出来的股票。开收盘价和公司行动的错误会同时影响模型和回测。 - BIL 换算为卢比后包含美元汇率波动，且受跨市场收盘时差和节假日影响，只作为规定的夏普比较参考。组合未使用该参考资产做现金配置。 - 未复现论文的 25 股样本、2004–2024 年危机对照、全套单因子和多因子敏感度、AE、VAE、风险指标变化与分行业冲击图。线性 PCA 丢弃部分特异风险，联合历史抽样不能生成独立的全新危机路径，亦不保留跨日波动聚集。倒数权重近似依赖参考组合的情景归因，可能集中于历史尾部较轻的行业。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: official SR=1.737 SRx=1.034 CAGR=0.199 vol=0.108 MDD=-0.165 TO=0.976
+L: lookback_sessions=210 SR=1.725 SRx=1.022 CAGR=0.197 vol=0.108 MDD=-0.165 TO=1.095
+L: lookback_sessions=294 SR=1.761 SRx=1.055 CAGR=0.201 vol=0.108 MDD=-0.163 TO=1.014
+L: n_components=4 SR=1.765 SRx=1.060 CAGR=0.202 vol=0.108 MDD=-0.163 TO=1.019
+L: n_components=6 SR=1.747 SRx=1.043 CAGR=0.200 vol=0.108 MDD=-0.165 TO=1.074
+L: higher_friction SR=1.719 SRx=1.017 CAGR=0.196 vol=0.108 MDD=-0.166 TO=0.976
+L: IS SR=1.737 SRx=1.034 CAGR=0.199 vol=0.108 MDD=-0.165 TO=0.976
+L: BENCHMARK_IS (equal_sector_monthly) SR=1.644 SRx=0.995 CAGR=0.201 vol=0.116 MDD=-0.178 TO=0.736
+L: OOS SR=0.273 SRx=-0.578 CAGR=0.026 vol=0.120 MDD=-0.130 TO=0.802
+L: BENCHMARK_OOS (equal_sector_monthly) SR=0.140 SRx=-0.687 CAGR=0.010 vol=0.121 MDD=-0.135 TO=0.438
+L: FULL SR=1.224 SRx=0.431 CAGR=0.139 vol=0.112 MDD=-0.165 TO=0.920
+L: BENCHMARK_FULL (equal_sector_monthly) SR=1.139 SRx=0.391 CAGR=0.135 vol=0.118 MDD=-0.178 TO=0.639
+L: LOOK_AHEAD_CHECK: prior-session-close fit, open-only sizing, prior-date BIL/FX, split-normalized prices, ex-date cash after open, IS prefix equality.
+L: PARAM_COMBOS_TRIED: 6
+SELFREV: # REVIEW（Codex 自审）— 842_machine_learning_based_stress_testing_fr - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。 - 审查时间：2026-11-28 04:20:09 CET（Europe/Oslo） - 结论：待修 - 复跑：编排器命令为 `cd /workspace/codex_runs/quant_burn/review_runs/842_machine_learning_based_stress_testing_fr_self && python3 s
+

@@ -1,0 +1,20 @@
+##### 936_optimal_covariance_cleaning_for_heavy_ta
+CFG: {"strategy": "936_optimal_covariance_cleaning_for_heavy_ta", "universe": ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "...(+26)"], "risk_free_ticker": "BIL", "benchmark": "equal_weight_monthly", "download_start": "2010-01-01", "backtest_start": "2013-01-01", "oos_start": "2023-07-01", "end_exclusive": "2026-01-01", "signal_lag_sessions": 1, "commission_bps": 2.0, "slippage_bps": 5.0, "max_weight": 0.15, "model": {"estimator": "student_t_mp", "lookback_sessions": 252, "degrees_of_freedom": 6.0}, "robustness": [{"lookback_sessions": 210}, {"lookback_sessions": 294}, {"degrees_of_freedom": 4.5}, {"degrees_of_freedom": 8.0}, {"commission_bps": 4.0, "slippage_bps": 10.0}, {"estimator": "sample"}]}
+EXEC:  - 免费日线和分配事件来自 Yahoo Finance，经 yfinance 获取。资产池为 `config.yaml` 中事后确定的 32 只长期存续美国上市行业及板块 ETF。BIL 仅用于计算超额 Sharpe。基准为同一 ETF 池的月度等权组合，使用相同成交时点、分红规则和摩擦。 - 行情自 2010 年开始下载并用于预热。回测自 2013-01-02 至 2025-12-31。IS 至 2023-06-30，OOS 自 2023-07-03 起。分界前后的持仓与现金连续，逐月独立估计时仍可使用当时已知的分界前历史。 - 月末最后一个交易日收盘计算目标，按配置滞后 1 个交易日，于下一交易日开盘按当时的开盘价标记已有仓位并计算成交数量。买卖均按成交名义金额扣除 2 bps 佣金和 5 bps 滑点。调仓先解扣费后的资金约束，使用可拆分数量，现金始终非负且不计利息。 - 采用 `auto_adjust=False` 的 Yahoo 拆股复权 Open／Close 和原分配事件，不使用 `Adj Close`。模型日收益以当日收盘价加当日每单位分配，除以前收盘价后减一。组合将现金分红和资本利得分配在除息日收盘记给上一收盘仍持有的单位，金额可用于之后的调仓。 - `data_cache/` 保存 yfinance 返回的原始表格所序列化的 CSV，首行记录 UTC 抓取时间。夏令时与交易日期沿用美国交易所日线标签。遇到缺失必需报价时终止，以免填补价格或依据全样本缺失状态换标的。 - 统计以每年 252 个交易日年化。换手为开盘双边成交名义金额之和除以调仓前组合价值，再按期
+DEF:  - 无独立非作者审查 - ETF 池按今天已知的存续基金事后固定，有选择和幸存者偏差，未纳入历史退市基金或当时可选的完整基金池。ETF 行业敞口可重复，且会随时间变化。与候选条目的标普 500 高流动性个股池相比，资产维度和噪声结构不同。 - 样本分界为回顾性设定，OOS 期间较短，无法替代前瞻检验。等权基准只能控制本资产池与交易口径，无法识别相对于其他风险因子的独立收益。 - 未复现已知总体矩阵下的有限维 Student-t KL 优化、蒙特卡洛或渐近模拟。Marchenko–Pastur 上沿在这里是经验正则化，实际收益存在时间相关性与波动聚集，复权重构及对角归一后也不严格保留原相关矩阵的全部特征向量。极端日降权可能低估危机中持续变化的相关性和风险，最低方差配置也可能长期集中于防御性行业。单只权重上限只在调仓时生效。[论文](https://arxiv.org/abs/2304.14098) - 采用可拆分数量和开盘一次性成交，未模拟开盘深度、容量、逐笔执行、税费、部分成交和佣金最低收费。除息日收盘便记可用现金，忽略除息日至实际支付日的资金占用。 - Yahoo 提供当前修订版历
+L: ROBUSTNESS IS {"lookback_sessions": 210}: {"cagr": 0.1078205703516284, "ann_vol": 0.14832683653846232, "sharpe": 0.7649620965258881, "
+L: ROBUSTNESS IS {"lookback_sessions": 294}: {"cagr": 0.10646242927725091, "ann_vol": 0.14869232258912127, "sharpe": 0.7551888310653857, 
+L: ROBUSTNESS IS {"degrees_of_freedom": 4.5}: {"cagr": 0.10655252480640964, "ann_vol": 0.14770994111865568, "sharpe": 0.7597605871026547,
+L: ROBUSTNESS IS {"degrees_of_freedom": 8.0}: {"cagr": 0.10693945387160841, "ann_vol": 0.14781091168797228, "sharpe": 0.7617109133132974,
+L: ROBUSTNESS IS {"commission_bps": 4.0, "slippage_bps": 10.0}: {"cagr": 0.10514625345576745, "ann_vol": 0.14779822957233127, "sharpe": 0
+L: ROBUSTNESS IS {"estimator": "sample"}: {"cagr": 0.10665670412669237, "ann_vol": 0.14783607910470378, "sharpe": 0.7599293485795576, "sh
+L: OFFICIAL_PARAMETERS SR=NA SRx=NA CAGR=NA vol=NA MDD=NA TO=NA
+L: STRATEGY IS SR=0.760 SRx=0.707 CAGR=0.107 vol=0.148 MDD=-0.327 TO=1.916
+L: BENCHMARK IS SR=0.683 SRx=0.643 CAGR=0.119 vol=0.192 MDD=-0.392 TO=0.489
+L: STRATEGY OOS SR=0.876 SRx=0.480 CAGR=0.102 vol=0.119 MDD=-0.140 TO=1.699
+L: BENCHMARK OOS SR=0.982 SRx=0.691 CAGR=0.157 vol=0.162 MDD=-0.208 TO=0.401
+L: STRATEGY FULL SR=0.776 SRx=0.668 CAGR=0.106 vol=0.143 MDD=-0.327 TO=1.874
+L: BENCHMARK FULL SR=0.732 SRx=0.649 CAGR=0.127 vol=0.187 MDD=-0.392 TO=0.472
+L: PARAM_COMBOS_TRIED: 7
+SELF: ['PASS']  1. **严重度：高｜资产池存在明确的幸存者偏差。** 32 只 ETF 事后按长期存续固定，退市和清盘基金未进入候选集。等权基准采用同一资产池，只能用于固定池内比较。README 已披露。当前结论适用于该固定池的研究回测，不能把 OOS 当作含历史退市标的的独立检验。（`config.yaml:2–35`、`README.md:22`、`README.md:49–50`、`strategy.py:299–301`、`strategy.py:333–337`） 2. **严重度：中｜XLF 的实物分配由供应商复权近似。** 2016-09-19 除权的是 XLRE 份额分配。缓存当日将事件列作 `Stock Splits=1.231`，现金分红和资本利得字段均为零。程序沿用复权价格，只为现金字段建账，因此没有单列 XLRE 份额或模拟其变现。该近似进入协方差输入，也进入等权基准持有 XLF 时的估值。README 的拆股与现金分配说明未交代这类事件，影响方向和幅度未另行测算。（`data_cache/yahoo_ecf5537ce2141e0a.csv:1694`、`strategy
+

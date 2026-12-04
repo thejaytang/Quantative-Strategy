@@ -1,0 +1,49 @@
+##### 864_deep_generative_models_for_synthetic_fin
+strategy: 864_deep_generative_models_for_synthetic_fin
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+benchmark: SPY
+risk_free_proxy: BIL
+data_start: 2006-09-01
+backtest_start: 2008-01-02
+oos_start: 2019-01-01
+data_end: 2024-06-28  # inclusive
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+  distribution_cash_delay_days: 60
+model:
+  lookback_sessions: 252
+  block_sessions: 10
+  horizon_sessions: 21
+  scenarios: 2048
+  seed: 532
+  ewma_decay: 0.94
+  ewma_min_sessions: 21
+  mean_shrinkage: 0.70
+  covariance_shrinkage: 0.20
+  risk_aversion: 5.0
+  maximum_weight: 0.30
+robustness:
+  - {name: block_8, block_sessions: 8}
+  - {name: block_12, block_sessions: 12}
+  - {name: risk_aversion_4, risk_aversion: 4.0}
+  - {name: risk_aversion_6, risk_aversion: 6.0}
+  - {name: double_cost_and_slippage, friction_multiplier: 2.0}
+
+D:  - 无独立非作者审查 - 事后选取了存续且历史充足的九只行业 ETF，存在幸存者偏差和资产池选择偏差。行业分类、基金成分和行业暴露均随时间变动，固定资产池未单列后来成立的行业 ETF。 - 样本内外切点为回顾式设定，整个样本早于论文公开。样本外为同一份历史数据上的滚动模拟，行业权重和实现假设尚无前瞻样本检验。 - 使用 Yahoo 当前修订快照，缺少历史版本，不能排除历史数据更正、分配记录修订或遗漏。XLF 的房地产分拆沿用 Yahoo 的价格连续性处理，未单独模拟分拆证券的交付及处置。 - 统一的 60 日分配款到账假设简化了实际支付时间。开盘成交假设允许小数份额、卖出所得同步再投资和固定滑点，未纳入结算约束、盘口成交量、冲击、部分成交、税费或容量限制。 - 区块生成器以历史冲击及递推方差构造情景。结构变化时，历史行业关系、尾部相关性和预期收益可能失效。相邻区块重叠，模拟条数增加不会增加独立历史信息。单一随机种子也限制了对模拟误差的评估。 - 原文的 TimeGAN、VAE、ARIMA–GARCH 对照、ADF 检验、KS／Wasserstein／DTW 统计比较、GARCH VaR／ES 和压力测试、五年训练及六个月测试流程均未复现。本文使用行业 ETF、不同的模型和调仓频率，结果对应本策略的样本及执行条件。 [论文全文](https://arxiv.org/html/2512.21798v2) ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: official SR=0.484 SRx=0.459 CAGR=0.068 vol=0.163 MDD=-0.443 TO=4.544
+L: block_8 SR=0.464 SRx=0.440 CAGR=0.064 vol=0.163 MDD=-0.442 TO=4.707
+L: block_12 SR=0.492 SRx=0.468 CAGR=0.070 vol=0.164 MDD=-0.448 TO=4.505
+L: risk_aversion_4 SR=0.476 SRx=0.451 CAGR=0.067 vol=0.165 MDD=-0.448 TO=4.497
+L: risk_aversion_6 SR=0.498 SRx=0.473 CAGR=0.070 vol=0.161 MDD=-0.437 TO=4.464
+L: double_cost_and_slippage SR=0.456 SRx=0.432 CAGR=0.063 vol=0.163 MDD=-0.445 TO=4.544
+L: PARAM_COMBOS_TRIED: 6
+L: IS SR=0.484 SRx=0.459 CAGR=0.068 vol=0.163 MDD=-0.443 TO=4.544
+L: BENCHMARK SPY IS SR=0.446 SRx=0.425 CAGR=0.072 vol=0.200 MDD=-0.523 TO=0.111
+L: OOS SR=0.867 SRx=0.758 CAGR=0.154 vol=0.186 MDD=-0.304 TO=4.244
+L: BENCHMARK SPY OOS SR=0.878 SRx=0.779 CAGR=0.170 vol=0.202 MDD=-0.337 TO=0.016
+L: FULL SR=0.621 SRx=0.566 CAGR=0.096 vol=0.171 MDD=-0.443 TO=4.445
+L: BENCHMARK SPY FULL SR=0.591 SRx=0.544 CAGR=0.103 vol=0.201 MDD=-0.523 TO=0.079
+SELFREV: # REVIEW（Codex 自审）— 864_deep_generative_models_for_synthetic_fin - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。策略副本由另一会话编写。 - 审查时间：2026-11-28 04:42:49 CET（Europe/Oslo） - 结论：PASS - 复跑：复用编排器已完成的官方复跑，本会话未再次运行策略。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/864_deep_generative_models_for_synthetic_fin_self && /workspace/investment-
+

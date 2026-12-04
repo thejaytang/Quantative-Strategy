@@ -1,0 +1,22 @@
+##### 924_a_robust_stochastic_control_problem_with
+CFG: {"strategy": "924_ a_robust_stochastic_control_problem_with", "universe": ["SPY", "TLT", "GLD", "DBC", "BIL"], "risk_free": "BIL", "data_start": "2007-06-01", "start": "2009-01-02", "is_end": "2018-12-31", "end": "2025-12-31", "model": {"lookback_sessions": 252, "horizon_sessions": 21, "stress_window_sessions": 63, "risk_aversion": 10.0, "drift_error_radius": 0.5, "risky_asset_cap": 0.55, "covariance_stress": true}, "execution": {"lag_sessions": 1, "cost_bps": 2.0, "slippage_bps": 5.0, "distribution_cash_lag_sessions": 21}, "robustness": {"risk_aversion": [8.0, 12.0], "drift_error_radius": [0.25, 0.75], "friction_multiplier": 2.0}}
+EXEC:  - 行情来自 Yahoo Finance，由 yfinance 下载 SPY、TLT、GLD、DBC、BIL 的日线及分配记录。`data_cache/` 保存 yfinance 返回的未经策略变换的完整表，CSV 首行为 UTC 下载时间 `# fetched_at=<ISO time>`。冷启动和缓存复跑都读取同一 CSV 表示。  - 下载区间为 2007-06-01 至 2025-12-31，其中 2009 年前的数据用于预热。样本内为 2009-01-02 至 2018-12-31，样本外为 2019-01-02 至 2025-12-31。跨界延续已有配置和待收分配款。基准为同一 ETF 池按月等权，采用相同成交规则。超额夏普使用 BIL 日总收益；普通夏普用零利率，波动率和双边名义换手按每年 252 个交易日年化。每只 ETF 一次有实质金额的买卖计为一笔。期末按收盘市值估值，无强制平仓。 - 月末最后一个交易日收盘生成信号，默认在下一交易日开盘模拟成交。用当日开盘价和开盘时的可用资金确定零碎份额。每笔买卖的名义金额分别计 2 bp 成本和 5 bp 滑点。成交额计算预留这两项支出，剩余现金无利息且始终非负。 - `auto_adjust=False`。开盘和收盘沿用 Yahoo 的拆股归一口径，信号以 `(当日收盘价 + 当日分配) / 前一交易日收盘价 − 1` 计算总收益。模拟组合对除息日前一交易日持有的份额计入分红和资本利得分配的应收额，除息日收盘纳入估值，默认在 21 个交易日后开盘转为可用现金。BIL 的日总收益在除息日确认，用于计算超额夏普。  · 
+DEF:  - 无独立非作者审查 - 固定 ETF 池为事后选定，存在存续偏差和资产选择偏差。ETF 费用反映于基金价格，投资者税负未模拟。 - 样本外切分为回顾性设定，仍受美国市场历史阶段及样本长度限制。滚动窗口内的市场、波动和利率环境无法覆盖未知冲击。月调仓在快速反转时可能错过调整，趋势反转也可能导致持续换手。 - 重叠收益有序列依赖。标准误差以近似非重叠观测数计算，漂移盒没有校准覆盖率。两个短窗口的联合分布估计噪声较大，实际协方差和尾部损失可能超出历史情景。两项不确定性的合并消融无法识别各自贡献。 - 开盘成交地点和排队、冲击、成交容量及实际交收均为简化。零碎份额、固定成本和滑点，以及用同一开盘处理买卖资金会影响结果。分配的固定现金滞后为简化，可能与实际支付日不同。BIL 有价格、分配和短期利率风险。 - Yahoo Finance 的当前回溯快照可能修订或遗漏价格与公司行为，未保存当时逐日发布的版本或真实支付日。默认对缺失资产日线报错，对所有资产都缺失的会话无法仅凭同步行情识别。 - 离散场景和约束均由本研究设定。没有实现论文的完备市场、随机系数演化、连续自融资控制、两组 BSDE 或泊
+L: official SR=0.687 SRx=0.659 CAGR=0.057 vol=0.085 MDD=-0.141 TO=3.272
+L: risk_aversion=8 SR=0.653 SRx=0.625 CAGR=0.055 vol=0.087 MDD=-0.152 TO=3.238
+L: risk_aversion=12 SR=0.717 SRx=0.687 CAGR=0.058 vol=0.083 MDD=-0.136 TO=3.298
+L: drift_error_radius=0.25 SR=0.687 SRx=0.659 CAGR=0.058 vol=0.088 MDD=-0.136 TO=3.287
+L: drift_error_radius=0.75 SR=0.708 SRx=0.678 CAGR=0.055 vol=0.080 MDD=-0.124 TO=3.692
+L: cost and slippage x2 SR=0.660 SRx=0.632 CAGR=0.054 vol=0.085 MDD=-0.146 TO=3.272
+L: one reference model with point drift SR=0.535 SRx=0.509 CAGR=0.047 vol=0.095 MDD=-0.142 TO=2.970
+L: LOOK_AHEAD_CHECK: close signal, open sizing after 1 session(s); IS prefix matched
+L: LOOK_AHEAD_CHECK: no external releases; ex-date cash delayed; split-normalized units; IS-only sensitivity
+L: IS SR=0.687 SRx=0.659 CAGR=0.057 vol=0.085 MDD=-0.141 TO=3.272
+L: BENCHMARK IS SR=0.567 SRx=0.532 CAGR=0.038 vol=0.071 MDD=-0.157 TO=0.416
+L: OOS SR=1.173 SRx=0.946 CAGR=0.132 vol=0.111 MDD=-0.164 TO=3.560
+L: BENCHMARK OOS SR=1.152 SRx=0.842 CAGR=0.095 vol=0.082 MDD=-0.149 TO=0.336
+L: FULL SR=0.911 SRx=0.789 CAGR=0.087 vol=0.097 MDD=-0.164 TO=3.391
+L: BENCHMARK FULL SR=0.827 SRx=0.669 CAGR=0.061 vol=0.075 MDD=-0.157 TO=0.383
+L: PARAM_COMBOS_TRIED: 7
+SELF: ['PASS']  1. **中｜事后选池与回顾性样本外。** 五只基金固定且都覆盖完整样本，README 明示名单为事后选定。等权基准使用同一批基金，比较仍受共同选池影响。样本外期间的滚动计算和分段报告成立，但本次材料无法佐证参数及候选选择在研究过程中从未参考样本外结果（`config.yaml:2–7`，`strategy.py:401–419`，`README.md:37,48–49`）。 2. **中｜回溯数据与现金时点。** 缓存仅保存下载时点，无法逐笔核对公司行动的原始公告和数据修订。统一在除息后 21 个交易日开盘入账，可能早于或晚于实际支付日，影响可用现金和后续成交量。整日行情缺失可能影响月界及滞后计算。若源数据缺少某只基金的资本利得字段，程序会按零处理。正式缓存的五只基金均有该字段，且全期值为零（`strategy.py:80–97,121–144,219–224,272–293`，`config.yaml:22`，`README.md:51–52`）。 3. **低｜文档中的部分检查缺少运行记录。** README 记载扰动成交日收盘及分配、按资产缩放价格及分配的检查。交付脚本及官方
+

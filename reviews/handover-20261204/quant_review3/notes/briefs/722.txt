@@ -1,0 +1,44 @@
+##### 722_worst_case_values_of_target_semi_varianc
+strategy: 722_worst_case_values_of_target_semi_varianc
+universe: [SPY, QQQ, TLT, GLD]
+treasury_quote: '^IRX'
+excess_reference: BIL
+data_start: '2009-01-02'
+test_start: '2011-01-03'
+is_end: '2018-12-31'
+test_end: '2025-12-31'
+lookback_sessions: 252
+symmetric: true
+return_floor_buffer_bps_annual: 200
+signal_lag_sessions: 1
+treasury_quote_lag_sessions: 1
+max_treasury_quote_age_days: 14
+cost_bps: 2
+slippage_bps: 3
+robustness:
+  - {name: lookback_210, lookback_sessions: 210}
+  - {name: lookback_294, lookback_sessions: 294}
+  - {name: floor_buffer_100bps, return_floor_buffer_bps_annual: 100}
+  - {name: floor_buffer_300bps, return_floor_buffer_bps_annual: 300}
+  - {name: double_execution_cost, cost_bps: 4, slippage_bps: 6}
+  - {name: arbitrary_moment_set, symmetric: false}
+
+E: - 2009-01-02 起下载数据以预热。样本内（IS）为 2011-01-03 至 2018-12-31，样本外（OOS）为 2019-01-02 至 2025-12-31。持有状态和估计窗口在分段处连续运行。正式规格和样本内试验均预先写入配置。
+E: - 信号只使用每月最后一个交易日收盘及此前的数据。下一月首个交易日开盘时执行该信号，默认滞后一个股票交易日。成交量以当时开盘价、隔夜后持有价值和现金预算计算。买卖两边各收取 2 个基点费用和 3 个基点滑点，首次建仓同样扣除。允许分数份额，用当次卖出款支付买入，以同一个开盘预算求得扣费后的目标持有价值。成交后现金余额保持非负。
+E: - 使用 `auto_adjust=False` 的 Yahoo 拆股调整开盘价和收盘价，以及单列的分派事件。旧份额承担隔夜变动，在除息日开盘按已生效的分派金额和开盘价再投资，随后执行当期调仓，新份额承担开盘到收盘的变动。分派再投资用同一开盘价近似，包含在收益中。
+E: - 对照为同一资产池的月度等权组合，使用相同成交、估值和费率。以 252 个交易日年化。超额夏普用扣费后日收益减 BIL 同期日收益，回撤纳入每段开始前的价值，换手按买卖金额之和除以成交前组合价值并年化。交易笔数逐标的统计发生的调仓和首次建仓。
+L: lookback_210 SR=1.214 SRx=1.175 CAGR=0.085 vol=0.069 MDD=-0.097 TO=1.073
+L: lookback_294 SR=1.280 SRx=1.241 CAGR=0.090 vol=0.069 MDD=-0.081 TO=0.733
+L: floor_buffer_100bps SR=1.168 SRx=1.129 CAGR=0.082 vol=0.070 MDD=-0.107 TO=0.872
+L: floor_buffer_300bps SR=1.227 SRx=1.188 CAGR=0.085 vol=0.069 MDD=-0.079 TO=0.819
+L: double_execution_cost SR=1.190 SRx=1.151 CAGR=0.083 vol=0.069 MDD=-0.095 TO=0.857
+L: arbitrary_moment_set SR=1.205 SRx=1.166 CAGR=0.084 vol=0.069 MDD=-0.091 TO=0.880
+L: IS SR=1.196 SRx=1.157 CAGR=0.084 vol=0.069 MDD=-0.094 TO=0.857
+L: BENCHMARK MONTHLY EQUAL WEIGHT IS SR=1.018 SRx=0.983 CAGR=0.082 vol=0.081 MDD=-0.089 TO=0.427
+L: OOS SR=0.973 SRx=0.738 CAGR=0.104 vol=0.107 MDD=-0.234 TO=1.062
+L: BENCHMARK MONTHLY EQUAL WEIGHT OOS SR=1.154 SRx=0.950 CAGR=0.145 vol=0.124 MDD=-0.256 TO=0.333
+L: FULL SR=1.043 SRx=0.895 CAGR=0.093 vol=0.089 MDD=-0.234 TO=0.953
+L: BENCHMARK MONTHLY EQUAL WEIGHT FULL SR=1.072 SRx=0.943 CAGR=0.111 vol=0.103 MDD=-0.256 TO=0.383
+L: PARAM_COMBOS_TRIED: 7
+SELFREV: # REVIEW（Codex 自审）— 722_worst_case_values_of_target_semi_varianc - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。 - 审查时间：2026-11-27 19:30:31 CET (+0100)（Europe/Oslo） - 结论：PASS - 复跑：`cd /workspace/codex_runs/quant_burn/review_runs/722_worst_case_values_of_target_semi_varianc_self && <LOCAL_STRATEGIES_DIR>/.venv/bin/pytho
+

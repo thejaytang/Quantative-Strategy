@@ -1,0 +1,43 @@
+##### 872_simple_portfolios_that_deliver_consisten
+strategy: 872_simple_portfolios_that_deliver_consisten
+universe: [SPY, AGG, GLD]
+calendar_ticker: SPY
+benchmark_weights:
+  SPY: 0.60
+  AGG: 0.40
+risk_free_ticker: "^IRX"
+data_start: "2003-12-01"
+start: "2005-01-01"
+oos_start: "2015-01-01"
+end_exclusive: "2025-01-01"
+signal_lag_sessions: 1
+distribution_lag_sessions: 15
+cost_bps: 1.0
+slippage_bps: 1.5
+model:
+  min_history_sessions: 126
+  min_vol_samples: 42
+  vol_halflife: 42
+  corr_halflife: 126
+  factors: 1
+  winsor_limit: 3.0
+  em_iterations: 10
+  target_ann_vol: 0.08
+robustness:
+  vol_halflife: [32, 52]
+  corr_halflife: [105, 147]
+  cost_multiplier: 2.0
+
+D:  - 无独立非作者审查 - 固定的 SPY、AGG、GLD 来自论文回顾性研究，存在资产选择与存续偏差。没有历史退市 ETF，配置中的样本外边界也是回顾性划分。样本外结果衡量的是该固定规格的后半段表现，资产池本身未接受前瞻检验。 - Yahoo 日线、拆股和分配记录为当前快照，可能被更正，也可能有缺漏。拆股的历史缩放在收益率中抵消，但不能重建当时可下载的原始价格版本。 - 开盘撮合假设同一标记价可成交，成本与滑点为固定基点。未模拟冲击、成交量限制、整股、税费或结算限制。分配到账采用统一延迟，可能与实际支付日不同。票据报价计息是现金收益近似，和零售现金或实际短债滚动收益有差异。 - 单因子及对角残差会压缩相关结构，且预测波动上限只在每月调仓时施加。压力时期资产相关性可能同步上升，实际波动及回撤会超出模型估计。 - 这里复做三资产风险平价分支，论文的广资产风险拟合、组合穷举、其他优化器、动量和岭回归实验、小类资产试验及窗口切片结果未重做。成交时点、分配处理、现金利率与评估指标定义也不同，不能直接对比论文表格。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: IS SR=1.146 SRx=0.876 CAGR=0.061 vol=0.053 MDD=-0.163 TO=0.330
+L: OOS SR=0.858 SRx=0.559 CAGR=0.051 vol=0.060 MDD=-0.164 TO=0.278
+L: FULL SR=0.991 SRx=0.706 CAGR=0.056 vol=0.057 MDD=-0.164 TO=0.304
+L: BENCHMARK SR=0.696 SRx=0.555 CAGR=0.076 vol=0.114 MDD=-0.356 TO=0.125
+L: vol_halflife=32 SR=1.153 SRx=0.883 CAGR=0.061 vol=0.053 MDD=-0.163 TO=0.372
+L: vol_halflife=52 SR=1.141 SRx=0.872 CAGR=0.061 vol=0.053 MDD=-0.163 TO=0.303
+L: corr_halflife=105 SR=1.141 SRx=0.872 CAGR=0.061 vol=0.053 MDD=-0.163 TO=0.333
+L: corr_halflife=147 SR=1.150 SRx=0.880 CAGR=0.061 vol=0.053 MDD=-0.162 TO=0.328
+L: cost_and_slippage_x2 SR=1.143 SRx=0.873 CAGR=0.061 vol=0.053 MDD=-0.163 TO=0.330
+L: PARAM_COMBOS_TRIED: 6
+SELFREV: # REVIEW（Codex 自审）— 872_simple_portfolios_that_deliver_consisten - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。审查在单独会话中进行，本会话未编写该策略。 - 审查时间：2026-11-28 05:15:41 CET（Europe/Oslo） - 结论：PASS - 复跑：复用编排器的官方已回测记录。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/872_simple_portfolios_that_deliver_consisten_self && /workspace/investment-sy
+

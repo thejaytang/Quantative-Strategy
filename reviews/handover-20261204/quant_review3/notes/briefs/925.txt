@@ -1,0 +1,33 @@
+##### 925_a_geometric_approach_to_asset_allocation
+strategy: 925_a_geometric_approach_to_asset_allocation
+universe: [SPY, QQQ, EFA, IEF, TLT, GLD]
+cash_proxy: BIL
+data_start: "2008-01-01"
+backtest_start: "2010-01-01"
+is_end: "2019-12-31"
+backtest_end: "2025-12-31"
+lag_sessions: 1
+cost_bps: 2
+slippage_bps: 3
+model:
+  prior_cov_sessions: 252
+  momentum_sessions: 252
+  view_cov_sessions: 63
+  diagonal_shrinkage: 0.10
+  risk_aversion: 2.5
+  confidence: 0.05
+relative_views:
+  - {QQQ: 1, SPY: -1}
+  - {SPY: 1, EFA: -1}
+  - {SPY: 2, QQQ: 2, EFA: 2, IEF: -3, TLT: -3}
+  - {GLD: 2, IEF: -1, TLT: -1}
+robustness:
+  confidence: [0.025, 0.075]
+  view_cov_sessions: [42, 84]
+  friction_multiplier: 2
+
+R:  共六组策略参数，含一组正式配置。其余五组仅运行 IS，分别将观点置信度改为 0.025 或 0.075、将观点协方差窗口改为 42 或 84 个交易日、将成本和滑点均加倍。每次只改相应设置，不按结果重选正式配置。等权基准不计为策略参数组。 
+D:  - 无独立非作者审查 - ETF 资产池是事后固定选出的存续基金，具有存续和选择偏差；基金重叠持有美国大盘股，六只 ETF 也不代表全部资产类别。IS/OOS 为回溯切分，只有一条历史路径。 - 论文采用当时标普 500 成份股的随机子样本、最小方差观点、季度调仓，以及 GWB-I 和两种 Black–Litterman 的直接比较。这里采用跨资产 ETF、相对动量、短窗观点协方差和月度调仓，也未重复论文的模拟、统计检验或多观点置信度扩展。[论文全文](https://arxiv.org/pdf/2406.01199) - Yahoo 历史数据及公司行动可能被补录或更正，缓存只记录本次下载版本。除息日即时再投资以开盘价近似，忽略实际支付日期、税和再投资费用。 - 开盘执行按日线开盘报价、可成交的分数份额和固定比例摩擦建模，忽略开盘排队、流动性、容量、冲击、结算和整数股限制。BIL 本身带有费用和价格波动，作为无风险代理有误差。 - 过去动量会反转，短窗风险估计对市场阶段敏感。高斯矩忽略尾部依赖，长期持有的资产可同步下跌；只约束非负和合计权重允许集中于少数资产。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: PARAM_COMBOS_TRIED: 6
+SELFREV: # REVIEW（Codex 自审）— 925_a_geometric_approach_to_asset_allocation - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写受审策略副本。 - 审查时间：2026-11-28 06:27:11 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器在审查副本执行 `cd /workspace/codex_runs/quant_burn/review_runs/925_a_geometric_approach_to_asset_allocation_self && <LOCAL_STRATEGIES_DIR>
+

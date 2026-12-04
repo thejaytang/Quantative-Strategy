@@ -1,0 +1,47 @@
+##### 976_risk_aware_trading_portfolio_optimizatio
+strategy: "976_ risk_aware_trading_portfolio_optimizatio"
+universe:
+  core: SPY
+  overlay: [EFA, IEF, TLT, GLD, DBC, VNQ]
+  risk_free: BIL
+  factor_beta_limits:
+    SPY: 0.50
+    IEF: 0.65
+dates:
+  history_start: 2008-01-01
+  start: 2010-01-01
+  is_end: 2019-12-31
+  end: 2025-12-31
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 3.0
+  distribution_cash_delay_days: 30
+model:
+  lookback_sessions: 250
+  var_tail_probability: 0.01
+  weight_step_pct: 5
+  max_overlay_pct: 40
+  max_single_overlay_pct: 20
+  cost_amortization_sessions: 21
+robustness:
+  lookback_sessions: [210, 290]
+  var_tail_probability: 0.02
+  stressed_cost_bps: 10.0
+  stressed_slippage_bps: 15.0
+
+R:  `PARAM_COMBOS_TRIED: 5`。包含一个正式规格和四个 IS 检查。两个窗口敏感性规格分别将 250 日改为 210 日和 290 日，一个规格将 VaR 尾部概率改为 2%，一个规格将手续费和滑点提高至 10 bps 和 15 bps。各检查只改变所列参数、仅接收截至 IS 边界的数据，正式规格保持配置默认值。SPY 基准无策略参数搜索。 - 信号滞后。计算窗口包含信号日收盘，目标最早在下一交易日开盘成交。填单数量仅由开盘价、既有头寸、已结算现金和信号目标确定。 - 数据可用时间。模型只使用收盘后可见的历史日线和已过除息日的分配记录。收益计算纳入当日分配前，模拟已完成该日开盘成交。无宏观发布或财报数据输入。 - 拆股与复权。价格和分配额采用 Yahoo 历史拆股归一化单位。组合决策基于收益比及美元权重，证券各自的共同价格尺度在计算中抵消。开盘定量无需当日收盘或 `Adj Close`。 - IS/OOS。默认参数和时间边界在运行前设定。稳健性规格在 IS 截断后执行，OOS 只计算已定规格。窗口回看只向过去滚动，跨越分割点的窗口保留当时已知历史。 
+D:  - 无独立非作者审查 - ETF 池在研究时回溯设定，包含存续基金，存在存活偏差和资产池选择偏差。固定的 OOS 切分属于历史检验，缺少独立前瞻样本。 - 原论文为静态银行组合的情景优化。本研究使用跨资产 ETF 的滚动日线，省略银行底仓、逐笔多币种衍生品估值、隐含波动率冲击、希腊字母约束、RATS 粒子群以及监管资本计算。结果只解释所实现的 ETF 组合。 - 250 日内 1% VaR 由少数极端情景决定，对资产相关性变化、历史窗口边界和异常报价敏感。VaR 不描述分位线外的损失大小。均值及回归载荷的估计会随市场状态变化，敞口约束和估计 VaR 约束仅作用于信号目标，实际权重会随价格漂移。 - 模拟假定开盘可按日线报价同时成交，可用同次卖出资金并允许小数头寸。固定费率和滑点未建模成交量冲击、拍卖流动性、部分成交、实际结算或税费。分配款入账日期用固定延迟近似，闲置现金无利息，BIL 是有费用和价格波动的现金收益代理。 - Yahoo Finance 的历史日线、拆股及分配记录可能修订，缺少历史数据版本以及逐条可用时间戳。下载快照固定了复跑输入，保留了供应商数据误差及历史修订风险。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: lookback_210 SR=1.110 SRx=1.064 CAGR=0.103 vol=0.092 MDD=-0.159 TO=26.361
+L: lookback_290 SR=1.020 SRx=0.973 CAGR=0.093 vol=0.091 MDD=-0.208 TO=20.227
+L: alternative_var_tail SR=1.130 SRx=1.083 CAGR=0.105 vol=0.092 MDD=-0.200 TO=21.252
+L: higher_friction SR=1.074 SRx=1.028 CAGR=0.100 vol=0.092 MDD=-0.209 TO=14.587
+L: IS SR=1.056 SRx=1.011 CAGR=0.099 vol=0.094 MDD=-0.196 TO=21.900
+L: OOS SR=1.055 SRx=0.869 CAGR=0.148 vol=0.140 MDD=-0.198 TO=11.416
+L: FULL SR=1.035 SRx=0.925 CAGR=0.117 vol=0.113 MDD=-0.198 TO=33.317
+L: BENCHMARK SPY SR=0.846 SRx=0.773 CAGR=0.139 vol=0.172 MDD=-0.337 TO=1.277
+L: BENCHMARK SPY IS SR=0.926 SRx=0.897 CAGR=0.133 vol=0.147 MDD=-0.193 TO=1.191
+L: BENCHMARK SPY OOS SR=0.778 SRx=0.652 CAGR=0.150 vol=0.207 MDD=-0.337 TO=0.086
+L: PARAM_COMBOS_TRIED: 5
+SELFREV: # REVIEW（Codex 自审）— 976_risk_aware_trading_portfolio_optimizatio - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。 - 审查时间：2026-11-28 16:46:40 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器在字节副本中执行 `cd /workspace/codex_runs/quant_burn/review_runs/976_risk_aware_trading_portfolio_optimizatio_self && <LOCAL_STRATEGIES_DIR>/.venv/bin/p
+

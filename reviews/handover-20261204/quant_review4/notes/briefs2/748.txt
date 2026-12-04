@@ -1,0 +1,20 @@
+##### 748_performance_evaluation_of_equal_weight_p
+CFG: {"strategy": "748_ performance_evaluation_of_equal_weight_p", "universe": ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "...(+3)"], "benchmark": "equal_weight", "risk_free_ticker": "^IRX", "data_start": "1999-01-01", "start": "2006-01-01", "oos_start": "2016-01-01", "end": "2025-12-31", "initial_capital": 100000, "rebalance": "annual", "lookback_sessions": 1260, "signal_lag_sessions": 1, "risk_free_lag_sessions": 1, "cost_bps": 5, "slippage_bps": 5, "robustness": {"lookback_sessions": [1134, 1386], "extra_cost_bps": 10}}
+EXEC:  - 仅使用 `yfinance` 下载 Yahoo Finance 免费日线与公司行动。ETF 池为 XLB、XLE、XLF、XLI、XLK、XLP、XLU、XLV、XLY，固定为 2004 年报告已列明的完整发行系列。行业归类与基金成分随时间变化。现金收益参照为三个月美国国库券报价 `^IRX`，以报价百分数除以 100 得到年化近似值，再除以 252 用于日超额收益统计。缓存位于 `data_cache/`，脚本会打印源数据抓取时间。 ·  - 行情请求从 1999 年 1 月 1 日开始，2006 年之前的数据用于滚动预热。IS 从 2006 年 1 月 3 日至 2015 年 12 月 31 日，OOS 从 2016 年 1 月 4 日至 2025 年 12 月 31 日。OOS 延续 IS 期末状态。各年的参数估计都只使用当时已经结束的历史窗口，样本切分和默认规则固定。 - 最后一个年度交易日收盘后生成权重，延迟一个交易日，在次年首个交易日开盘成交。旧仓承受前收至开盘的变化，成交数量由开盘价及可用资金决定，新仓承受开盘至收盘的变化。买卖双边每笔计 5 bps 费用和 5 bps 滑点。允许分数份额，先为实际买卖金额预留摩擦成本，剩余现金不计息。期末按收盘价计值。 - 使用 Yahoo Finance 已按拆分统一单位的开盘与收盘价。现金分派按公开除息日计入前一日已持有的仓位，并假设在除息日开盘再投资。总回报用相邻时点比率计算，拆分产生的共同单位缩放在比率中抵消。代码检查记录拆分附近是否仍存在未调整的价格跳变。 
+L: IS default SR=0.614 SRx=0.563 CAGR=0.114 vol=0.211 MDD=-0.490 TO=0.696
+L: IS lookback_sessions=1134 SR=0.601 SRx=0.547 CAGR=0.106 vol=0.202 MDD=-0.489 TO=0.652
+L: IS lookback_sessions=1386 SR=0.527 SRx=0.479 CAGR=0.098 vol=0.227 MDD=-0.527 TO=0.574
+L: IS extra_cost_bps=10 SR=0.611 SRx=0.560 CAGR=0.113 vol=0.211 MDD=-0.491 TO=0.696
+L: MAX_SHARPE IS SR=0.614 SRx=0.563 CAGR=0.114 vol=0.211 MDD=-0.490 TO=0.696
+L: MAX_SHARPE OOS SR=0.755 SRx=0.655 CAGR=0.150 vol=0.215 MDD=-0.325 TO=0.604
+L: MAX_SHARPE FULL SR=0.686 SRx=0.610 CAGR=0.131 vol=0.213 MDD=-0.490 TO=0.650
+L: MINIMUM_VARIANCE IS SR=0.783 SRx=0.706 CAGR=0.105 vol=0.141 MDD=-0.353 TO=0.246
+L: MINIMUM_VARIANCE OOS SR=0.596 SRx=0.451 CAGR=0.081 vol=0.149 MDD=-0.318 TO=0.249
+L: MINIMUM_VARIANCE FULL SR=0.687 SRx=0.575 CAGR=0.093 vol=0.145 MDD=-0.353 TO=0.247
+L: EQUAL_WEIGHT IS SR=0.477 SRx=0.422 CAGR=0.077 vol=0.197 MDD=-0.529 TO=0.172
+L: EQUAL_WEIGHT OOS SR=0.797 SRx=0.670 CAGR=0.128 vol=0.170 MDD=-0.362 TO=0.092
+L: EQUAL_WEIGHT FULL SR=0.624 SRx=0.536 CAGR=0.103 vol=0.184 MDD=-0.529 TO=0.132
+L: LOOK_AHEAD_CHECK: year-end close window, lagged open fills, lagged ^IRX, split-adjusted prices and ex-date actions, exact truncated-IS match
+L: PARAM_COMBOS_TRIED: 6
+SELF: ['PASS']  1. **中｜公司行动按总回报近似入账。** 除息日开盘即把现金分派计入旧仓并视为再投资，省略从除息到实收的资金时差（`strategy.py:93–105`、`strategy.py:182–191`、`README.md:25`、`README.md:35`）。另核对工作副本缓存，2016-09-19 的 XLF 事件标在 `Stock Splits`，当日现金分派金额为零。基金公告记载的是向股东实物分派 XLRE 份额。代码使用 Yahoo 回溯调整后的价格衔接该事件。拆分校验只检查开盘跳变，模拟账本缺少 XLRE 收取与处置记录，因此无法凭账本重建该事件的组合回报（`strategy.py:93–105`、`strategy.py:178–196`）。本次年度调仓日的缓存行没有分派或拆分记录。 [基金公告](https://www.sec.gov/Archives/edgar/data/1064641/000119312516719418/R2.htm) · [基金税务表](https://www.ssga.com/library-content/products/fund-
+

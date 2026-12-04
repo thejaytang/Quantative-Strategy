@@ -1,0 +1,46 @@
+##### 844_optimal_portfolio_execution_in_a_regime
+strategy: 844_optimal_portfolio_execution_in_a_regime
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY]
+regime_ticker: SPY
+cash_reference: BIL
+data_start: '2015-11-02'
+backtest_start: '2018-01-02'
+is_end: '2023-06-30'
+backtest_end: '2025-12-31'
+initial_capital: 5000000
+signal_lag_sessions: 1
+commission_bps: 1
+slippage_bps: 2
+regime_vol_days: 21
+regime_threshold_days: 252
+regime_quantile: 0.70
+estimation_days: 252
+regime_prior_days: 35
+transition_pseudocount: 1
+covariance_shrinkage: 0.25
+momentum_days: 126
+momentum_scale: 0.35
+target_risk_aversion: 4.0
+target_invested: 0.98
+max_weight: 0.25
+execution_slices: 10
+execution_risk_aversion: 12.0
+impact_scale: 0.20
+robustness:
+  lower_execution_risk: {execution_risk_aversion: 9.0}
+  higher_execution_risk: {execution_risk_aversion: 15.0}
+  doubled_linear_cost: {commission_bps: 2, slippage_bps: 4}
+
+D:  - 无独立非作者审查 - 固定 ETF 池为事后选取，包含幸存者偏差，未按每个月当时可见的产品池筛选，也不代表同一行业分类在全期保持不变。未纳入样本开始后才上市的 XLC。 - 样本外切分是回顾性设置，2023-07 至 2025-12 的结果受有限市场环境影响，缺少预先登记或实时检验。配置中的分段、状态定义与模型系数属于本研究设定。 - 原论文在模拟中给定可观测状态、临时和永久跨资产冲击以及终点清仓。这里用波动率分组近似状态，通过滚动凸规划执行月度目标，没有复现正交分解、贝尔曼递推、神经网络预训练和精调、CRRA 目标、永久冲击及暂时冲击的非对角项。[原论文](https://arxiv.org/abs/2306.08809) - Yahoo 的现存日线、拆分、分派和成交量可能事后修订，缓存是下载快照，缺少逐日历史版本。美元成交额依赖价格与成交量的拆分口径一致。拆分或行业重组时，异常记录会影响滚动估计。 - 开盘价只代表日线开盘记录。分数份额、按模拟价格成交、按除息日入现金、同次模拟用卖出所得买入及零现金利息都是简化假设；没有订单簿、成交排队、开盘参与率限制、真实交收或税费。价格跳空或费用可能使月度目标仅部分完成。 - 冲击系数来自日内振幅和历史成交额，无逐笔交易用于校准冲击。流动性紧张时，模型可能低估实际成本。滚动协方差、状态概率和动量均依赖有限且不稳定的历史，等分基准只比较在同一配置目标下的执行方法。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: lower_execution_risk SR=0.677 SRx=0.605 CAGR=0.118 vol=0.193 MDD=-0.313 TO=6.128
+L: higher_execution_risk SR=0.677 SRx=0.605 CAGR=0.118 vol=0.193 MDD=-0.313 TO=6.149
+L: doubled_linear_cost SR=0.668 SRx=0.595 CAGR=0.116 vol=0.193 MDD=-0.313 TO=6.140
+L: IS SR=0.677 SRx=0.605 CAGR=0.118 vol=0.193 MDD=-0.313 TO=6.140
+L: BENCHMARK IS (rolling equal slices) SR=0.591 SRx=0.519 CAGR=0.100 vol=0.193 MDD=-0.316 TO=5.700
+L: OOS SR=0.585 SRx=0.222 CAGR=0.070 vol=0.130 MDD=-0.174 TO=6.564
+L: BENCHMARK OOS (rolling equal slices) SR=0.631 SRx=0.267 CAGR=0.076 vol=0.129 MDD=-0.161 TO=6.155
+L: FULL SR=0.647 SRx=0.508 CAGR=0.103 vol=0.176 MDD=-0.313 TO=6.273
+L: BENCHMARK FULL (rolling equal slices) SR=0.592 SRx=0.453 CAGR=0.093 vol=0.176 MDD=-0.316 TO=5.843
+L: PARAM_COMBOS_TRIED: 5
+SELFREV: # REVIEW（Codex 自审）— 844_optimal_portfolio_execution_in_a_regime - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写该策略副本。 - 审查时间：2026-11-28 04:27:26 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器在审查副本执行 `cd /workspace/codex_runs/quant_burn/review_runs/844_optimal_portfolio_execution_in_a_regime_self && <LOCAL_STRATEGIES_DIR>/.v
+

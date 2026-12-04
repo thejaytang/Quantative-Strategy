@@ -1,0 +1,17 @@
+##### 641_sharpening_shapley_allocation_from_basel
+CFG: {"strategy": "641_sharpening_shapley_allocation_from_basel", "universe": ["SPY", "EFA", "EEM", "IEF", "LQD", "GLD", "DBC", "VNQ"], "risk_free": "BIL", "data_start": "2008-01-01", "start": "2010-01-04", "is_end": "2017-12-31", "end": "2026-10-30", "rebalance": "monthly", "lag_sessions": 1, "distribution_cash_lag_sessions": 20, "lookback_sessions": 252, "es_confidence": 0.975, "risk_floor_fraction": 0.25, "max_weight": 0.3, "cost_bps": 3.0, "slippage_bps": 5.0, "robustness": {"lookback_sessions": [210, 294], "es_confidence": [0.97, 0.98], "higher_slippage_bps": 15.0}}
+EXEC:  - 免费公开数据由 yfinance 抓取，分别为美国股票 SPY、发达市场股票 EFA、新兴市场股票 EEM、中期美国国债 IEF、投资级公司债 LQD、黄金 GLD、商品期货 DBC 和房地产股票 VNQ。BIL 的日总收益只用于事后超额夏普。NYSE 交易日期取自 SPY 日线。使用 `data_cache/` 下的行情快照及其实际抓取时间。 - 行情从 2008-01-01 起用于预热，评估区间为 2010-01-04 至 2026-10-30。IS 截止 2017-12-31，OOS 自 2018-01-01 后首个开市日开始，沿用当时已产生的仓位及历史窗口。大部分 OOS 早于论文公开，是回顾性样本外评估。 - `auto_adjust=False` 读取 Yahoo 拆股调整后的开、收盘价以及股息和资本利得分配。信号用 `(当日收盘价 + 当日每份分配) / 前收盘价 - 1`。回测按拆股统一口径计算价格比率，当日收盘才确认隔夜持仓的除息应收款，除息后 20 个交易日才进入可支配现金。入账延迟为固定模拟假设，实际派付日可能不同。闲置现金不计息。 - 月末收盘锁定权重，默认在下一交易日开盘按开盘报价和当时可支配资金定量并成交。买卖双向各收 3 bps 手续成本及 5 bps 滑点，按成交名义额扣除。使用小数份额及净额结算模型，交易前预留全部摩擦成本，未到账分配不参与开盘定量。基准使用同一篮子月度等权、相同成交时点、成本及现金规则。 - 年化波动率和夏普按 252 个交易日折算，超额夏普使用逐日收益减去 BIL 同期收益。换手为买卖成交额之和除以交易前开盘组合价值后
+L: lookback_210 SR=0.750 SRx=0.740 CAGR=0.044 vol=0.060 MDD=-0.093 TO=0.916
+L: lookback_294 SR=0.857 SRx=0.847 CAGR=0.050 vol=0.059 MDD=-0.094 TO=0.727
+L: es_confidence_0.97 SR=0.817 SRx=0.807 CAGR=0.047 vol=0.059 MDD=-0.093 TO=0.789
+L: es_confidence_0.98 SR=0.785 SRx=0.775 CAGR=0.046 vol=0.060 MDD=-0.097 TO=0.859
+L: higher_slippage SR=0.785 SRx=0.775 CAGR=0.046 vol=0.060 MDD=-0.095 TO=0.824
+L: inverse_standalone_es SR=0.823 SRx=0.814 CAGR=0.052 vol=0.064 MDD=-0.110 TO=0.638
+L: PARAM_COMBOS_TRIED: 7
+L: BENCHMARK: Monthly equal-weight ETF portfolio with the same opening fills and costs
+L: IS SR=0.799 SRx=0.789 CAGR=0.047 vol=0.060 MDD=-0.095 TO=0.824
+L: OOS SR=0.790 SRx=0.470 CAGR=0.061 vol=0.079 MDD=-0.198 TO=0.634
+L: FULL SR=0.786 SRx=0.594 CAGR=0.054 vol=0.071 MDD=-0.198 TO=0.724
+L: BENCHMARK SR=0.679 SRx=0.550 CAGR=0.068 vol=0.105 MDD=-0.229 TO=0.358
+SELF: ['PASS']  1. **中｜资产池受产品存续及事后选池影响。** 回测全程使用当前固定篮子，并要求所有代码都有完整历史。README 已披露事后选池与未建模清盘。结果衡量这组基金的历史表现，不能据此估计在当时全体合格基金中应用同一规则的表现。`config.yaml:2–4`、`strategy.py:38–40、59–67、234–242`、`README.md:41`。 2. **中｜OOS 是回顾性切分。** IS 截至 2017-12-31，OOS 延续原有持仓和历史窗口。代码把单项敏感性试验截断于 IS 末日，正式配置直接从 YAML 读取。多数 OOS 数据早于论文公开，现有材料只能核对运行时配置，无法确认研究规则或基金池在观察 OOS 前已冻结。`config.yaml:4–7`、`strategy.py:245–250、280–299`、`README.md:26、33、37`。[论文提交记录](https://arxiv.org/abs/2511.12391) 3. **中｜成交与现金到账采用简化假设。** 买卖两边均按各自成交名义额扣除 3 bps 手续成本和 5 bps 滑点
+

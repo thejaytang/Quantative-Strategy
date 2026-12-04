@@ -1,0 +1,3 @@
+data/snapshots/*.csv.gz
+__pycache__/
+*.pyc

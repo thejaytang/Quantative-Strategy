@@ -1,0 +1,52 @@
+463 {
+"strategy_lag1_cost3.5": {
+"n": 4656,
+"years": 18.48,
+"sharpe": 1.0003,
+"cagr": 0.0731,
+"vol": 0.0732,
+"mdd": -0.1577,
+"sharpe_ex": 0.8084,
+"t_ex": 3.4747
+},
+"strategy_lag2_cost3.5": {
+"n": 4656,
+"years": 18.48,
+"sharpe": 0.983,
+"cagr": 0.0721,
+"vol": 0.0736,
+"mdd": -0.1644,
+"sharpe_ex": 0.792,
+"t_ex": 3.4044
+},
+"bench_5030_20_annual_cost3.5": {
+"n": 4656,
+"years": 18.48,
+"sharpe": 0.8646,
+"cagr": 0.0886,
+"vol": 0.1045,
+"mdd": -0.2728,
+"sharpe_ex": 0.7301,
+"t_ex": 3.1382
+},
+"same_pool_EW_monthly_cost3.5": {
+"n": 4656,
+"years": 18.48,
+"sharpe": 0.9275,
+"cagr": 0.0858,
+"vol": 0.0935,
+"mdd": -0.2361,
+"sharpe_ex": 0.7773,
+"t_ex": 3.3412
+},
+"SPY_bh_cost3.5": {
+"n": 4656,
+"years": 18.48,
+"sharpe": 0.6012,
+"cagr": 0.1051,
+"vol": 0.1993,
+"mdd": -0.5519,
+"sharpe_ex": 0.5306,
+"t_ex": 2.2808
+}
+}

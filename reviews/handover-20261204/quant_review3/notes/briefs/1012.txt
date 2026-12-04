@@ -1,0 +1,30 @@
+##### 1012_robust_optimal_investment_and_consumptio
+strategy: 1012_robust_optimal_investment_and_consumptio
+universe: [SPY, TLT, GLD]  # Cholesky factor order matters.
+bill_etf: BIL
+dates:
+  download_start: 2007-06-01
+  first_session: 2010-01-04
+  last_session: 2025-12-31
+  oos_start: 2020-01-01
+execution:
+  lag_sessions: 1
+  cost_bps: 3.0
+  slippage_bps: 2.0
+  distribution_delay_days: 30
+model:
+  lookback_sessions: 252
+  risk_aversion: 4.0
+  shock_ambiguity: [1.0, 3.0, 5.0]
+  mean_uncertainty_radius: 0.5
+  covariance_shrinkage: 0.1
+  max_asset_weight: 0.7
+robustness:
+  mean_uncertainty_radii: [0.25, 0.75]
+  shock_ambiguity_scales: [0.5, 1.5]
+  higher_cost_multiplier: 3.0
+
+R:  实际运行的策略组合数为六组，输出为 `PARAM_COMBOS_TRIED: 6`。其中默认设定一组，另五组仅在样本内运行。椭球半径分别改为 0.25 和 0.75，冲击模糊厌恶系数分别整体乘以 0.5 和 1.5，再独立检查费用和滑点各提高至原来的三倍。每个情景只改变一类设定。等权基准作为固定对照。默认设定用于正式结果。 
+D:  - 无独立非作者审查 - 四只 ETF 是事后选定且持续存在的固定资产池，带有选择和生存偏差。2020 年切分是回顾性设定，样本外仍属于历史回放。单一时间切分和有限的样本内敏感性覆盖不了所有市场环境。 - 把论文的连续时间控制简化成冻结参数的月度配置。省略随机系数模型、跨期对冲、消费上下界、终值效用和反事实效用损失。ETF 冲击采用顺序敏感的 Cholesky 分解，三个模糊厌恶系数的经济含义依赖资产排序。 [原论文](https://arxiv.org/abs/2407.02831) - 滚动样本均值、协方差和独立观测近似对结构变化、自相关及尾部风险敏感。椭球和熵式惩罚都压低风险敞口，无法从实盘观测独立识别二者的作用。小资产池仍有股债同跌、长久期和黄金回撤风险。BIL 有价格风险、费率及分配差异，以其作为短期无风险利率的近似。 - 采用开盘价格加固定滑点、允许小数份额并用同批卖出回款支持买入。实际开盘流动性、成交延迟、市场冲击、结算、税费和分配支付日可能不同。未投入现金零收益，分配支付期限用统一假设代替。 - Yahoo Finance 快照没有逐日发布版本。历史报价、拆股和除息记录可能有缺漏、纠错或事后修订。新抓取的快照可能产生不同结果。 
+L: PARAM_COMBOS_TRIED: 6
+

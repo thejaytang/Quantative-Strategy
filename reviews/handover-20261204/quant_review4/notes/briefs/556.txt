@@ -1,0 +1,45 @@
+##### 556_unified_approach_to_portfolio_optimizati
+strategy: "556_ unified_approach_to_portfolio_optimizati"
+universe: [XLE, XOM, CVX, COP]
+benchmark: XLE
+risk_free_proxy: BIL
+dates:
+  data_start: 2007-06-01
+  backtest_start: 2010-01-01
+  is_end: 2017-12-31
+  backtest_end: 2025-12-31
+execution:
+  lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+model:
+  lookback_sessions: 504
+  risk_aversion: 0.5
+  max_weight: 0.50
+  upper_tail_quantile: 0.90
+  tail_width_std: 0.25
+  tail_tilt: 0.50
+  tail_loss_weight: 1.0
+  moment_scales: [1.0, 1.0, 1.0, 3.0]
+robustness:
+  lookback_sessions: [420, 588]
+  tail_tilt: [0.25, 0.75]
+  cost_multiplier: 2.0
+  include_mean_variance_only: true
+
+R:  共运行 7 组参数，包括默认配置和 6 个仅用于样本内的替代配置。分别将窗口改为 420 或 588 个交易日，将右尾倾斜系数改为 0.25 或 0.75，移除第二阶段仅保留均值–方差优化，以及将交易成本和滑点各提高到 10 个基点。正式结果使用 `config.yaml` 的默认参数。样本外仍按历史窗口逐月估计分布特征。 
+L: lookback=420 SR=0.464 SRx=0.462 CAGR=0.075 vol=0.198 MDD=-0.447 TO=3.254
+L: lookback=588 SR=0.349 SRx=0.346 CAGR=0.051 vol=0.199 MDD=-0.464 TO=3.120
+L: tail_tilt=0.25 SR=0.444 SRx=0.441 CAGR=0.069 vol=0.190 MDD=-0.436 TO=2.755
+L: tail_tilt=0.75 SR=0.370 SRx=0.367 CAGR=0.056 vol=0.202 MDD=-0.480 TO=3.461
+L: mean_variance_only SR=0.453 SRx=0.450 CAGR=0.069 vol=0.185 MDD=-0.394 TO=1.109
+L: cost_and_slippage_multiplier=2 SR=0.378 SRx=0.375 CAGR=0.056 vol=0.197 MDD=-0.465 TO=3.409
+L: IS SR=0.395 SRx=0.392 CAGR=0.060 vol=0.197 MDD=-0.462 TO=3.410
+L: OOS SR=0.464 SRx=0.389 CAGR=0.103 vol=0.324 MDD=-0.599 TO=1.813
+L: FULL SR=0.426 SRx=0.379 CAGR=0.081 vol=0.268 MDD=-0.650 TO=2.612
+L: BENCHMARK_IS SR=0.324 SRx=0.321 CAGR=0.048 vol=0.218 MDD=-0.467 TO=0.125
+L: BENCHMARK_OOS SR=0.382 SRx=0.305 CAGR=0.073 vol=0.318 MDD=-0.668 TO=0.000
+L: BENCHMARK_FULL SR=0.352 SRx=0.307 CAGR=0.060 vol=0.273 MDD=-0.713 TO=0.063
+L: PARAM_COMBOS_TRIED: 7
+SELFREV: # REVIEW（Codex 自审）— 556_unified_approach_to_portfolio_optimizati - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写这份策略副本。 - 审查时间：2026-11-27 10:18:06 CET（Europe/Oslo） - 结论：FAIL - 复跑：复用编排器对字节副本的复跑，本会话未再次执行策略。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/556_unified_approach_to_portfolio_optimizati_self && /workspace/investment
+

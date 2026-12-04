@@ -1,0 +1,21 @@
+{
+ "author_cache_sha256": "fba72bc71abbed6e301eef3b3138760419ac746ccf539471252b93f119b5beeb",
+ "author_fetched_at": "2026-12-04T17:23:19+00:00",
+ "n_fills": 156,
+ "first": "2013-01-02",
+ "last": "2025-12-01",
+ "tail_factor": 2.1930092143118154,
+ "scipy_t_ppf": 1.8945786050900062,
+ "port_t_ppf": 1.8945786050900009,
+ "same_input_max_abs_weight_diff": 2.5998413622496663e-06,
+ "same_input_median_abs_weight_diff": 2.6051004580612824e-07,
+ "port_minus_author_objective_max": 1.3877787807814457e-17,
+ "port_minus_author_objective_min": -5.400541125410996e-13,
+ "monthly_return_max_abs_diff_snapshot_vs_author": 0.0003948865747835928,
+ "n_months_compared": 216,
+ "snapshot_pipeline_max_abs_weight_diff": 0.00043074929401967776,
+ "snapshot_pipeline_mean_abs_weight_diff": 0.00011164455877358294,
+ "snapshot_pipeline_p95_abs_weight_diff": 0.000259529149413313,
+ "seconds_author": 0.40675902366638184,
+ "seconds_port_filter": 0.15581536293029785
+}

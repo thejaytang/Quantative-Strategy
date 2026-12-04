@@ -1,0 +1,39 @@
+##### 1031_risk_aggregation_and_allocation_in_the_p
+strategy: "1031_ risk_aggregation_and_allocation_in_the_p"
+universe: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+market_factor: SPY
+risk_free: BIL
+dates:
+  data_start: 2007-06-01
+  start: 2010-01-04
+  is_end: 2018-12-31
+  end: 2025-12-31
+model:
+  lookback_sessions: 500
+  tail_fraction: 0.05
+  tail_risk_floor_fraction: 0.25
+  scenario_pairing: recombined
+execution:
+  signal_lag_sessions: 1
+  cost_bps: 5.0
+  slippage_bps: 5.0
+robustness:
+  lookback_sessions: [400, 600]
+  tail_fractions: [0.04, 0.06]
+  alternative_scenario_pairing: matched
+
+R:  - `PARAM_COMBOS_TRIED: 6` 包含一组正式参数和五组 IS 检查。分别将窗口改为 400、600 个交易日，将尾部概率改为 4%、6%，并以同日市场冲击和行业残差配对作为替代情景。每次只变一项，基准不计入参数试验。正式结果始终由配置中的 500 日、5% 尾部和交叉配对生成。 - **信号滞后与成交**。逐次检查信号与成交间隔。更改首次成交日的收盘价后，同次模拟开盘成交总额与笔数保持一致。 - **数据可得时点**。模型只读取截至季末收盘的 ETF 收益，不读取宏观或财报发布时间序列。除息分派在当日收盘才进入现金，BIL 只在事后衡量超额收益。 - **拆分与复权**。核对快照的拆分记录及分派与 Yahoo 调整收盘价的比例变化。将单个标的全部开收盘价和分派同时乘以固定因子后，信号权重和成本后收益在浮点精度内一致。 - **IS/OOS 隔离**。修改 IS 分界日之后的收盘价，检查 IS 权重及每日回测结果保持一致。敏感性检查只用截断到 IS 分界日的数据。 
+D:  - 无独立非作者审查 - ETF 池是事后固定的存续基金样本，存在选择与生存者偏差。未纳入清盘基金或后来新设的行业产品。基金行业分类和成分在样本内会变化。 - IS/OOS 分界和策略定义都是回顾性研究设计。一个历史切分和少量样本内变体无法涵盖市场状态，也不能衡量整个候选项目的多重检验影响。 - 原文针对保险损失分配，模型限制了共享尾指数和谱结构。本研究只采用经验情景替代，未估计稳定律，不能推断超出观测窗口的损失。重配假设市场冲击与行业残差向量独立，可能打破危机中的联动和波动聚集。交叉配对增加情景组合数，独立历史信息量仍受窗口限制。 - SPY 与行业基金有成分重叠，单因子暴露随窗口变化且易受异常日影响。逆尾部损失分配使用固定等权参考与风险下限，不能保证目标组合实际尾部的精确风险平价。 - 开盘成交允许分割份额、当时开盘价定量和同时使用卖出所得，使用固定费用和滑点。未模拟买卖报价、成交量、市场冲击、税、资金交收或拒绝成交。除息日计入现金早于可能的实际支付日。 - Yahoo 历史价格和公司行动可能被修订，快照没有逐日原始发布版本。XLF 在 2016 年的实物分派由 Yahoo 的拆分因子体现，策略沿用该表示，未模拟单独接收和处置 XLRE。BIL 含基金费用和价格波动，超额 Sharpe 会受其影响。[XLF 公司行动说明](https://www.sec.gov/Archives/edgar/data/947263/000114036119009069/form424b2.htm) 
+L: lookback_sessions=400 SR=0.853 SRx=0.835 CAGR=0.111 vol=0.134 MDD=-0.160 TO=0.297
+L: lookback_sessions=600 SR=0.863 SRx=0.844 CAGR=0.113 vol=0.135 MDD=-0.157 TO=0.276
+L: tail_fraction=0.04 SR=0.865 SRx=0.847 CAGR=0.113 vol=0.134 MDD=-0.158 TO=0.295
+L: tail_fraction=0.06 SR=0.862 SRx=0.843 CAGR=0.113 vol=0.134 MDD=-0.158 TO=0.292
+L: scenario_pairing=matched SR=0.870 SRx=0.852 CAGR=0.113 vol=0.134 MDD=-0.159 TO=0.320
+L: PARAM_COMBOS_TRIED: 6
+L: IS SR=0.862 SRx=0.844 CAGR=0.113 vol=0.134 MDD=-0.158 TO=0.293
+L: BENCHMARK IS SR=0.789 SRx=0.772 CAGR=0.110 vol=0.145 MDD=-0.183 TO=0.247
+L: OOS SR=0.806 SRx=0.665 CAGR=0.137 vol=0.179 MDD=-0.353 TO=0.250
+L: BENCHMARK OOS SR=0.823 SRx=0.689 CAGR=0.147 vol=0.188 MDD=-0.362 TO=0.208
+L: FULL SR=0.825 SRx=0.745 CAGR=0.123 vol=0.156 MDD=-0.353 TO=0.274
+L: BENCHMARK FULL SR=0.800 SRx=0.724 CAGR=0.126 vol=0.165 MDD=-0.362 TO=0.230
+

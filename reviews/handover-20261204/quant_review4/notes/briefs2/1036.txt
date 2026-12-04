@@ -1,0 +1,18 @@
+##### 1036_analysis_of_indian_foreign_exchange_mark
+CFG: {"strategy": "1036_ analysis_of_indian_foreign_exchange_mark", "data_start": "2009-01-01", "test_start": "2011-01-03", "is_end": "2018-12-31", "test_end": "2025-12-31", "universe": {"UUP": "INR=X", "FXE": "EURINR=X", "FXB": "GBPINR=X", "FXY": "JPYINR=X"}, "risk_free": "BIL", "signal_lag_sessions": 1, "quote_delay_sessions": 1, "max_quote_age_days": 7, "dfa_scales": [16, 20, 25, 32, 40, 50, 64], "official": {"use_dfa": true, "dfa_window": 378, "hurst_threshold": 0.5, "momentum_window": 60, "slots": 2, "cost_bps": 5, "slippage_bps": 5}, "robustness": [{"name": "dfa_window_315", "overrides": {"dfa_window": 315}}, {"name": "dfa_window_441", "overrides": {"dfa_window": 441}}, {"name": "hurst_threshold_045", "overrides": {"hurst_threshold": 0.45}}, {"name": "hurst_threshold_055", "overrides": {"hurst_threshold": 0.55}}, {"name": "slippage_15_bps", "overrides": {"slippage_bps": 15}}, {"name": "
+EXEC:  - 数据全部来自 Yahoo Finance，经 `yfinance` 获取。`INR=X`、`EURINR=X`、`GBPINR=X`、`JPYINR=X` 的日收盘分别对应 UUP、FXE、FXB、FXY。BIL 提供美国交易日历和超额 Sharpe 的短债收益基准。每个原始日表在 `data_cache/` 保留一份带抓取时间的 CSV。  - 拉取自 2009-01-01 起的历史作预热。回测为 2011-01-03 至 2025-12-31，样本内截至 2018-12-31，样本外自 2019 年首个交易日开始。组合跨区间连续运行。基准为同四只外汇基金在每月首个交易日开盘等权再平衡，采用同样的成交成本。 - 每月首个美国交易日开盘成交，信号在前一美国交易日收盘形成。为给外汇日线日期和时区差异留出余量，信号仅使用至少再早一个美国交易日的汇率日线，最新报价距离该数据截止日超过 7 个日历日则该货币不入选。使用每条汇率自己的有效观测，保留零收益，不填造节假日报价。 - 用开盘价和开盘前已有仓位定量，先卖后买。单边交易成本 5 bp、单边滑点 5 bp，买入按可用现金和全部费用同比例缩减。使用分数单位，剩余现金零息，按收盘估值。回测期末按收盘估值，未强制平仓。 - 外汇信号使用未经股息调整的即期收盘。基金使用 Yahoo 已按拆分统一单位的 OHLC，并用当日除息额与前一日收盘构造向前累积的总回报调整系数，系数同乘开盘与收盘。成交数量用复权开盘计算，估值用复权收盘。BIL 的日度总回报仅用于事后计算超额 Sharpe。 - 指标按每年 252 个交易日年化。换手率为买卖名义
+DEF:  - 无独立非作者审查 - 资产池事后固定在四只存续基金，忽略历史上撤销、合并或没有可用数据的产品，存在存续与可得性偏差。样本外是事后划分的时间段，缺少实时实盘前瞻检验。 - 代理基金以美元计价，无法等同于相对 INR 持有外币。UUP 是美元指数期货组合，含多货币敞口及滚动收益。跟踪偏差、产品费用、利息、市场时段和印度汇率制度可能改变信号和收益关系。 - 短窗 `h(2)` 受尺度、厚尾、离群值、报价质量和结构变化影响。它是描述性估计，阈值未做逐窗口显著性检验。省略了论文的高阶指数、谱宽、洗牌、相位随机化和 RBI 原始样本复算。论文没有检验该投资规则。 - Yahoo 历史日线和公司行动可能修订，缓存是下载时的快照，未提供历史时点版本。FX 日线的可用性根据日期与缓冲估计，历史精确发布时间未记录。节假日及不同货币使用的有效观测间距可能不同。原始报价中保留了 2012 年 1 月底 USD/INR 等序列的大幅来回跳变和重复收盘，这类报价异常可能影响滚动估计。 - 以公开开盘价加固定成本模拟成交，忽略成交量、开盘竞价队列、市场冲击、税费和分数单位限制。总回报价格近似除息再投资，未模拟
+L: official SR=-0.085 SRx=-0.149 CAGR=-0.005 vol=0.042 MDD=-0.129 TO=5.161
+L: dfa_window_315 SR=-0.124 SRx=-0.205 CAGR=-0.005 vol=0.033 MDD=-0.102 TO=5.031
+L: dfa_window_441 SR=-0.184 SRx=-0.254 CAGR=-0.008 vol=0.039 MDD=-0.107 TO=4.777
+L: hurst_threshold_045 SR=-0.282 SRx=-0.338 CAGR=-0.015 vol=0.049 MDD=-0.122 TO=7.800
+L: hurst_threshold_055 SR=-0.281 SRx=-0.369 CAGR=-0.009 vol=0.031 MDD=-0.119 TO=4.017
+L: slippage_15_bps SR=-0.206 SRx=-0.269 CAGR=-0.010 vol=0.043 MDD=-0.146 TO=5.159
+L: momentum_only SR=-0.161 SRx=-0.213 CAGR=-0.010 vol=0.052 MDD=-0.154 TO=7.299
+L: PARAM_COMBOS_TRIED: 7
+L: IS SR=-0.085 SRx=-0.149 CAGR=-0.005 vol=0.042 MDD=-0.129 TO=5.161
+L: OOS SR=0.282 SRx=-0.573 CAGR=0.008 vol=0.029 MDD=-0.074 TO=3.312
+L: FULL SR=0.053 SRx=-0.305 CAGR=0.001 vol=0.037 MDD=-0.142 TO=4.299
+L: BENCHMARK (monthly equal-weight currency funds) SR=-0.204 SRx=-0.578 CAGR=-0.008 vol=0.035 MDD=-0.243 TO=0.261
+SELF: none
+

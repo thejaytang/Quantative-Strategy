@@ -1,0 +1,42 @@
+##### 1144_tail_risk_forecasting_with_semi_parametr
+strategy: '1144_ tail_risk_forecasting_with_semi_parametr'
+universe: [SPY]
+risk_free_ticker: BIL
+dates:
+  download_start: 2007-06-01
+  first_session: 2011-01-03
+  oos_start: 2018-01-02
+  last_session: 2022-06-28
+model:
+  tail_probability: 0.05
+  training_sessions: 504
+  refit_every_sessions: 21
+  range_sessions: 20
+  tail_state_sessions: 63
+  threshold_sessions: 252
+  threshold_quantile: 0.80
+execution:
+  lag_sessions: 1
+  cost_bps: 2.0
+  slippage_bps: 5.0
+robustness:
+  tail_04: {model: {tail_probability: 0.04}}
+  tail_06: {model: {tail_probability: 0.06}}
+  threshold_75: {model: {threshold_quantile: 0.75}}
+  threshold_85: {model: {threshold_quantile: 0.85}}
+  double_execution_costs: {execution: {cost_bps: 4.0, slippage_bps: 10.0}}
+
+D:  - 无独立非作者审查 - SPY 与 BIL 为事后指定且留存至今的 ETF，未覆盖退市基金或完整历史可选集合。结果依赖美国大盘股和该样本的市场状态，具有资产选择和存续偏差。 - 分割点沿用论文的历史日期，属于回溯式样本外评估。正式规格与成本为本次研究事先指定，在其他市场或未见的后续时段仍有不确定性。 - 日线振幅只能近似日内波动，线性条件分位数缺少原文的自回归 VaR 递推、系数约束、贝叶斯估计与 ES。未复现论文的四地比较、模型检验、覆盖检验或联合评分。VaR 阈值衡量相对风险，不能限制极端损失的幅度。 - 次日开盘切换无法避开成交前的隔夜跳空。模型可能错过恢复行情，风险持续上升时滚动阈值也会随之上升。尾部训练样本有限，系数易受市场结构变化影响。 - 分数单位、按开盘价附近一次成交、固定滑点和即时现金可用是简化假设。未模拟税费、交割延迟、开盘流动性或市场冲击。现金不计息，BIL 的净值波动和基金费用也使它只适合作为近似参照。 - 除息日开盘立即复投简化了分配支付时点。Yahoo 历史快照可能被修订，公司行动不是逐时点版本，小幅行情修订会改变阈值附近的仓位决策。 
+L: ROBUSTNESS IS tail_04 SR=0.661 SRx=0.655 CAGR=0.069 vol=0.111 MDD=-0.202 TO=27.895
+L: ROBUSTNESS IS tail_06 SR=0.923 SRx=0.916 CAGR=0.100 vol=0.109 MDD=-0.168 TO=25.892
+L: ROBUSTNESS IS threshold_75 SR=0.825 SRx=0.819 CAGR=0.086 vol=0.106 MDD=-0.173 TO=27.323
+L: ROBUSTNESS IS threshold_85 SR=0.869 SRx=0.863 CAGR=0.098 vol=0.115 MDD=-0.195 TO=21.028
+L: ROBUSTNESS IS double_execution_costs SR=0.598 SRx=0.592 CAGR=0.063 vol=0.112 MDD=-0.254 TO=23.023
+L: STRATEGY IS SR=0.743 SRx=0.737 CAGR=0.080 vol=0.112 MDD=-0.223 TO=23.031
+L: BENCHMARK IS SR=0.971 SRx=0.966 CAGR=0.135 vol=0.141 MDD=-0.186 TO=0.143
+L: STRATEGY OOS SR=0.891 SRx=0.818 CAGR=0.109 vol=0.125 MDD=-0.190 TO=19.841
+L: BENCHMARK OOS SR=0.558 SRx=0.515 CAGR=0.101 vol=0.214 MDD=-0.337 TO=0.000
+L: STRATEGY FULL SR=0.804 SRx=0.770 CAGR=0.091 vol=0.117 MDD=-0.223 TO=21.784
+L: BENCHMARK FULL SR=0.751 SRx=0.728 CAGR=0.122 vol=0.173 MDD=-0.337 TO=0.087
+L: PARAM_COMBOS_TRIED: 6
+

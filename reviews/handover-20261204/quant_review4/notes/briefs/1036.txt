@@ -1,0 +1,43 @@
+##### 1036_analysis_of_indian_foreign_exchange_mark
+strategy: "1036_ analysis_of_indian_foreign_exchange_mark"
+data_start: 2009-01-01
+test_start: 2011-01-03
+is_end: 2018-12-31
+test_end: 2025-12-31
+universe:
+  UUP: INR=X
+  FXE: EURINR=X
+  FXB: GBPINR=X
+  FXY: JPYINR=X
+risk_free: BIL
+signal_lag_sessions: 1
+quote_delay_sessions: 1
+max_quote_age_days: 7
+dfa_scales: [16, 20, 25, 32, 40, 50, 64]
+official:
+  use_dfa: true
+  dfa_window: 378
+  hurst_threshold: 0.50
+  momentum_window: 60
+  slots: 2
+  cost_bps: 5
+  slippage_bps: 5
+robustness:
+  - name: dfa_window_315
+    overrides: {dfa_window: 315}
+  - name: dfa_window_441
+    overrides: {dfa_window: 441}
+  - name: hurst_threshold_045
+    overrides: {hurst_threshold: 0.45}
+  - name: hurst_threshold_055
+    overrides: {hurst_threshold: 0.55}
+  - name: slippage_15_bps
+    overrides: {slippage_bps: 15}
+  - name: momentum_only
+    overrides: {use_dfa: false}
+
+R:  `PARAM_COMBOS_TRIED: 7`。一组预定默认参数用于正式 `RESULTS_JSON`。六个样本内对照各只改变一项，分别是 315 和 441 个观测的 DFA 回溯窗口、0.45 和 0.55 的 `h(2)` 阈值、15 bp 的单边滑点，以及取消 DFA 筛选的纯动量。比较结果由脚本打印，不参与默认参数选择。基准是单独的参照组合。 自查覆盖信号截止日至成交日期的顺序、FX 日线的额外可用性延迟、拆分与除息的价格口径和样本内外隔离。DFA 每次仅拟合可用回溯窗，稳健性计算只读取截至样本内末日的切片。数量计算只使用开盘和此前信息，收盘仅参与当日估值和历史信号。拆分统一的比例会同时作用在价格与对应单位上，除息因子只用当期和过去的信息。 在本目录运行 `python3 strategy.py`。 
+D:  - 无独立非作者审查 - 资产池事后固定在四只存续基金，忽略历史上撤销、合并或没有可用数据的产品，存在存续与可得性偏差。样本外是事后划分的时间段，缺少实时实盘前瞻检验。 - 代理基金以美元计价，无法等同于相对 INR 持有外币。UUP 是美元指数期货组合，含多货币敞口及滚动收益。跟踪偏差、产品费用、利息、市场时段和印度汇率制度可能改变信号和收益关系。 - 短窗 `h(2)` 受尺度、厚尾、离群值、报价质量和结构变化影响。它是描述性估计，阈值未做逐窗口显著性检验。省略了论文的高阶指数、谱宽、洗牌、相位随机化和 RBI 原始样本复算。论文没有检验该投资规则。 - Yahoo 历史日线和公司行动可能修订，缓存是下载时的快照，未提供历史时点版本。FX 日线的可用性根据日期与缓冲估计，历史精确发布时间未记录。节假日及不同货币使用的有效观测间距可能不同。原始报价中保留了 2012 年 1 月底 USD/INR 等序列的大幅来回跳变和重复收盘，这类报价异常可能影响滚动估计。 - 以公开开盘价加固定成本模拟成交，忽略成交量、开盘竞价队列、市场冲击、税费和分数单位限制。总回报价格近似除息再投资，未模拟分配款到账时差。先卖后买假定卖出款可以在同场次使用，闲置现金按零息计算。 
+L: PARAM_COMBOS_TRIED: 7
+L: BENCHMARK (monthly equal-weight currency funds) {"is" {"cagr": -0.016700434851028234, "ann_vol": 0.03417707254147708, "sharpe": -0.4756737865157773, "sharpe_excess": -0.5538067047397479, "max_drawdown": -
+

@@ -1,0 +1,19 @@
+##### 972_optimal_covariance_cleaning_for_heavy_ta
+CFG: {"strategy": "972_optimal_covariance_cleaning_for_heavy_ta", "universe": ["SPY", "IWM", "EFA", "EEM", "IEF", "TLT", "...(+6)"], "bond_tickers": ["IEF", "TLT", "TIP", "LQD", "HYG"], "risk_free_ticker": "BIL", "dates": {"download_start": "2007-07-02", "backtest_start": "2010-01-05", "is_end": "2019-12-31", "end": "2025-12-31"}, "execution": {"lag_sessions": 1, "commission_bps": 2.0, "slippage_bps": 5.0, "max_weight": 0.2, "max_bond_weight": 0.5}, "model": {"estimator": "student_t", "lookback": 252, "calibration_fraction": 0.3333333333333333, "degrees_of_freedom": 6.0, "log_spectrum_penalty": 0.25, "eigenvalue_ratio_limit": 8.0}, "robustness": [{"name": "shorter_window", "lookback": 210}, {"name": "longer_window", "lookback": 294}, {"name": "heavier_tails", "degrees_of_freedom": 5.0}, {"name": "lighter_tails", "degrees_of_freedom": 8.0}, {"name": "gaussian_likelihood", "estimator": "gaussia
+EXEC:  - 采用 Yahoo Finance 免费日线，经 yfinance 获取。配置固定 12 只美国上市跨资产 ETF，覆盖美股、发达及新兴市场股票、国债、通胀保值债、公司债、黄金、商品和房地产。它们在下载起日之前已经上市。BIL 仅供超额 Sharpe 统计。基准用同一池月度等权配置，并应用相同日期、费用和现金分配规则。  - 下载期为 2007-07-02 至 2025-12-31。统计期为 2010-01-05 至 2025-12-31，IS 截至 2019-12-31，OOS 自 2020-01-02 起。默认组合在分界处延续实际仓位与现金。`data_cache/` 保留 yfinance 返回的未变换表格的 CSV 序列化，首行记录 UTC 抓取时间。报价或必需事件列缺失时退出。 - 每月第一个交易日收盘后用截至当日的收益形成目标。默认滞后一个交易日，下一交易日以开盘价计量现有仓位并确定成交数量。按每笔买卖名义金额扣除佣金 2 bps 和滑点 5 bps。先扣销售费用，再用当时的现金和净卖出收入支付买入及费用。允许可拆分单位，现金不计息。 - 使用 `auto_adjust=False`、`repair=False` 的 Yahoo 拆股复权开收盘价，并读取现金分红和资本利得分配，避免把 `Adj Close` 当成开盘成交价。日总收益按当日收盘价加每单位分配再除以前收盘价计算。执行模拟在除息日收盘把分配计给上一收盘持有的单位，当日开盘无法使用这笔现金。所有报价和分配均采用美元单位。 - 以每年 252 个交易日年化。Sharpe 使用日收益，超额 Sharpe 使
+DEF:  - 无独立非作者审查 - ETF 池按今天已知的存续基金事后固定，存在选择与幸存者偏差，忽略退市产品和逐日可选范围。该配置仅评估这组美国上市跨资产 ETF，无法代表候选建议的标普 500 流动性个股池。基金组合结构和交易活跃度也可能变化。 - 历史分段为回顾性设定，OOS 结果缺少前瞻观察。对照基准能控制资产池和执行口径，无法分离长期资产暴露及风险因子的贡献。 - 论文的已知总体矩阵、有限维 oracle、迹约束、合成数据和渐近实验均未复现。有限历史窗口的后段既短又可能跨越市场状态，Student-t 假定对称、共享厚尾尺度，固定方向可滞后于相关性变化。用作先验的理论噪声边界假定独立噪声，遇到波动聚集和相关性突变可能失真。拟合边界、对数谱惩罚和组合权重上限都会影响结果。权重上限只在调仓时生效。 [论文](https://arxiv.org/abs/2304.14098) - 可拆分单位、开盘一次性成交及固定基点费用忽略可用深度、容量、冲击、部分成交、盘初价差和税费，组合也未模拟真实支付及结算周期。除息日收盘计入现金早于可能的实际到账时刻，实际再投资时点可能更晚。 - Yahoo 历史
+L: shorter_window SR=0.919 SRx=0.845 CAGR=0.052 vol=0.057 MDD=-0.132 TO=1.902
+L: longer_window SR=0.935 SRx=0.860 CAGR=0.053 vol=0.057 MDD=-0.141 TO=1.584
+L: heavier_tails SR=0.924 SRx=0.850 CAGR=0.053 vol=0.057 MDD=-0.134 TO=1.755
+L: lighter_tails SR=0.924 SRx=0.849 CAGR=0.053 vol=0.057 MDD=-0.134 TO=1.748
+L: gaussian_likelihood SR=0.936 SRx=0.861 CAGR=0.053 vol=0.057 MDD=-0.135 TO=1.778
+L: mp_clipping_only SR=0.747 SRx=0.676 CAGR=0.044 vol=0.060 MDD=-0.158 TO=1.762
+L: STRATEGY IS SR=0.924 SRx=0.849 CAGR=0.053 vol=0.057 MDD=-0.134 TO=1.752
+L: BENCHMARK IS SR=0.826 SRx=0.772 CAGR=0.064 vol=0.078 MDD=-0.130 TO=0.392
+L: STRATEGY OOS SR=0.672 SRx=0.365 CAGR=0.055 vol=0.085 MDD=-0.166 TO=1.661
+L: BENCHMARK OOS SR=0.624 SRx=0.387 CAGR=0.065 vol=0.110 MDD=-0.206 TO=0.304
+L: STRATEGY FULL SR=0.789 SRx=0.609 CAGR=0.054 vol=0.069 MDD=-0.166 TO=1.718
+L: BENCHMARK FULL SR=0.723 SRx=0.587 CAGR=0.064 vol=0.092 MDD=-0.206 TO=0.359
+L: PARAM_COMBOS_TRIED: 7
+SELF: ['PASS']  1. **严重度 中｜资产池有幸存者偏差。** 固定名单为事后选定的存续产品，模拟要求全样本报价完整，且没有当时可用的入池、退出或清算规则。等权基准也继承这一资产池偏差。README 已披露，因此结论适用于所列资产池（`config.yaml:2–4`，`strategy.py:125–135,364–374,402–423`，`README.md:53`）。 2. **严重度 中｜现金可能提前用于再投资。** 除息日开盘之后，代码将前一收盘所持单位的分配计入可用现金，后续开盘调仓即可动用。若调仓发生在实际支付日前，模拟提前获得购买力。开盘全额成交、碎份额、当次净卖出款即时供买入，以及固定基点滑点也简化了成交与结算；官方日志没有量化这些假设的影响（`strategy.py:251–275,296–307`，`README.md:27–28,56`）。 3. **严重度 低｜逐日历核查缺口。** 日历直接采用供应商快照的行索引，只检查端点、顺序、重复日期和已有行的报价。如果所有标的同时漏报某个交易日，缺行会通过这些检查，并可能改变月初信号或滞后成交的日期。这里指出代码的检测缺口，未据此
+

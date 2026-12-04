@@ -1,0 +1,50 @@
+##### 1092_hyper_adaptive_momentum_dynamics_for_nat
+strategy: 1092_hyper_adaptive_momentum_dynamics_for_nat
+universe:
+  - XLB
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLU
+  - XLV
+  - XLY
+  - EFA
+  - EEM
+  - EWJ
+  - EWU
+  - EWC
+  - IEF
+  - TLT
+  - LQD
+  - TIP
+  - GLD
+  - DBC
+risk_free: BIL
+data_start: 2007-07-01
+start: 2010-01-01
+is_end: 2017-12-31
+end: 2025-12-31
+rebalance: monthly
+lag_sessions: 1
+lookback_sessions: 252
+cardinality: 4
+risk_aversion: 30.0
+covariance_diagonal_weight: 0.20
+cubic_weight: 1.0
+cost_bps: 2.0
+slippage_bps: 3.0
+distribution_cash_lag_sessions: 63
+robustness:
+  cubic_weights: [0.75, 1.25, 0.0]
+  friction_multiplier: 2.0
+
+R:  `PARAM_COMBOS_TRIED: 5` 包含一组正式参数和四组仅在 IS 执行的规格。灵敏度使用 `λ=0.75` 和 `λ=1.25`。另以 `λ=0` 对照去掉三阶惩罚的影响，并将两种摩擦同时翻倍检验成本敏感性。默认参数在回测前固定，样本外仅执行默认规格与同池等权基准。 在本目录运行以下命令。 ```bash python3 strategy.py ``` 
+D:  - 无独立非作者审查 - 固定池由事后选取的存续长历史 ETF 构成，存在生存者偏差和事后选池风险。个别市场与行业暴露重叠，底层指数规则和基金暴露会变动。 - OOS 是事后划分的历史样本，涵盖论文发布前的年份。固定参数只在这段历史和同一资产池上评估。 - Yahoo 价格、拆股或除息记录可能发生历史修订，缓存保留一次抓取的快照。数据的历史版本及公告时点未单独重建。 - 模拟在开盘价出现后即按同一报价计算份额并撮合，同时假设卖出所得可在该开盘用于买入。固定费率、零碎份额及分配 63 个交易日后释放均为近似，模型未逐笔重建实际到账、结算、盘口、市场冲击或税负。 - 252 日内三阶中心矩对极端值敏感，采样误差会影响选集。四只等权资产可能产生集中度和高换手，目标函数没有换手惩罚。稳健性仅覆盖预设的局部权重、去三阶项和摩擦倍增。 - 论文考察特定的合成行业锚点和系数结构，规模扩展主要用单种子且主要比较二次化求解器。本文未复现 HAMD 动力学、合成生成器、计算预算比较、二次化基准或求解器消融。精确穷举仅适用于小资产池。[论文讨论](https://arxiv.org/html/2603.15947v1#S7) 
+L: PARAM_COMBOS_TRIED: 5
+L: IS SR=1.041 SRx=1.034 CAGR=0.080 vol=0.077 MDD=-0.086 TO=6.424
+L: OOS SR=0.939 SRx=0.706 CAGR=0.097 vol=0.105 MDD=-0.144 TO=5.559
+L: FULL SR=0.971 SRx=0.835 CAGR=0.088 vol=0.092 MDD=-0.144 TO=5.992
+L: BENCHMARK SR=0.754 SRx=0.648 CAGR=0.085 vol=0.117 MDD=-0.265 TO=0.370
+

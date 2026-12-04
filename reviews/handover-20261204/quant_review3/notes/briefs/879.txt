@@ -1,0 +1,41 @@
+##### 879_low_turnover_rebalancing_for_sparse_inde
+strategy: "879_ low_turnover_rebalancing_for_sparse_inde"
+universe: [AAPL, AMGN, AMZN, AXP, BA, CAT, CRM, CSCO, CVX, DIS, DOW, GS, HD, HON, IBM, INTC, JNJ, JPM, KO, MCD, MMM, MRK, MSFT, NKE, PG, TRV, UNH, V, VZ, WMT]
+benchmark: SPY
+cash_proxy: BIL
+data_start: "2021-12-01"
+initial_signal_date: "2024-02-26"
+is_end: "2026-07-08"
+data_end: "2026-11-25"
+lag_sessions: 1
+cost_bps: 2.0
+slippage_bps: 3.0
+lookback_sessions: 500
+max_initial_names: 15
+initial_weight_floor: 0.005
+ridge_strength: 0.03
+bootstrap_block_sessions: 10
+bootstrap_draws: 64
+random_seed: 879
+rebalance_months: 3
+min_monitor_sessions: 30
+trigger_rmse_bps: 17.0
+trigger_jump_bps: 7.0
+one_way_budget: 0.01
+one_way_cap: 0.02
+max_pair_weight: 0.005
+max_repair_pairs: 4
+min_repair_weight: 0.0001
+repair_penalty: 0.02  # Squared return in percentage points per unit of one-way turnover.
+existing_direction_probability: 0.525
+new_direction_p
+D:  - 无独立非作者审查 - 股票池按历史公开名单冻结，但研究者回溯选择了冻结日期和股票池；结果仅适用于该静态子集。无法衡量实时成分更替、新上市、退市和更广泛的幸存者及数据可得性偏差。成分池较窄，行业与大型股风险集中，缺少多只 SPY 大权重成分。 - IS/OOS 为回溯切分，OOS 只有数月，能观察到的修复机会很少。OOS 的年化指标对短期路径敏感。 - 滑点和手续费为固定比例。开盘整笔成交、分数份额、同日卖出资金可用、零息现金均为简化；未模拟价差波动、市场冲击、结算时差、税费或开盘容量。除息日模拟再投资早于实际支付。 - Yahoo 快照会修订历史价格与公司行动，缺少逐日版本。拆股价格使用供应商口径；分拆、并购对价及数据缺失仍可能造成收益偏差，固定池不补入分拆证券。 - 与论文相比，标的池、基准收益口径、区块概率模型、恢复配对规则及成交模拟均有差异。未复现有效损失尺度的经验贝叶斯网格、MALA、恢复退出滞回、候补出资规则或论文的全面重建比较。[论文](https://arxiv.org/abs/2512.22109) · [作者复现库](https://github.com/droxanas/Low-Turnover-Rebalancing-for-Sparse-Index-Tracking) - 区块抽样假设近邻块以外的依赖较弱，持续性市场冲击会使方向概率过于乐观。拟合损失用固定当前权重近似未来跟踪，局部贪心配对可能遗漏需同时调整多只的改进。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: IS strategy SR=1.162 SRx=0.879 CAGR=0.181 vol=0.153 MDD=-0.181 TO=0.590
+L: IS SPY SR=1.176 SRx=0.908 CAGR=0.193 vol=0.161 MDD=-0.188 TO=0.500
+L: OOS strategy SR=0.365 SRx=0.118 CAGR=0.044 vol=0.147 MDD=-0.077 TO=0.010
+L: OOS SPY SR=-0.460 SRx=-0.674 CAGR=-0.089 vol=0.172 MDD=-0.115 TO=0.000
+L: FULL strategy SR=1.052 SRx=0.774 CAGR=0.160 vol=0.152 MDD=-0.181 TO=0.600
+L: FULL SPY SR=0.929 SRx=0.669 CAGR=0.148 vol=0.163 MDD=-0.188 TO=0.500
+L: PARAM_COMBOS_TRIED: 5
+SELFREV: # REVIEW（Codex 自审）— 879_low_turnover_rebalancing_for_sparse_inde - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本会话未编写这份策略。 - 审查时间：2026-11-28 05:29:16 CET（Europe/Oslo） - 结论：待修 - 复跑：`cd /workspace/codex_runs/quant_burn/review_runs/879_low_turnover_rebalancing_for_sparse_inde_self && <LOCAL_STRATEGIES_DIR>/.venv/bin/pyth
+

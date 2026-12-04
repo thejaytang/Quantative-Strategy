@@ -1,0 +1,38 @@
+##### 962_mean_variance_dynamic_portfolio_allocati
+strategy: 962_mean_variance_dynamic_portfolio_allocati
+universe: [SPY, IWM, TLT, GLD, BIL]
+risk_free_ticker: BIL
+dates:
+  download_start: '2007-06-01'
+  start: '2009-01-01'
+  is_end: '2017-12-31'
+  end: '2025-12-31'
+execution:
+  lag_sessions: 1
+  commission_bps: 2.0
+  slippage_bps: 3.0
+model:
+  lookback_sessions: 252
+  fast_lookback_sessions: 63
+  horizon_months: 4
+  risk_aversion: 5.0
+  slow_mean_weight: 0.33
+  fast_mean_weight: 0.25
+  fast_mean_decay: 0.50
+  covariance_shrinkage: 0.20
+robustness:
+  horizon_months: [3, 5]
+  risk_aversion: [4.0, 6.0]
+  execution_cost_multiplier: 2.0
+
+R:  - `PARAM_COMBOS_TRIED: 7`。计入默认配置、单期基准和 5 组样本内变体。单独将规划期改为 3 或 5 个月，单独将风险厌恶改为 4 或 6，另将佣金与滑点同时加倍，并在优化和模拟中使用提高后的成本。变体运行到样本内截止日，默认配置由 `config.yaml` 固定。 - **信号滞后**。每次估计只读取截至信号日收盘的滚动窗口。目标经过配置中的交易日滞后后，数量计算只使用到期日开盘价、此前的份额和现金。开盘完成后才读取当日收盘价和分配金额。 - **可用时间**。信号只使用市场日线与当日收盘前已发生的除息事件。除息金额在收盘进入模拟现金，不能资助同日开盘买入。BIL 的同期实测总收益用于事后绩效统计，预测只读取历史窗口。 - **拆股和复权**。用同一套拆股归一化单位计算收益、仓位和分配。没有使用当日收盘复权因子换算开盘价格或买入数量。后续拆股导致的同倍数历史重标不改变无量纲收益和成交金额。 - **样本切分**。变体只读取截至样本内终点的回测输入。默认策略和基准逐日滚动，同一参数贯穿样本内和样本外。 在本目录运行，最后一行输出 `RESULTS_JSON`
+D:  - 无独立非作者审查 - ETF 池为事后固定选择，使用现存基金且没有逐期重建历史可投资范围，存在基金选择和幸存者偏差。SPY 和 IWM 的风险暴露有重叠。 - 样本外切分属于历史回测。ETF 范围、研究期间和默认模型是在已知历史背景下选择的，无法等同于事前冻结的前瞻测试。 - 月度回报预测基于历史均值，容易受制度变化和极端行情影响。规划期间固定协方差，仅快窗偏离按期衰减。逐期方差之和忽略跨期相关性和复利效应，权重过渡忽略未来价格漂移，风险厌恶系数变化仍可能显著改变配置。 - 开盘价视为可按固定费率成交，支持分数份额和卖出资金立即用于同一批买入。模拟省略冲击、成交量限制、税费、实际结算和分红到账日期。除息日收盘入账可能早于实际可动用日期。 - Yahoo 日线与公司行动为下载时的历史快照，可能回补或更正，未保留逐日发布时的原始版本。历史拆股归一化份额与当时经纪记录的整数份额口径有差异。BIL 含费用和价格波动，作为短债代理有跟踪误差。 - 本实现以逐期均值–方差目标近似规划。原文的终值目标、风险中性鞅建模、维纳混沌系数、梯度校准、风险厌恶匹配实验、模拟路径对照和首次建仓免佣设定均未复现。论文关于最优策略 Sharpe 与风险厌恶关系的结论不适用于本实现。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: PARAM_COMBOS_TRIED: 7
+L: IS SR=0.427 SRx=0.421 CAGR=0.042 vol=0.111 MDD=-0.195 TO=7.262
+L: BENCHMARK IS SR=0.414 SRx=0.407 CAGR=0.041 vol=0.112 MDD=-0.173 TO=7.661
+L: OOS SR=0.690 SRx=0.494 CAGR=0.081 vol=0.124 MDD=-0.154 TO=7.627
+L: BENCHMARK OOS SR=0.612 SRx=0.418 CAGR=0.071 vol=0.126 MDD=-0.160 TO=8.089
+L: FULL SR=0.557 SRx=0.456 CAGR=0.060 vol=0.117 MDD=-0.195 TO=7.433
+L: BENCHMARK FULL SR=0.512 SRx=0.412 CAGR=0.055 vol=0.119 MDD=-0.173 TO=7.862
+SELFREV: # REVIEW（Codex 自审）— 962_mean_variance_dynamic_portfolio_allocati - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本次为单独的 Codex 会话，未编写所审查的策略副本。 - 审查时间：2026-11-28 15:20:05 CET (Europe/Oslo) - 结论：PASS - 复跑：沿用编排器在审查副本中的正式运行。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/962_mean_variance_dynamic_portfolio_allocati_self && /workspace/in
+

@@ -1,0 +1,18 @@
+##### 740_the_sherman_morrison_markowitz_portfolio
+CFG: {"strategy": "740_ the_sherman_morrison_markowitz_portfolio", "universe": ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "...(+3)"], "benchmark": "SPY", "risk_free": "BIL", "dates": {"data_start": "2007-06-01", "evaluation_start": "2008-10-01", "oos_start": "2018-01-01", "end": "2025-12-31"}, "model": {"lookback_sessions": 189, "market_trend_sessions": 63, "state_prior_observations": 63, "covariance_diagonal_weight": 0.1}, "execution": {"initial_capital": 100000.0, "lag_sessions": 1, "cost_bps": 2.0, "slippage_bps": 3.0}, "robustness": {"lookback_sessions": [168, 210], "friction_multiplier": 2.0}}
+EXEC:  - 使用 Yahoo Finance 通过 yfinance 取得的免费日线和公司行动，行情缓存于 `data_cache/`。行业池为最早发行的九只 Select Sector SPDR ETF，代码见 `config.yaml`。SPY 为状态输入和买入持有基准，BIL 为短债投资及超额收益参考。 ·  - 数据从 2007-06-01 预热。正式回测为 2008-10-01 至 2025-12-31。样本内截至 2017-12-29，样本外从 2018-01-02 开始，沿用同一条回测路径上的既有仓位。样本外是历史留出段，早于论文发表。 - 月末交易日收盘生成信号，默认延迟一个交易日，在下一个交易日开盘按开盘价和当时的组合价值确定成交数量。旧仓承受隔夜变动，开盘成交后由新仓承受当日盘中变动。每边佣金 2 bps、滑点 3 bps，按开盘成交额分别计提并合计扣除。先卖出再按可用现金等比例缩减买入，允许小数份额，余额现金零息，期末保留仓位。SPY 基准在样本首日开盘买入并计入同样的单边摩擦。 - 开收盘采用 Yahoo Finance 的拆分调整口径。用前收、当期开盘和当期除息现金分派计算隔夜总回报，时间上将分派视为在除息日开盘再投资。盘中以当日收盘除以开盘计量。实现处理已公布的股息和资本利得分派，模拟中没有额外计入税费或股息到账等待。 - 固定行业池用 ETF 的历史市场价格和分派反映当时的成分及行业表现。行业基金事后仍存续，且固定排除了后来上市的 XLRE 与 XLC，基金选择、行业分类演变和存续偏差仍可能影响结论。 
+L: IS default SR=1.003 SRx=0.999 CAGR=0.126 vol=0.126 MDD=-0.161 TO=7.015
+L: IS lookback_sessions=168 SR=0.721 SRx=0.717 CAGR=0.095 vol=0.139 MDD=-0.234 TO=7.825
+L: IS lookback_sessions=210 SR=0.929 SRx=0.925 CAGR=0.117 vol=0.128 MDD=-0.159 TO=6.826
+L: IS centered_markowitz SR=0.994 SRx=0.990 CAGR=0.130 vol=0.131 MDD=-0.169 TO=7.119
+L: IS friction_multiplier=2.0 SR=0.976 SRx=0.971 CAGR=0.122 vol=0.126 MDD=-0.162 TO=7.012
+L: LOOK_AHEAD_CHECK: month-end close, lagged open fills, labels ending by signal close, ETF bars and ex-date actions only, split-adjusted ratios, exact IS prefix match
+L: PARAM_COMBOS_TRIED: 5
+L: STRATEGY IS SR=1.003 SRx=0.999 CAGR=0.126 vol=0.126 MDD=-0.161 TO=7.015
+L: BENCHMARK SPY IS SR=0.660 SRx=0.656 CAGR=0.118 vol=0.199 MDD=-0.408 TO=0.108
+L: STRATEGY OOS SR=0.577 SRx=0.439 CAGR=0.090 vol=0.176 MDD=-0.322 TO=8.641
+L: BENCHMARK SPY OOS SR=0.782 SRx=0.657 CAGR=0.142 vol=0.195 MDD=-0.337 TO=0.000
+L: STRATEGY FULL SR=0.760 SRx=0.683 CAGR=0.109 vol=0.151 MDD=-0.322 TO=7.768
+L: BENCHMARK SPY FULL SR=0.716 SRx=0.656 CAGR=0.129 vol=0.197 MDD=-0.408 TO=0.058
+SELF: ['PASS']  1. **严重度 中**。历史快照将除息日分派计入开盘持仓价值，隐含即时再投资，现金到账等待和分派修订均未建模（`strategy.py:38–42`、`strategy.py:84–96`、`strategy.py:175–186`、`README.md:28`）。快照中 2016-09-19 的 XLF 事件归入 `Stock Splits`。发行方披露的是 XLRE 份额实物分派，代码沿用供应商调整后的 XLF 价格比例，没有跟踪应收及收到的 XLRE 份额。该日并非策略换月成交日，差异属于收益和持仓建模，影响幅度没有重算。[发行方提交的招募说明书补充文件](https://www.sec.gov/Archives/edgar/data/1064641/000119312516719418/R3.htm) 2. **严重度 中**。论文式 (1) 的缩放因子实现相符。论文第 2.3 节离散解还使用跨状态的共同波动标定。本实现取无约束方向后截断、归一化并配置 BIL，且用日度标签估计后按月持有。截断会改变风险结构，因子仍取自截断前的方向。README 将这套规则披露为近似，结果应
+

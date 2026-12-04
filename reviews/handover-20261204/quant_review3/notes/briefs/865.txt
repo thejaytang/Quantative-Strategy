@@ -1,0 +1,45 @@
+##### 865_joint_return_and_risk_modeling_with_deep
+strategy: 865_joint_return_and_risk_modeling_with_deep
+universe: [AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA, META, JPM, V, UNH]
+risk_free: BIL
+data_start: "2010-01-01"
+evaluation_start: "2016-01-01"
+oos_start: "2020-01-01"
+end_exclusive: "2024-02-01"
+rebalance: monthly
+lag_sessions: 1
+commission_bps: 5
+slippage_bps: 5
+dividend_cash_delay_days: 90
+model:
+  lookback_sessions: 20
+  forecast_sessions: 20
+  training_examples: 756
+  lstm_units: 16
+  dense_units: 12
+  covariance_rank: 2
+  covariance_init_fraction: 0.65
+  variance_floor: 0.10
+  epochs: 6
+  batch_size: 64
+  learning_rate: 0.003
+  l2: 0.001
+  gradient_clip: 5.0
+  seed: 865
+robustness:
+  lookback_sessions: [15, 25]
+  friction_multiplier: 2
+
+D:  - 无独立非作者审查 - 使用论文事后选定的存续大盘股。无法重建历史成分、曾经退市的股票或当时的选股决策，存在存续偏差与股票池选择偏差。 - 沿用论文事后公布的样本切割，样本外仍为回顾性历史检验。它与作者的研究时段重叠，且集中在同一美股股票池和少数市场环境，未进行独立前瞻验证。 - 论文未公开可定位的实现及详细训练设定，正文和伪代码对风险估计表述不同。本实现改用联合高斯似然、低秩风险、月度执行和较长目标期。因需预热、META 上市较晚和成交起点不同，评估窗口也不同。未重现论文的预测方向准确率、预测误差、波动比较及历史均值—方差基准。[论文全文](https://arxiv.org/html/2603.19288v1) - Yahoo 快照无逐日历史版本，供应商可能追溯修订价格、拆股或分红。无法重建历史发布时间，且多只股票和 BIL 同时缺失的交易日无法由报价并集识别。 - 开盘按单一报价、固定摩擦和分数股模拟，假设同次成交卖出款可立即再投入。未模拟竞价排队、成交量限制、结算期、市场冲击和税费。90 天股息收款是简化假设，未逐笔匹配实际到账时间。预测使用股息调整后的总收益，模拟现金股息按应收及可用时间单独处理。 - 较长的重叠收益标签会降低有效样本量。条件高斯和低秩结构可能低估尾部风险，滚动样本内的条件均值仍有较大估计误差。最大夏普配置可能集中于单一股票，且固定约 20 日的预测跨度与各月实际调仓间隔并不总一致。 - BIL 仅近似无风险收益，其价格、费用与分派会使超额夏普不同于使用短期国债利率的口径。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: default SR=1.519 SRx=1.462 CAGR=0.324 vol=0.198 MDD=-0.305 TO=10.857
+L: lookback_15 SR=1.732 SRx=1.674 CAGR=0.371 vol=0.193 MDD=-0.261 TO=10.976
+L: lookback_25 SR=1.473 SRx=1.414 CAGR=0.304 vol=0.193 MDD=-0.267 TO=10.073
+L: friction_x2 SR=1.462 SRx=1.405 CAGR=0.310 vol=0.198 MDD=-0.307 TO=10.846
+L: LOOK_AHEAD_CHECK: completed labels only, close-to-next-open lag, open-only sizing, ex-date recognition with delayed cash, split-adjusted units, exact IS prefix match
+L: PARAM_COMBOS_TRIED: 4
+L: IS SR=1.519 SRx=1.462 CAGR=0.324 vol=0.198 MDD=-0.305 TO=10.857
+L: OOS SR=0.709 SRx=0.653 CAGR=0.185 vol=0.306 MDD=-0.350 TO=16.150
+L: FULL SR=1.001 SRx=0.946 CAGR=0.252 vol=0.258 MDD=-0.350 TO=13.532
+L: BENCHMARK SR=1.232 SRx=1.175 CAGR=0.317 vol=0.249 MDD=-0.373 TO=0.763
+SELFREV: # REVIEW（Codex 自审）— 865_joint_return_and_risk_modeling_with_deep - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。本次审查在与编写策略分开的会话中进行。 - 审查时间：2026-11-28 04:43:30 CET（Europe/Oslo） - 结论：PASS - 复跑：沿用编排器的正式复跑，本会话未重新执行。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/865_joint_return_and_risk_modeling_with_deep_self && /workspace/investmen
+

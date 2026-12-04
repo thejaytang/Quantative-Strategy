@@ -1,0 +1,36 @@
+##### 841_transfer_learning_for_portfolio_optimiza
+strategy: 841_transfer_learning_for_portfolio_optimiza
+# Each column maps the same sector between the source and target tasks.
+sectors:
+  technology: [XLK, IXN]
+  financials: [XLF, IXG]
+  energy: [XLE, IXC]
+  health_care: [XLV, IXJ]
+  consumer_discretionary: [XLY, RXI]
+  industrials: [XLI, EXI]
+risk_free_proxy: BIL
+data_start: 2010-01-01
+backtest_start: 2014-01-01
+is_end: 2019-12-31
+backtest_end: 2025-12-31
+source_lookback: 756
+target_lookback: 252
+transfer_strength: 0.20
+signal_lag_sessions: 1
+initial_capital: 100000
+cost_bps: 5
+slippage_bps: 5
+robustness:
+  transfer_strengths: [0.10, 0.30, 0.00]
+  cost_multiplier: 2.0
+
+D:  - 无独立非作者审查 - ETF 名单是回顾性固定的存续样本，未模拟清盘基金和历史可选名单。全球 ETF 通常包含美国股票，与源域重叠会降低测得的分布差异。样本带有美元汇率、行业和基金选择暴露。 - IS/OOS 划分是历史回顾，2020 年附近的制度变化和疫情冲击可能影响结果。OOS 是滚动历史模拟。 - Yahoo 历史行情、拆股和分配存在回补或修订可能，缓存记录抓取时间，缺乏逐日原始发布快照。个别行情或分配错误可能传入拟合；源域和目标域均按美国上市 ETF 的交易时钟观察，其海外成分有不同的休市日和报价时间。 - 模拟按开盘报价一次性成交，使用固定比例滑点，忽略买卖价差变化、容量、税务、整数交易、流动性冲击及结算约束。除息日收盘将分配加入现金，简化了实际派息日期与应收分配处理。 - 论文还包含个股随机抽样、跨国家、跨行业及分钟级跨频率实验。本实现采用固定日线行业配对，追加了滚动估计、收缩协方差、迁移强度折减与执行规则，无法直接对比原论文实验。数值求解为多起点局部优化，缺少对全局最优的保证。 [原论文](https://arxiv.org/abs/2307.13546) - 高斯 Wasserstein 距离只使用均值与协方差，难以描述尾部联动和状态切换。源夏普和目标均值均有估计误差，最大夏普目标可能导致权重集中。仅在 IS 做少量敏感性检查，基准为固定目标行业池等权，对照范围有限。 ## 审查说明 进入仓库前的审查为作者（Codex）自审，不是独立第三方审查。审查记录见 REVIEW_codex_self.md。 
+L: PARAM_COMBOS_TRIED: 5
+L: IS SR=0.645 SRx=0.595 CAGR=0.088 vol=0.147 MDD=-0.216 TO=5.913
+L: BENCHMARK_IS SR=0.650 SRx=0.597 CAGR=0.083 vol=0.137 MDD=-0.205 TO=0.364
+L: OOS SR=0.852 SRx=0.742 CAGR=0.191 vol=0.239 MDD=-0.308 TO=4.426
+L: BENCHMARK_OOS SR=0.692 SRx=0.564 CAGR=0.129 vol=0.206 MDD=-0.382 TO=0.317
+L: FULL SR=0.752 SRx=0.668 CAGR=0.138 vol=0.199 MDD=-0.308 TO=5.170
+L: BENCHMARK_FULL SR=0.662 SRx=0.566 CAGR=0.105 vol=0.175 MDD=-0.382 TO=0.340
+SELFREV: # REVIEW（Codex 自审）— 841_transfer_learning_for_portfolio_optimiza - 审查人：Codex（codex exec, model_reasoning_effort=xhigh, channel=codex-cli）自审 - 说明：此次入库前审查为作者（Codex）自审，不是独立第三方审查。审查在单独会话进行，本会话未编写这份策略。 - 审查时间：2026-11-28 04:16:44 CET（Europe/Oslo） - 结论：PASS - 复跑：编排器官方复跑已回测。命令为 `cd /workspace/codex_runs/quant_burn/review_runs/841_transfer_learning_for_portfolio_optimiza_self && /workspace/investment-syste
+
